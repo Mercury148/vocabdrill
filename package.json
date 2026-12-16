@@ -1,0 +1,30 @@
+{
+  "name": "vocabdrill",
+  "productName": "VocabDrill",
+  "version": "0.1.0",
+  "description": "Englisch-Lernprogramm für Klasse 9 (B1+, Access 5 Hessen) im Klassen-WLAN – Vokabel-Drills, Gruppen, Highscores",
+  "author": "Jan Poljak",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/start.js",
+    "test": "node --test test/*.test.js",
+    "build:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "de.poljak.vocabdrill",
+    "productName": "VocabDrill",
+    "directories": { "output": "dist", "buildResources": "desktop/build" },
+    "files": ["desktop/main.js", "desktop/build/icon.png", "server/**", "web/**", "inhalte/**", "package.json"],
+    "win": { "target": ["nsis", "portable"], "icon": "desktop/build/icon.png" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "VocabDrill",
+      "artifactName": "VocabDrill-Setup-${version}.exe" },
+    "portable": { "artifactName": "VocabDrill-${version}-portable.exe" }
+  }
+}

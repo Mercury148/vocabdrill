@@ -1,0 +1,131 @@
+/* VocabDrill – Lehrkraft-Konsole (nur am PC, auf dem VocabDrill läuft) */
+"use strict";
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const zahl = n => Number(n || 0).toLocaleString("de-DE");
+  const MODI = { rechtschreibung: "Rechtschreibung", uebersetzung: "Übersetzung", synonym: "Synonyme", falsefriend: "False Friends", grammatik: "Grammatik" };
+  let status = null, sortierung = "name";
+
+  async function api(pfad, daten) {
+    const r = await fetch(pfad, daten === undefined ? { cache: "no-store" } : { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) });
+    if (r.status === 403) { document.body.innerHTML = '<p class="meldung fehler" style="margin:40px">Sitzung abgelaufen – bitte VocabDrill neu öffnen.</p>'; throw new Error("403"); }
+    return r.json();
+  }
+  function frage(titel, html, ja = "OK", nein = "Abbrechen") {
+    return new Promise(ok => {
+      const s = document.createElement("div"); s.className = "schleier";
+      s.innerHTML = `<div class="konsole dialog" role="dialog" aria-modal="true" style="width:min(760px,100%)"><h2>${titel}</h2><div>${html}</div>
+        <div class="knopf-reihe">${nein ? `<button class="knopf" data-a="0">${nein}</button>` : ""}${ja ? `<button class="knopf primaer" data-a="1">${ja}</button>` : ""}</div></div>`;
+      s.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if (a || e.target === s) { s.remove(); ok(a && a.dataset.a === "1"); } });
+      document.body.appendChild(s);
+      return s;
+    });
+  }
+  const vor = ms => { if (!ms) return "nie"; const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : m < 1440 ? `vor ${Math.round(m / 60)} Std.` : `vor ${Math.round(m / 1440)} Tagen`; };
+
+  /* ---------- PIN & Zugang ---------- */
+  function zeichnePin() {
+    if (!status) return;
+    const rest = Math.max(0, status.wechsel - Date.now());
+    const h = Math.floor(rest / 3600000), m = Math.floor(rest % 3600000 / 60000);
+    $("#pin-panel").innerHTML = `<span class="etikett">Klassen-PIN · wechselt automatisch alle 24 h</span>
+      <div class="lk-pin" style="margin:14px 0 10px">${esc(status.pin)}</div>
+      <p class="leise">Nächster Wechsel in <b class="mono">${h} h ${String(m).padStart(2, "0")} min</b> (${new Date(status.wechsel).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" })}).
+        Angemeldete Geräte bleiben danach noch 90 Minuten drin.</p>
+      <button class="knopf gefahr klein" id="neue-pin">Neue PIN jetzt (meldet alle Geräte ab)</button>`;
+    $("#neue-pin").onclick = async () => { if (await frage("Neue PIN?", "<p>Alle Geräte müssen sich mit der neuen PIN wieder verbinden. Die Konten der SuS bleiben erhalten.</p>", "Neue PIN")) { status = await api("/api/lk/neue-pin", {}); zeichnePin(); } };
+  }
+  function zeichneZugang() {
+    $("#zugang-panel").innerHTML = `<span class="etikett">So kommen die SuS rein</span>
+      <p style="margin-top:10px">1. Im selben WLAN wie dieser PC im Browser öffnen:</p>
+      ${status.adressen.length ? status.adressen.map(a => `<div class="lk-adresse">${esc(a)}</div>`).join("") : '<p class="meldung fehler">Keine Netzwerkverbindung gefunden.</p>'}
+      <p style="margin-top:10px">2. Klassen-PIN eingeben · 3. Tier wählen (oder mit Tier + Code anmelden).</p>
+      <p class="leise">${status.sus} SuS · ${status.gruppen} ${status.gruppen === 1 ? "Gruppe" : "Gruppen"} · ${status.geraeteHeute} ${status.geraeteHeute === 1 ? "Gerät" : "Geräte"} mit aktueller PIN · Woche ${esc(status.woche)}<br>
+      Fragt Windows nach der Firewall: Zugriff für <b>private Netzwerke</b> erlauben. Gäste-WLANs trennen Geräte oft voneinander – dann klappt es nicht.<br>
+      Daten: <span class="mono">${esc(status.datenordner)}</span></p>`;
+  }
+
+  /* ---------- SuS ---------- */
+  async function zeichneSuS() {
+    const r = await api("/api/lk/sus");
+    const sortiert = r.sus.slice().sort({
+      name: (a, b) => a.name.localeCompare(b.name), xp: (a, b) => b.xp - a.xp, woche: (a, b) => b.wocheXp - a.wocheXp,
+      quote: (a, b) => (a.quote ?? 101) - (b.quote ?? 101), aktiv: (a, b) => b.letzteAktivitaet - a.letzteAktivitaet
+    }[sortierung]);
+    const th = (k, t, zahlig) => `<th class="${zahlig ? "zahl" : ""}" style="cursor:pointer" data-s="${k}">${t}${sortierung === k ? " ▾" : ""}</th>`;
+    $("#sus-tabelle").innerHTML = r.sus.length ? `<table class="tabelle"><thead><tr>${th("name", "Tier")}<th>Code</th><th class="zahl">Lvl</th>${th("xp", "XP", 1)}${th("woche", "Woche XP", 1)}<th class="zahl">KP</th><th class="zahl">Streak</th><th>Gruppe</th>${th("quote", "Quote", 1)}<th class="zahl">Runden</th>${th("aktiv", "Zuletzt")}</tr></thead><tbody>
+      ${sortiert.map(s => `<tr class="klickbar" data-id="${s.id}"><td><b>${esc(s.name)}</b></td><td class="mono">${esc(s.code)}</td><td class="zahl">${s.level}</td><td class="zahl">${zahl(s.xp)}</td>
+        <td class="zahl">${zahl(s.wocheXp)}</td><td class="zahl">${s.kampfpunkte}</td><td class="zahl">${s.streak}</td><td>${esc(s.gruppe) || '<span class="leise">–</span>'}</td>
+        <td class="zahl" style="color:${s.quote == null ? "inherit" : s.quote < 60 ? "var(--rost)" : s.quote < 80 ? "var(--oliv)" : "var(--mint)"}">${s.quote == null ? "–" : s.quote + " %"}</td><td class="zahl">${s.runden}</td><td class="leise">${vor(s.letzteAktivitaet)}</td></tr>`).join("")}
+      </tbody></table>` : '<p class="leise">Noch keine SuS angemeldet.</p>';
+    $("#sus-tabelle").querySelectorAll("[data-s]").forEach(t => t.onclick = () => { sortierung = t.dataset.s; zeichneSuS(); });
+    $("#sus-tabelle").querySelectorAll("[data-id]").forEach(t => t.onclick = () => zeigeDetail(t.dataset.id));
+
+    $("#gruppen-tabelle").innerHTML = r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th>Mitglieder</th><th class="zahl">Ø KP</th><th class="zahl">Summe KP</th><th></th></tr></thead><tbody>
+      ${r.gruppen.map(g => `<tr><td><b>${esc(g.name)}</b>${g.gewertet ? "" : ' <span class="leise">(nicht gewertet)</span>'}</td><td>${g.mitglieder.map(esc).join(", ")} <span class="leise">(${g.anzahl}/5)</span></td>
+        <td class="zahl">${g.wert}</td><td class="zahl">${g.summe}</td><td style="text-align:right"><button class="knopf gefahr klein" data-g="${g.id}" data-n="${esc(g.name)}">Auflösen</button></td></tr>`).join("")}</tbody></table>`
+      : '<p class="leise">Noch keine Gruppen.</p>';
+    $("#gruppen-tabelle").querySelectorAll("[data-g]").forEach(b => b.onclick = async () => {
+      if (await frage(`Gruppe ${esc(b.dataset.n)} auflösen?`, "<p>Die Mitglieder behalten ihre Punkte und können neue Gruppen bilden.</p>", "Auflösen")) { await api(`/api/lk/gruppe/${b.dataset.g}/aufloesen`, {}); zeichneSuS(); }
+    });
+  }
+
+  async function zeigeDetail(id) {
+    const s = await api("/api/lk/sus/" + id);
+    const maxW = Math.max(1, ...s.wochen.map(w => w.xp));
+    const modi = Object.entries(MODI).map(([k, n]) => { const [r, f] = s.modusStat[k] || [0, 0]; return `<tr><td>${n}</td><td class="zahl">${r + f}</td><td class="zahl">${r + f ? Math.round(100 * r / (r + f)) + " %" : "–"}</td><td class="zahl">${s.best[k] || "–"}</td></tr>`; }).join("");
+    const html = `<div class="zweispaltig">
+      <div><span class="etikett">Überblick</span><p class="mono" style="margin-top:8px">Code ${esc(s.code)} · Level ${s.level} · ${zahl(s.xp)} XP · Streak ${s.streak}<br>Gruppe: ${esc(s.gruppe) || "–"} · zuletzt ${vor(s.letzteAktivitaet)}</p>
+        <span class="etikett">XP pro Woche</span>
+        <div class="mini-balken">${s.wochen.map(w => `<div style="height:${Math.max(2, 100 * w.xp / maxW)}%" title="${w.woche}: ${w.xp} XP / ${w.kampfpunkte} KP"><span>${w.woche.slice(-3)}</span></div>`).join("") || '<p class="leise">noch nichts</p>'}</div>
+        <table class="tabelle" style="margin-top:28px"><thead><tr><th>Modus</th><th class="zahl">Antworten</th><th class="zahl">Quote</th><th class="zahl">Rekord</th></tr></thead><tbody>${modi}</tbody></table></div>
+      <div><span class="etikett">Schwierige Wörter</span>
+        ${s.schwer.length ? `<table class="tabelle"><thead><tr><th>Englisch</th><th>Deutsch</th><th class="zahl">✓</th><th class="zahl">✗</th></tr></thead><tbody>
+        ${s.schwer.map(w => `<tr><td>${esc(w.en)}</td><td class="leise">${esc(w.de)}</td><td class="zahl">${w.richtig}</td><td class="zahl" style="color:var(--rost)">${w.falsch}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch keine Fehler.</p>'}</div></div>
+      <div class="schalter-reihe" style="margin-top:18px">
+        <button class="knopf klein" data-x="code-neu">Neuen Code vergeben</button>
+        <button class="knopf klein" data-x="abmelden">Auf allen Geräten abmelden</button>
+        ${s.gruppe ? '<button class="knopf klein" data-x="aus-gruppe">Aus Gruppe nehmen</button>' : ""}
+        <button class="knopf gefahr klein" data-x="loeschen">Konto löschen</button></div>`;
+    frage(esc(s.name), html, "", "Schließen");
+    document.querySelectorAll(".schleier [data-x]").forEach(b => b.onclick = async () => {
+      const x = b.dataset.x;
+      if (x === "loeschen" && !confirm(`Konto ${s.name} wirklich löschen? Alle Punkte gehen verloren, der Name wird wieder frei.`)) return;
+      const r = await api(`/api/lk/sus/${id}/${x}`, {});
+      document.querySelector(".schleier").remove();
+      if (x === "code-neu") alert(`Neuer Code für ${s.name}: ${r.code}`);
+      zeichneSuS();
+      if (x !== "loeschen") zeigeDetail(id);
+    });
+  }
+
+  /* ---------- Vokabeln ---------- */
+  async function zeichneVokabeln() {
+    const v = await api("/api/lk/vokabeln");
+    const themen = Object.entries(v.eigene);
+    $("#vok-panel").innerHTML = `<h2>Wortschatz</h2>
+      <p>${v.aktiv} Wörter sind gerade aktiv.</p>
+      <span class="etikett">Importiert</span>
+      ${themen.length ? `<table class="tabelle"><tbody>${themen.map(([t, n]) => `<tr><td>${esc(t)}</td><td class="zahl">${n}</td><td style="text-align:right"><button class="knopf gefahr klein" data-t="${esc(t)}">Löschen</button></td></tr>`).join("")}</tbody></table>`
+        : '<p class="leise">Noch nichts importiert. Bis dahin üben die SuS mit dem Startwortschatz.</p>'}
+      <span class="etikett" style="display:block;margin-top:16px">Startwortschatz</span>
+      <p class="leise">${v.start} Wörter (B1+, Klasse 9) in 6 Wortfeldern – ein Platzhalter, nicht die Originalliste aus Access 5.</p>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mit-start" ${v.ohneStart ? "" : "checked"}> Startwortschatz mitbenutzen${themen.length ? "" : " (ohne Import immer an)"}</label>`;
+    $("#vok-panel").querySelectorAll("[data-t]").forEach(b => b.onclick = async () => { if (await frage("Unit löschen?", `<p>Alle importierten Wörter von <b>${esc(b.dataset.t)}</b> entfernen?</p>`, "Löschen")) { await api("/api/lk/vokabeln/thema-loeschen", { thema: b.dataset.t }); zeichneVokabeln(); } });
+    $("#mit-start").onchange = async e => { await api("/api/lk/vokabeln/startwortschatz", { an: e.target.checked }); zeichneVokabeln(); };
+  }
+  $("#imp-los").onclick = async () => {
+    const r = await api("/api/lk/vokabeln/import", { text: $("#imp-text").value, thema: $("#imp-thema").value, ersetzen: $("#imp-ersetzen").checked });
+    $("#imp-meldung").innerHTML = `<div class="meldung ${r.neu ? "gut" : "fehler"}">${r.neu} Wörter importiert${r.uebersprungen ? `, ${r.uebersprungen} Zeilen übersprungen (Format?)` : ""}.</div>`;
+    if (r.neu) $("#imp-text").value = "";
+    zeichneVokabeln();
+  };
+
+  async function aktualisiere() {
+    try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) await zeichneSuS(); } catch { /* nächster Versuch */ }
+  }
+  aktualisiere(); zeichneVokabeln();
+  setInterval(aktualisiere, 10000);
+  setInterval(zeichnePin, 30000);
+})();

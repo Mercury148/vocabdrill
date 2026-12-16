@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>VocabDrill – Lehrkraft</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="marke"><span class="marke-vocab">VOCAB</span><span class="marke-drill">DRILL</span></div>
+  <span class="etikett" style="margin-left:8px">Lehrkraft-Konsole</span>
+  <div class="luecke"></div>
+  <a class="knopf klein" href="/api/lk/export.csv" download>Fortschritt als CSV</a>
+</header>
+<main class="inhalt" style="max-width:1280px">
+  <div class="lk-raster">
+    <section class="konsole" id="pin-panel" aria-label="Klassen-PIN"></section>
+    <section class="konsole" id="zugang-panel" aria-label="Adresse für die SuS"></section>
+  </div>
+
+  <div class="abschnitt-titel"><span class="etikett">SuS · Fortschritt</span></div>
+  <section class="konsole"><div class="tabelle-huelle" id="sus-tabelle"></div></section>
+
+  <div class="abschnitt-titel"><span class="etikett">Gruppen · Wochenwertung</span></div>
+  <section class="konsole"><div class="tabelle-huelle" id="gruppen-tabelle"></div></section>
+
+  <div class="abschnitt-titel"><span class="etikett">Vokabeln · Access 5 Hessen</span></div>
+  <section class="lk-raster">
+    <div class="konsole">
+      <h2>Wortliste importieren</h2>
+      <p class="leise">Eine Zeile pro Wort. Spalten mit Tabulator (aus Excel kopiert) oder <span class="mono">|</span> getrennt:<br>
+        <span class="mono">englisch | deutsch | Erklärung (engl.) | Beispielsatz | Synonyme (mit Komma) | Wortart</span><br>
+        Nur die ersten beiden Spalten sind Pflicht. Mehrere Bedeutungen mit <span class="mono">;</span> trennen. Neue Unit mit einer Zeile <span class="mono">## Unit 2</span>.</p>
+      <label><span class="etikett">Unit / Thema</span><input id="imp-thema" value="Access 5 – Unit 1"></label>
+      <textarea id="imp-text" style="margin-top:10px" placeholder="to achieve | erreichen; schaffen | to succeed in doing something | She achieved her goal. | accomplish, reach"></textarea>
+      <label class="leise" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="imp-ersetzen"> vorhandene Wörter dieser Unit ersetzen</label>
+      <button class="knopf primaer" id="imp-los">Importieren</button>
+      <div id="imp-meldung" style="margin-top:10px"></div>
+    </div>
+    <div class="konsole" id="vok-panel"></div>
+  </section>
+</main>
+<script src="/lehrkraft.js"></script>
+</body>
+</html>

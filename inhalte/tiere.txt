@@ -1,0 +1,352 @@
+# Wählbare SpielerInnennamen: Tiere, die in den letzten 150 Jahren gelebt haben (englische Namen).
+# Ausgestorbene Arten mit Jahr des Aussterbens (nur ab 1876): Name | Jahr
+# Jeder Name kann nur einmal vergeben werden (first come, first served). Ergänzen jederzeit möglich.
+Aardvark
+Aardwolf
+Addax
+African Elephant
+African Wild Dog
+Albatross
+Alligator
+Alpaca
+Alpine Ibex
+Amur Leopard
+Anaconda
+Angelfish
+Anglerfish
+Ant
+Anteater
+Antelope
+Arctic Fox
+Arctic Hare
+Arctic Tern
+Armadillo
+Asian Elephant
+Axolotl
+Aye-Aye
+Baboon
+Badger
+Bald Eagle
+Bandicoot
+Barn Owl
+Barracuda
+Basilisk
+Bat
+Bearded Dragon
+Beaver
+Bee
+Beetle
+Beluga
+Bengal Tiger
+Bighorn Sheep
+Binturong
+Bison
+Black Bear
+Black Mamba
+Black Panther
+Blobfish
+Blue Jay
+Blue Whale
+Boa
+Bobcat
+Bongo
+Bonobo
+Booby
+Brown Bear
+Budgerigar
+Buffalo
+Bullfrog
+Bumblebee
+Butterfly
+Buzzard
+Caiman
+Camel
+Capybara
+Caracal
+Cardinal
+Caribou
+Cassowary
+Catfish
+Centipede
+Chameleon
+Chamois
+Cheetah
+Chickadee
+Chimpanzee
+Chinchilla
+Chipmunk
+Cicada
+Clownfish
+Coati
+Cobra
+Cockatoo
+Condor
+Coral Snake
+Cormorant
+Cougar
+Coyote
+Crab
+Crane
+Cricket
+Crocodile
+Crow
+Cuttlefish
+Dhole
+Dik-Dik
+Dingo
+Dolphin
+Donkey
+Dormouse
+Dragonfly
+Dugong
+Dung Beetle
+Eagle Owl
+Earthworm
+Echidna
+Eel
+Egret
+Eland
+Electric Eel
+Elk
+Emperor Penguin
+Emu
+Ermine
+Falcon
+Fennec Fox
+Ferret
+Fire Salamander
+Firefly
+Flamingo
+Flying Fox
+Flying Squirrel
+Fossa
+Frigatebird
+Fruit Bat
+Gannet
+Gazelle
+Gecko
+Gerbil
+Gharial
+Giant Panda
+Giant Tortoise
+Gibbon
+Gila Monster
+Giraffe
+Glass Frog
+Gnu
+Goat
+Golden Eagle
+Golden Retriever
+Goldfinch
+Goldfish
+Goose
+Gorilla
+Grasshopper
+Great White Shark
+Grizzly Bear
+Groundhog
+Guinea Pig
+Hammerhead Shark
+Hamster
+Harbor Seal
+Hare
+Harpy Eagle
+Hawk
+Hedgehog
+Heron
+Hippopotamus
+Honey Badger
+Hornbill
+Horned Lizard
+Horse
+Howler Monkey
+Humboldt Penguin
+Hummingbird
+Humpback Whale
+Hyena
+Ibis
+Iguana
+Impala
+Jackal
+Jaguar
+Jellyfish
+Jerboa
+Kakapo
+Kangaroo
+Kea
+Kestrel
+Killer Whale
+King Cobra
+Kingfisher
+Kinkajou
+Kiwi
+Koala
+Komodo Dragon
+Kookaburra
+Krill
+Ladybird
+Lemming
+Lemur
+Leopard
+Leopard Seal
+Lion
+Lionfish
+Llama
+Lobster
+Loris
+Lynx
+Macaw
+Magpie
+Manatee
+Mandrill
+Manta Ray
+Mantis Shrimp
+Marmot
+Meerkat
+Mink
+Mole
+Mongoose
+Moose
+Moray Eel
+Mountain Goat
+Mountain Gorilla
+Mouse Deer
+Musk Ox
+Narwhal
+Newt
+Nightingale
+Numbat
+Nutria
+Ocelot
+Octopus
+Okapi
+Opossum
+Orangutan
+Oryx
+Osprey
+Ostrich
+Otter
+Owl
+Oyster
+Pangolin
+Parrot
+Peacock
+Pelican
+Penguin
+Peregrine Falcon
+Pheasant
+Pika
+Piranha
+Platypus
+Poison Dart Frog
+Polar Bear
+Porcupine
+Porpoise
+Prairie Dog
+Praying Mantis
+Puffin
+Puma
+Python
+Quokka
+Quoll
+Rabbit
+Raccoon
+Rattlesnake
+Raven
+Red Fox
+Red Panda
+Reindeer
+Rhinoceros
+Ringtail
+Robin
+Rockhopper Penguin
+Salamander
+Sand Cat
+Saola
+Scarlet Ibis
+Scorpion
+Sea Dragon
+Sea Lion
+Sea Otter
+Sea Turtle
+Seahorse
+Secretary Bird
+Serval
+Shoebill
+Siamang
+Skunk
+Sloth
+Sloth Bear
+Snow Leopard
+Snowy Owl
+Sparrow
+Spider Monkey
+Squid
+Squirrel
+Starfish
+Stingray
+Stoat
+Stork
+Sugar Glider
+Sun Bear
+Swallow
+Swan
+Swordfish
+Tamarin
+Tapir
+Tarantula
+Tarsier
+Tasmanian Devil
+Tiger Shark
+Toucan
+Tree Frog
+Tuatara
+Tuna
+Turkey Vulture
+Vampire Bat
+Vicuna
+Viper
+Vulture
+Wallaby
+Walrus
+Warthog
+Water Buffalo
+Weasel
+Weaver Bird
+Whale Shark
+Wild Boar
+Wildcat
+Wolf
+Wolverine
+Wombat
+Woodpecker
+Yak
+Zebra
+Zebra Finch
+# Ausgestorben seit 1876
+Quagga | 1883
+Bubal Hartebeest | 1923
+Tarpan | 1909
+Passenger Pigeon | 1914
+Carolina Parakeet | 1918
+Heath Hen | 1932
+Thylacine | 1936
+Schomburgk's Deer | 1938
+Bali Tiger | 1940
+Caspian Tiger | 1970
+Javan Tiger | 1979
+Caribbean Monk Seal | 1952
+Golden Toad | 1989
+Baiji | 2006
+Pyrenean Ibex | 2000
+West African Black Rhino | 2011
+Pinta Island Tortoise | 2012
+Bramble Cay Melomys | 2016
+Toolache Wallaby | 1943
+Desert Rat-Kangaroo | 1935
+Laughing Owl | 1914
+Huia | 1907
+Paradise Parrot | 1927
+Japanese Wolf | 1905
+Formosan Clouded Leopard | 2013
+Po'ouli | 2004

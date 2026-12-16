@@ -1,0 +1,270 @@
+/* VocabDrill – Retrofuturismus in entsättigtem Grün, Mint und Oliv */
+@font-face { font-family: "Chakra"; font-weight: 400; font-display: swap; src: url("/fonts/chakra-petch-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra"; font-weight: 500; font-display: swap; src: url("/fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra"; font-weight: 600; font-display: swap; src: url("/fonts/chakra-petch-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra"; font-weight: 700; font-display: swap; src: url("/fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #141914; --bg2: #19201a; --panel: #1f2720; --panel2: #263027; --linie: #354236; --linie-hell: #4a5a4b;
+  --text: #dde5d8; --leise: #93a08f; --dunkel: #66735f;
+  --mint: #9ccbb4; --mint-hell: #bfe0cf; --mint-dunkel: #5d8c77; --salbei: #7fa08a;
+  --oliv: #aaa96b; --oliv-dunkel: #6f7146; --bernstein: #cdb173; --rost: #c4826d;
+  --glanz: 0 0 12px rgba(156, 203, 180, .28);
+  --radius: 14px; --mono: "Plex", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ui: "Chakra", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--text); font-family: var(--ui); font-size: 17px; line-height: 1.45;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(156, 203, 180, .09), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(170, 169, 107, .09) 1px, transparent 1.4px) 0 0 / 26px 26px,
+    var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+/* feine Scanlines wie auf einem alten Monitor */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .12) 2px 3px);
+  mix-blend-mode: multiply;
+}
+h1, h2, h3 { font-weight: 600; letter-spacing: .02em; margin: 0 0 .4em; line-height: 1.15; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.08rem; }
+p { margin: 0 0 .7em; }
+a { color: var(--mint); }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--mint-dunkel); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+.mono, .etikett { font-family: var(--mono); }
+.etikett { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--leise); }
+.leise { color: var(--leise); font-size: .92rem; }
+.versteckt { display: none !important; }
+
+/* ---------- Marke ---------- */
+.marke { font-weight: 700; font-size: 1.5rem; letter-spacing: .14em; line-height: 1; user-select: none; }
+.marke-vocab { color: var(--mint); text-shadow: var(--glanz); }
+.marke-drill { color: var(--oliv); margin-left: .12em; }
+.unterzeile { font-family: var(--mono); font-size: .75rem; letter-spacing: .3em; color: var(--leise); margin: .5em 0 0; }
+
+/* ---------- Konsole (Panel mit Eckwinkeln) ---------- */
+.konsole {
+  position: relative; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--linie);
+  border-radius: var(--radius); padding: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 10px 30px rgba(0, 0, 0, .25);
+}
+.konsole::before, .konsole::after {
+  content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--mint-dunkel); pointer-events: none; opacity: .8;
+}
+.konsole::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.konsole::after { bottom: 7px; right: 7px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px;
+  border-radius: 999px; border: 1px solid var(--linie-hell); background: var(--panel2); color: var(--text);
+  font-weight: 600; letter-spacing: .04em; cursor: pointer; transition: transform .08s, background .15s, border-color .15s, box-shadow .15s;
+}
+.knopf:hover { border-color: var(--mint-dunkel); }
+.knopf:active { transform: scale(.97); }
+.knopf:disabled { opacity: .45; cursor: default; transform: none; }
+.knopf.primaer { background: var(--mint); color: #13201a; border-color: var(--mint); box-shadow: var(--glanz); }
+.knopf.primaer:hover { background: var(--mint-hell); }
+.knopf.oliv { background: var(--oliv); color: #1d1f10; border-color: var(--oliv); }
+.knopf.gefahr { border-color: rgba(196, 130, 109, .6); color: var(--rost); background: transparent; }
+.knopf.klein { min-height: 36px; padding: 6px 14px; font-size: .9rem; }
+.knopf.flach { background: transparent; border-color: transparent; color: var(--mint); }
+.knopf.flach:hover { border-color: var(--linie); }
+
+input[type="text"], input[type="search"], input:not([type]), input[inputmode], select, textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--linie-hell); background: var(--bg2);
+  color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(156, 203, 180, .2); }
+textarea { font-family: var(--mono); font-size: .9rem; min-height: 160px; resize: vertical; }
+
+/* ---------- Meldungen ---------- */
+.meldung { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--linie); background: var(--bg2); }
+.meldung.fehler { border-color: rgba(196, 130, 109, .55); color: var(--rost); }
+.meldung.gut { border-color: rgba(156, 203, 180, .55); color: var(--mint); }
+
+/* ---------- PIN-Seite ---------- */
+.pin-seite { display: grid; place-items: center; padding: 24px; }
+.pin-karte { width: min(420px, 100%); text-align: center; padding: 34px 28px 26px; }
+.pin-form { display: grid; gap: 14px; margin-top: 26px; }
+.pin-form label { font-family: var(--mono); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--leise); }
+.pin-form input { font-family: var(--mono); font-size: 2rem; text-align: center; letter-spacing: .45em; padding: 12px 0 12px .45em; }
+.pin-form .leise { margin: 6px 0 0; font-size: .85rem; }
+
+/* ---------- App-Rahmen ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 12px max(18px, env(safe-area-inset-left));
+  background: rgba(20, 25, 20, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie);
+}
+.kopf .marke { font-size: 1.15rem; cursor: pointer; }
+.kopf .luecke { flex: 1; }
+.ich-chip { display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 14px; border-radius: 999px; border: 1px solid var(--linie); background: var(--panel); }
+.ich-chip .name { font-weight: 600; }
+.ich-chip .lvl { font-family: var(--mono); font-size: .78rem; color: var(--bg); background: var(--oliv); padding: 3px 9px; border-radius: 999px; }
+.inhalt { max-width: 1080px; margin: 0 auto; padding: 22px 18px 60px; }
+.zurueck { margin-bottom: 14px; }
+
+/* ---------- Startseite ---------- */
+.status-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.wert-gross { font-family: var(--mono); font-size: 2rem; font-weight: 500; color: var(--mint); line-height: 1.1; }
+.wert-gross small { font-size: .95rem; color: var(--leise); }
+.balken { height: 12px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--linie); overflow: hidden; margin-top: 10px; position: relative; }
+.balken > i { display: block; height: 100%; background: linear-gradient(90deg, var(--mint-dunkel), var(--mint)); border-radius: inherit; transition: width .5s; }
+.balken.oliv > i { background: linear-gradient(90deg, var(--oliv-dunkel), var(--oliv)); }
+.balken.segmente { background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 11 - 2px), rgba(20, 25, 20, .7) calc(100% / 11 - 2px) calc(100% / 11)); }
+.balken .marke-linie { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--bernstein); opacity: .8; }
+.streak-flamme { display: inline-block; width: 22px; height: 26px; vertical-align: -4px; margin-right: 4px; }
+
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.kachel {
+  position: relative; text-align: left; display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 18px; cursor: pointer;
+  border-radius: var(--radius); border: 1px solid var(--linie); background: linear-gradient(160deg, var(--panel2), var(--panel));
+  transition: border-color .15s, transform .1s, box-shadow .15s;
+}
+.kachel:hover { border-color: var(--mint-dunkel); box-shadow: 0 0 0 1px rgba(156, 203, 180, .15), 0 12px 30px rgba(0, 0, 0, .3); }
+.kachel:active { transform: scale(.98); }
+.kachel .symbol { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--bg2); border: 1px solid var(--linie); color: var(--mint); margin-bottom: 4px; }
+.kachel .symbol svg { width: 24px; height: 24px; }
+.kachel h3 { margin: 4px 0 0; }
+.kachel p { margin: 0; color: var(--leise); font-size: .92rem; }
+.kachel .rekord { margin-top: auto; font-family: var(--mono); font-size: .78rem; color: var(--oliv); }
+.kachel.prototyp::after { content: "PROTOTYP"; position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: .62rem; letter-spacing: .15em; color: var(--bernstein); border: 1px solid rgba(205, 177, 115, .5); padding: 2px 6px; border-radius: 6px; }
+.abschnitt-titel { display: flex; align-items: baseline; gap: 12px; margin: 30px 0 12px; }
+.abschnitt-titel::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--linie), transparent); }
+
+.powerups { display: flex; flex-wrap: wrap; gap: 10px; }
+.powerup { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 12px; border: 1px dashed var(--linie-hell); color: var(--dunkel); font-size: .9rem; }
+.powerup .chip { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--bg2); font-family: var(--mono); font-size: .8rem; }
+.powerup.frei { border-style: solid; border-color: var(--oliv); color: var(--text); background: rgba(170, 169, 107, .08); }
+.powerup.frei .chip { background: var(--oliv); color: var(--bg); }
+.powerup small { display: block; color: var(--leise); font-size: .75rem; }
+
+/* ---------- Drill ---------- */
+.drill { max-width: 720px; margin: 0 auto; }
+.drill-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.drill-kopf .fortschritt { flex: 1; display: flex; gap: 4px; }
+.drill-kopf .fortschritt i { flex: 1; height: 8px; border-radius: 3px; background: var(--bg2); border: 1px solid var(--linie); }
+.drill-kopf .fortschritt i.richtig { background: var(--mint); border-color: var(--mint); }
+.drill-kopf .fortschritt i.fast { background: var(--oliv); border-color: var(--oliv); }
+.drill-kopf .fortschritt i.falsch { background: var(--rost); border-color: var(--rost); }
+.drill-kopf .fortschritt i.jetzt { border-color: var(--mint); box-shadow: var(--glanz); }
+.punkte-anzeige { font-family: var(--mono); color: var(--mint); min-width: 70px; text-align: right; }
+.combo { font-family: var(--mono); font-size: .8rem; color: var(--bernstein); min-height: 1.2em; text-align: right; }
+.frage-karte { padding: 30px 26px; text-align: center; }
+.frage-karte .etikett { margin-bottom: 14px; display: block; }
+.frage-text { font-size: clamp(1.6rem, 4.4vw, 2.4rem); font-weight: 600; line-height: 1.2; margin: 6px 0 10px; word-break: break-word; }
+.frage-text.satz { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 500; }
+.frage-info { font-family: var(--mono); font-size: .85rem; color: var(--leise); }
+.hilfe { margin-top: 12px; font-style: italic; color: var(--salbei); font-size: .95rem; }
+.eingabe-zeile { display: flex; gap: 10px; align-items: stretch; margin-top: 22px; }
+.eingabe-zeile .vorsatz { display: grid; place-items: center; padding: 0 12px; font-family: var(--mono); color: var(--leise); border: 1px dashed var(--linie); border-radius: 10px; }
+.eingabe-zeile input { font-size: 1.3rem; text-align: center; font-family: var(--mono); }
+.optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 22px; }
+.option {
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--linie-hell); background: var(--bg2); cursor: pointer; text-align: center;
+  font-size: 1.08rem; font-weight: 500; transition: border-color .12s, background .12s;
+}
+.option:hover:not(:disabled) { border-color: var(--mint); }
+.option:disabled { cursor: default; }
+.option.richtig { border: 2px solid var(--mint); background: rgba(156, 203, 180, .2); color: var(--mint-hell); box-shadow: var(--glanz); }
+.option.falsch { border: 2px solid var(--rost); background: rgba(196, 130, 109, .16); color: var(--rost); }
+.option .taste { font-family: var(--mono); font-size: .72rem; color: var(--dunkel); margin-right: 8px; }
+.rueckmeldung { margin-top: 18px; padding: 16px 18px; border-radius: 12px; text-align: left; border: 1px solid var(--linie); background: var(--bg2); }
+.rueckmeldung.richtig { border-color: rgba(156, 203, 180, .6); }
+.rueckmeldung.fast { border-color: rgba(170, 169, 107, .7); }
+.rueckmeldung.falsch { border-color: rgba(196, 130, 109, .6); }
+.rueckmeldung .urteil { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .9rem; margin-bottom: 6px; font-family: var(--mono); }
+.richtig .urteil { color: var(--mint); } .fast .urteil { color: var(--oliv); } .falsch .urteil { color: var(--rost); }
+.rueckmeldung .loesung { font-size: 1.25rem; font-weight: 600; }
+.rueckmeldung .detail { color: var(--leise); font-size: .93rem; margin-top: 6px; }
+.rueckmeldung .detail b { color: var(--text); font-weight: 500; }
+.diff ins { text-decoration: none; background: rgba(156, 203, 180, .25); color: var(--mint-hell); border-radius: 3px; }
+.diff del { text-decoration: line-through; color: var(--rost); }
+.weiter-zeile { display: flex; justify-content: flex-end; margin-top: 16px; }
+.ergebnis { text-align: center; padding: 34px 24px; }
+.ergebnis .wert-gross { font-size: 3rem; }
+.rekord-band { display: inline-block; margin: 10px 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--bernstein); color: var(--bernstein); font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; }
+.punkt-flug { position: fixed; pointer-events: none; font-family: var(--mono); font-weight: 600; color: var(--mint); animation: flug .9s ease-out forwards; z-index: 200; }
+@keyframes flug { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-50px); } }
+.wackeln { animation: wackeln .35s; }
+@keyframes wackeln { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+/* ---------- Auswahl vor dem Drill ---------- */
+.auswahl-gitter { display: grid; gap: 16px; }
+.schalter-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.schalter { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--linie-hell); background: transparent; cursor: pointer; font-size: .95rem; }
+.schalter.an { background: var(--mint); border-color: var(--mint); color: var(--bg); font-weight: 600; }
+
+/* ---------- Wörterbuch ---------- */
+.wort-liste { display: grid; gap: 12px; margin-top: 16px; }
+.wort-karte { padding: 16px 18px; }
+.wort-karte .kopfzeile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.wort-karte .en { font-size: 1.3rem; font-weight: 600; color: var(--mint); }
+.wort-karte .de { font-size: 1.1rem; }
+.wort-karte .art { font-family: var(--mono); font-size: .75rem; color: var(--dunkel); }
+.wort-karte .erkl { margin: 8px 0 4px; }
+.wort-karte .bsp { color: var(--salbei); font-style: italic; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-family: var(--mono); font-size: .78rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--linie-hell); color: var(--leise); }
+.tag.mint { border-color: var(--mint-dunkel); color: var(--mint); }
+.ff-karte { border-color: rgba(205, 177, 115, .45); }
+.ff-karte .warn { color: var(--bernstein); font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; }
+
+/* ---------- Tierwahl ---------- */
+.tier-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 14px; max-height: 52vh; overflow-y: auto; padding: 2px 4px 2px 2px; }
+.tier { padding: 12px; border-radius: 10px; border: 1px solid var(--linie); background: var(--bg2); cursor: pointer; text-align: left; font-weight: 500; }
+.tier:hover { border-color: var(--mint); }
+.tier small { display: block; font-family: var(--mono); font-size: .7rem; color: var(--bernstein); font-weight: 400; }
+.code-anzeige { font-family: var(--mono); font-size: 3rem; letter-spacing: .4em; color: var(--mint); text-shadow: var(--glanz); padding-left: .4em; }
+
+/* ---------- Tabellen / Bestenlisten ---------- */
+.reiter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabelle { width: 100%; border-collapse: collapse; }
+.tabelle th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); padding: 8px 10px; border-bottom: 1px solid var(--linie); }
+.tabelle td { padding: 10px; border-bottom: 1px solid rgba(53, 66, 54, .6); }
+.tabelle td.zahl, .tabelle th.zahl { text-align: right; font-family: var(--mono); }
+.tabelle tr.ich td { background: rgba(156, 203, 180, .08); }
+.tabelle tr.klickbar { cursor: pointer; } .tabelle tr.klickbar:hover td { background: rgba(156, 203, 180, .05); }
+.platz { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-family: var(--mono); font-size: .85rem; background: var(--bg2); border: 1px solid var(--linie); }
+.platz.p1 { background: var(--mint); color: var(--bg); border-color: var(--mint); }
+.platz.p2 { background: var(--oliv); color: var(--bg); border-color: var(--oliv); }
+.platz.p3 { background: var(--salbei); color: var(--bg); border-color: var(--salbei); }
+.tabelle-huelle { overflow-x: auto; }
+
+/* ---------- Gruppen ---------- */
+.gruppen-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; }
+.gruppen-code { font-family: var(--mono); font-size: 1.6rem; letter-spacing: .3em; color: var(--oliv); }
+.mitglieder { display: grid; gap: 8px; margin-top: 14px; }
+.mitglied { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--linie); }
+.mitglied .name { flex: 1; font-weight: 500; }
+.platz-frei { border-style: dashed; color: var(--dunkel); }
+.zweispaltig { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+/* ---------- Dialog ---------- */
+.schleier { position: fixed; inset: 0; z-index: 300; background: rgba(10, 13, 10, .72); display: grid; place-items: center; padding: 20px; backdrop-filter: blur(3px); }
+.dialog { width: min(480px, 100%); max-height: 90vh; overflow: auto; }
+.dialog .knopf-reihe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+/* ---------- Lehrkraft ---------- */
+.lk-pin { font-family: var(--mono); font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: .25em; color: var(--mint); text-shadow: var(--glanz); line-height: 1; padding-left: .25em; }
+.lk-adresse { font-family: var(--mono); font-size: 1.2rem; color: var(--oliv); word-break: break-all; }
+.lk-raster { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(300px, 1.4fr); gap: 16px; }
+@media (max-width: 860px) { .lk-raster { grid-template-columns: 1fr; } }
+.mini-balken { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin-top: 10px; }
+.mini-balken div { flex: 1; background: linear-gradient(180deg, var(--mint), var(--mint-dunkel)); border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+.mini-balken div span { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: .6rem; color: var(--dunkel); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .konsole { padding: 16px; }
+  .frage-karte { padding: 24px 16px; }
+  .kopf .ich-chip .lvl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

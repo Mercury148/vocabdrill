@@ -1,0 +1,53 @@
+{
+  "hinweis": "PROTOTYP für Grammatikaufgaben. Aufbau: themen[] mit erklaerung (deutsch, kurz) und aufgaben[]. Jede Aufgabe: satz mit ___ als Lücke, optionen[], loesung (genau eine der optionen), erklaerung. Weitere Aufgabentypen (Satzumstellung, freie Eingabe) sind in KONZEPT-GRAMMATIK.md vorgesehen.",
+  "themen": [
+    {
+      "id": "if1",
+      "titel": "Conditional sentences – type 1",
+      "erklaerung": "Bedingung, die wahrscheinlich eintritt: if + simple present, Hauptsatz mit will + Infinitiv.",
+      "aufgaben": [
+        { "satz": "If it ___ tomorrow, we will stay at home.", "optionen": ["rains", "will rain", "rained", "would rain"], "loesung": "rains", "erklaerung": "Im if-Satz Typ 1 steht das simple present – kein will." },
+        { "satz": "If you study hard, you ___ the test.", "optionen": ["will pass", "pass", "would pass", "passed"], "loesung": "will pass", "erklaerung": "Im Hauptsatz steht will + Infinitiv." },
+        { "satz": "She ___ angry if you don't call her.", "optionen": ["will be", "is being", "would be", "was"], "loesung": "will be", "erklaerung": "Hauptsatz Typ 1: will + Infinitiv." },
+        { "satz": "If we ___ now, we'll catch the bus.", "optionen": ["leave", "will leave", "left", "had left"], "loesung": "leave", "erklaerung": "if + simple present." },
+        { "satz": "You'll feel better if you ___ some water.", "optionen": ["drink", "will drink", "drank", "would drink"], "loesung": "drink", "erklaerung": "Der if-Satz kann auch hinten stehen – trotzdem simple present." }
+      ]
+    },
+    {
+      "id": "if2",
+      "titel": "Conditional sentences – type 2",
+      "erklaerung": "Bedingung, die unwahrscheinlich oder nur gedacht ist: if + simple past, Hauptsatz mit would + Infinitiv.",
+      "aufgaben": [
+        { "satz": "If I ___ a lot of money, I would travel around the world.", "optionen": ["had", "have", "would have", "will have"], "loesung": "had", "erklaerung": "Typ 2: if + simple past." },
+        { "satz": "If she lived in London, she ___ the Tube every day.", "optionen": ["would take", "will take", "takes", "took"], "loesung": "would take", "erklaerung": "Hauptsatz Typ 2: would + Infinitiv." },
+        { "satz": "If I ___ you, I would apologize.", "optionen": ["were", "am", "would be", "will be"], "loesung": "were", "erklaerung": "Feste Wendung: If I were you … (auch was ist in der Umgangssprache möglich)." },
+        { "satz": "What ___ you do if you found a wallet in the street?", "optionen": ["would", "will", "do", "did"], "loesung": "would", "erklaerung": "Frage im Hauptsatz Typ 2: would + Subjekt + Infinitiv." },
+        { "satz": "We would go swimming if the water ___ warmer.", "optionen": ["was", "is", "will be", "would be"], "loesung": "was", "erklaerung": "if + simple past (hier: was/were)." }
+      ]
+    },
+    {
+      "id": "passiv",
+      "titel": "The passive",
+      "erklaerung": "Passiv: Form von be + past participle (3. Form). Wichtig ist die Handlung, nicht wer sie ausführt.",
+      "aufgaben": [
+        { "satz": "English ___ in many countries.", "optionen": ["is spoken", "speaks", "is speaking", "spoke"], "loesung": "is spoken", "erklaerung": "Simple present passive: is/are + past participle." },
+        { "satz": "The bridge ___ in 1890.", "optionen": ["was built", "is built", "built", "has build"], "loesung": "was built", "erklaerung": "Simple past passive: was/were + past participle." },
+        { "satz": "The results ___ next week.", "optionen": ["will be published", "will publish", "are publishing", "were published"], "loesung": "will be published", "erklaerung": "Future passive: will be + past participle." },
+        { "satz": "My bike ___ ! I can't find it anywhere.", "optionen": ["has been stolen", "has stolen", "is stealing", "stole"], "loesung": "has been stolen", "erklaerung": "Present perfect passive: has/have been + past participle." },
+        { "satz": "The letters ___ by the secretary every morning.", "optionen": ["are opened", "open", "are opening", "opened"], "loesung": "are opened", "erklaerung": "Regelmäßige Handlung im Passiv: are + past participle; by nennt, wer es tut." }
+      ]
+    },
+    {
+      "id": "perfect",
+      "titel": "Present perfect or simple past?",
+      "erklaerung": "Simple past: abgeschlossen, mit Zeitangabe in der Vergangenheit (yesterday, in 2020, ago). Present perfect: Bezug zur Gegenwart, oft mit ever, never, already, yet, since, for.",
+      "aufgaben": [
+        { "satz": "I ___ to Scotland last summer.", "optionen": ["went", "have gone", "have been", "go"], "loesung": "went", "erklaerung": "last summer ist eine abgeschlossene Zeit → simple past." },
+        { "satz": "___ you ever ___ a horse?", "optionen": ["Have … ridden", "Did … ride", "Do … ride", "Had … rode"], "loesung": "Have … ridden", "erklaerung": "ever (jemals bis jetzt) → present perfect." },
+        { "satz": "She ___ here since 2019.", "optionen": ["has lived", "lived", "lives", "is living"], "loesung": "has lived", "erklaerung": "since + Zeitpunkt, bis heute → present perfect." },
+        { "satz": "We ___ the film two days ago.", "optionen": ["saw", "have seen", "see", "have saw"], "loesung": "saw", "erklaerung": "ago → simple past." },
+        { "satz": "I can't go out – I ___ my homework yet.", "optionen": ["haven't finished", "didn't finish", "don't finish", "wasn't finishing"], "loesung": "haven't finished", "erklaerung": "yet + Folge für jetzt → present perfect." }
+      ]
+    }
+  ]
+}

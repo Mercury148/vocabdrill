@@ -1,0 +1,137 @@
+# VocabDrill – Startwortschatz Klasse 9, CEFR B1+ (Platzhalter, NICHT die Originalliste aus Access 5 Hessen)
+# Wird beim Start vom Server eingelesen (server/inhalte.js).
+# Zeile: englisch | deutsch | wortart | englische Erklärung | Beispielsatz | Synonyme (Komma)
+# Mehrere richtige Antworten mit ";" trennen. Verben mit "to" – beim Prüfen ist "to" freiwillig.
+# Neues Thema: Zeile mit "## Name"
+
+## Media & technology
+to access | zugreifen auf; Zugang haben zu | verb | to be able to get, use or see something | You can access the internet from any classroom. | reach, get into
+addicted | süchtig | adj | unable to stop doing or using something | Some teens feel addicted to their phones. | hooked, dependent
+to affect | beeinflussen; sich auswirken auf | verb | to have an influence on someone or something | Social media can affect your mood. | influence, impact
+the advertisement | die Werbung; die Anzeige | noun | a picture, film or text that tries to make people buy something | The advertisement promised free delivery. | commercial, advert
+reliable | zuverlässig | adj | something you can trust to work well or be true | Wikipedia is not always a reliable source. | dependable, trustworthy
+the source | die Quelle | noun | the place where information comes from | Always check the source of a news story. | origin
+to share | teilen | verb | to let other people see, use or have something too | She shared the video with her friends. | pass on, post
+the privacy | die Privatsphäre | noun | the right to keep your personal life secret | Check your privacy settings regularly. | confidentiality
+to delete | löschen | verb | to remove something, especially from a computer | He deleted the photo after a few minutes. | erase, remove
+the device | das Gerät | noun | a machine or tool made for a special purpose | Please switch off all electronic devices. | gadget, appliance
+to download | herunterladen | verb | to copy data from the internet to your computer or phone | You can download the app for free. |
+fake | gefälscht; falsch | adj | not real, but made to look real | The account was full of fake news. | false, counterfeit
+to spread | (sich) verbreiten | verb | to move to more places or people | Rumours spread quickly online. | circulate, distribute
+the screen time | die Bildschirmzeit | noun | the time you spend looking at a phone, computer or TV | My parents want to limit my screen time. |
+the influencer | der/die Influencer(in) | noun | a person who uses social media to make followers buy or think something | The influencer got paid to show the shoes. |
+to search | suchen | verb | to look carefully for something | I searched the web for a good recipe. | look for, seek
+the evidence | der Beweis; die Beweise | noun | facts or signs that show something is true | There is no evidence that the story is true. | proof
+to post | posten; veröffentlichen | verb | to put a message or picture on a website | He posted a picture of his new bike. | upload, publish
+anonymous | anonym | adj | without a name, so nobody knows who did it | She got an anonymous message. | unnamed, unknown
+the cyberbullying | das Cybermobbing | noun | using the internet or phones to hurt or frighten someone | Cyberbullying is a serious problem at many schools. | online harassment
+
+## Environment & climate
+the environment | die Umwelt | noun | the natural world of land, water, air, plants and animals | We must protect the environment. | nature, surroundings
+to protect | schützen | verb | to keep someone or something safe | Trees protect the soil from erosion. | defend, guard, shield
+the pollution | die Verschmutzung | noun | damage to air, water or land by harmful substances | Air pollution is a big problem in cities. | contamination
+to reduce | verringern; reduzieren | verb | to make something smaller in size or amount | We should reduce our plastic waste. | decrease, cut, lower
+the waste | der Abfall; die Verschwendung | noun | things that are thrown away because they are not needed | Food waste is a global problem. | rubbish, garbage, trash
+renewable | erneuerbar | adj | can be replaced naturally and will not run out | Wind and solar are renewable energies. | sustainable
+the drought | die Dürre | noun | a long time without rain | The drought destroyed the harvest. | dry spell
+the flood | die Flut; das Hochwasser | noun | a lot of water covering an area that is usually dry | The flood damaged hundreds of homes. |
+to recycle | recyceln; wiederverwerten | verb | to treat used things so they can be used again | We recycle paper and glass. | reuse, reprocess
+the species | die Art; die Spezies | noun | a group of animals or plants of the same kind | Many species are in danger of dying out. |
+endangered | vom Aussterben bedroht; gefährdet | adj | at risk of no longer existing | The snow leopard is an endangered animal. | threatened, at risk
+to consume | verbrauchen; konsumieren | verb | to use something such as energy, food or goods | Cars consume a lot of fuel. | use up
+the emission | die Emission; der Ausstoß | noun | gas or other substance sent into the air | Carbon emissions must be cut. | discharge, release
+sustainable | nachhaltig | adj | able to continue for a long time without harming the environment | We need a more sustainable way of life. | eco-friendly, green
+to warn | warnen | verb | to tell someone that something bad might happen | Scientists warn about rising sea levels. | alert, caution
+the temperature | die Temperatur | noun | how hot or cold something is | The temperature rose to 38 degrees. |
+to save | retten; sparen | verb | to keep someone safe from danger; to keep money or energy for later | Switch off the lights to save energy. | rescue, conserve
+the disaster | die Katastrophe | noun | a sudden event that causes great damage | The earthquake was a terrible disaster. | catastrophe, tragedy
+to prevent | verhindern; vorbeugen | verb | to stop something from happening | We can prevent fires by being careful. | stop, avoid, block
+the solution | die Lösung | noun | a way to solve a problem | There is no easy solution to climate change. | answer, fix
+
+## Work & future
+the career | die Karriere; die Laufbahn | noun | the jobs you do during your working life | She wants a career in medicine. | profession, occupation
+to apply (for) | sich bewerben (um) | verb | to formally ask for a job or a place | He applied for a job at the bank. |
+the application | die Bewerbung | noun | a formal request for a job, a place at school etc. | Send your application by Friday. |
+the experience | die Erfahrung | noun | knowledge or skill you get from doing something | Do you have any work experience? | practice, know-how
+the skill | die Fähigkeit; die Fertigkeit | noun | the ability to do something well | Good communication skills are important. | ability, talent
+the salary | das Gehalt | noun | money you get every month for your work | Nurses should get a higher salary. | pay, income, wage
+the employer | der/die Arbeitgeber(in) | noun | a person or company that pays people to work for them | My employer gave me a day off. | boss
+the employee | der/die Arbeitnehmer(in); der/die Angestellte | noun | a person who is paid to work for someone | The company has 500 employees. | worker, staff member
+the internship | das Praktikum | noun | a short period of work to get experience | I did a two-week internship at a hospital. | work placement, traineeship
+to earn | verdienen | verb | to get money for work you do | She earns ten euros an hour. | make, gain
+responsible | verantwortlich; verantwortungsbewusst | adj | having the duty to take care of something; able to be trusted | He is responsible for the team. | in charge, reliable
+the interview | das Vorstellungsgespräch; das Interview | noun | a meeting where someone asks you questions, for example for a job | The interview went really well. |
+to improve | verbessern | verb | to make something better | I want to improve my English. | enhance, develop
+the opportunity | die Gelegenheit; die Chance | noun | a chance to do something | This is a great opportunity for you. | chance, possibility
+to require | erfordern; benötigen | verb | to need something | The job requires good English. | need, demand
+the qualification | die Qualifikation; der Abschluss | noun | an exam or course you passed that shows you can do a job | You need the right qualifications. | certificate, degree
+confident | selbstbewusst; zuversichtlich | adj | sure about your own abilities | She felt confident before the test. | self-assured, sure
+to succeed | Erfolg haben | verb | to achieve what you wanted to do | If you work hard, you will succeed. | achieve, make it
+the goal | das Ziel | noun | something you hope to achieve | My goal is to become a pilot. | aim, target, objective
+to achieve | erreichen; schaffen | verb | to succeed in doing something after a lot of effort | She achieved her goal of running a marathon. | accomplish, reach
+
+## Society & politics
+the government | die Regierung | noun | the group of people who control a country | The government introduced a new law. | administration
+the law | das Gesetz; das Recht | noun | an official rule that everyone in a country must follow | It is against the law to steal. | rule, regulation
+the right | das Recht | noun | something that you are allowed to have or do | Everyone has the right to education. | entitlement
+equal | gleich; gleichberechtigt | adj | the same in size, value or rights | Women and men should get equal pay. | the same, identical
+to vote | wählen; abstimmen | verb | to choose someone or something in an election | You can vote when you are eighteen. | elect
+the election | die Wahl | noun | the time when people vote to choose a government | The next election is in autumn. | vote, ballot
+the citizen | der/die Bürger(in) | noun | a person who legally belongs to a country | All citizens have the same rights. | resident, national
+to protest | protestieren | verb | to show publicly that you do not agree with something | Students protested against the new rules. | demonstrate, object
+the society | die Gesellschaft | noun | people in general living together in a community | Our society is getting older. | community, the public
+the poverty | die Armut | noun | the state of being very poor | Millions of children live in poverty. | hardship, need
+the discrimination | die Diskriminierung | noun | treating a person or group unfairly because of who they are | Discrimination at work is illegal. | prejudice, injustice
+to support | unterstützen | verb | to help someone or agree with an idea | My family supports me in everything. | help, back
+the immigrant | der/die Einwanderer(in) | noun | a person who comes to live in a new country | Many immigrants came to New York. | newcomer, migrant
+the freedom | die Freiheit | noun | the right to act, speak or think as you want | Freedom of speech is important. | liberty, independence
+to decide | entscheiden; beschließen | verb | to choose what to do after thinking about it | We decided to stay at home. | choose, determine
+the opinion | die Meinung | noun | what you think about something | In my opinion, school should start later. | view, point of view
+fair | fair; gerecht | adj | treating everyone equally | That's not fair! | just, equal
+to solve | lösen | verb | to find an answer to a problem | We need to solve this problem together. | fix, resolve, work out
+the community | die Gemeinschaft; die Gemeinde | noun | the people who live in one area or share something | The community built a new playground. | society, neighbourhood
+to volunteer | ehrenamtlich arbeiten; sich freiwillig melden | verb | to offer to do something without being paid | She volunteers at an animal shelter. |
+
+## Travel & cultures
+the destination | das Reiseziel; der Zielort | noun | the place someone is travelling to | Our destination is Dublin. | goal, end point
+the accommodation | die Unterkunft | noun | a place to stay, like a hotel or flat | We booked cheap accommodation. | lodging, housing
+abroad | im Ausland; ins Ausland | adv | in or to a foreign country | She wants to study abroad. | overseas
+the journey | die Reise; die Fahrt | noun | travelling from one place to another, especially over a long distance | The journey took twelve hours. | trip, voyage
+to explore | erkunden; erforschen | verb | to travel around a place to learn about it | We explored the old town on foot. | discover, investigate
+the custom | der Brauch; die Sitte | noun | a traditional way of doing something | It is a custom to give presents. | tradition, habit
+the culture | die Kultur | noun | the way of life, art and beliefs of a group of people | I love learning about other cultures. |
+the native speaker | der/die Muttersprachler(in) | noun | someone who learned a language as a child | Our teacher is a native speaker of English. |
+foreign | fremd; ausländisch | adj | from or in another country | Do you speak a foreign language? | overseas, international
+to recommend | empfehlen | verb | to suggest that something is good | I can recommend this restaurant. | suggest, advise
+the sight | die Sehenswürdigkeit; der Anblick | noun | an interesting place that tourists visit | We saw all the famous sights of London. | attraction, landmark
+crowded | überfüllt | adj | full of people | The beach was very crowded. | packed, full
+to book | buchen | verb | to arrange to have a seat, room or ticket | We booked a flight to Edinburgh. | reserve
+the luggage | das Gepäck | noun | the bags you take on a journey | Don't leave your luggage alone. | baggage, suitcases
+the border | die Grenze | noun | the line between two countries | We crossed the border into Canada. | frontier, boundary
+to arrive | ankommen | verb | to reach a place | The train arrived on time. | come, reach, get to
+the departure | die Abfahrt; der Abflug | noun | leaving a place, especially at the start of a journey | Departure is at 6 a.m. | leaving
+to experience | erleben; erfahren | verb | to have something happen to you | I want to experience life in another country. | go through, live through
+the heritage | das Erbe | noun | the history, traditions and buildings of a country | The castle is part of Scotland's heritage. | tradition, legacy
+to admire | bewundern | verb | to respect and like someone or something | I admire people who help others. | respect, look up to
+
+## Relationships & feelings
+the relationship | die Beziehung | noun | the way two people or groups feel and behave towards each other | They have a good relationship. | connection, bond
+to argue | (sich) streiten; argumentieren | verb | to speak angrily to someone because you disagree | My brother and I often argue. | quarrel, fight
+to trust | vertrauen | verb | to believe that someone is honest and good | I trust my best friend completely. | rely on, believe in
+jealous | eifersüchtig; neidisch | adj | unhappy because someone has something you want | He was jealous of his sister's new phone. | envious
+the peer pressure | der Gruppenzwang | noun | the feeling that you must do what people your age do | Peer pressure made him start smoking. |
+lonely | einsam | adj | sad because you are alone | She felt lonely in the new city. | alone, isolated
+to apologize | sich entschuldigen | verb | to say that you are sorry | You should apologize to her. | say sorry
+the behaviour | das Verhalten | noun | the way someone acts | His behaviour in class was terrible. | conduct, manners
+to deal with | umgehen mit; sich kümmern um | verb | to take action to solve a problem | How do you deal with stress? | handle, cope with, manage
+embarrassed | verlegen; peinlich berührt | adj | feeling silly or ashamed in front of others | I was so embarrassed when I fell over. | ashamed, awkward
+to encourage | ermutigen; fördern | verb | to give someone support or confidence | My coach encouraged me to keep going. | support, motivate, inspire
+the advice | der Rat; die Ratschläge | noun | an opinion about what someone should do | Can you give me some advice? | tip, recommendation
+anxious | ängstlich; besorgt | adj | worried and nervous | She was anxious about the exam. | worried, nervous, uneasy
+to respect | respektieren; achten | verb | to have a good opinion of someone | We respect each other's opinions. | admire, value
+grateful | dankbar | adj | wanting to thank someone | I'm grateful for your help. | thankful
+to forgive | vergeben; verzeihen | verb | to stop being angry with someone | Can you ever forgive me? | pardon, excuse
+the conflict | der Konflikt | noun | a serious disagreement | They tried to solve the conflict peacefully. | disagreement, dispute, clash
+to rely on | sich verlassen auf | verb | to need or trust someone or something | You can always rely on me. | depend on, count on, trust
+upset | aufgebracht; traurig; bestürzt | adj | unhappy or worried because something bad happened | She was upset about the bad mark. | sad, unhappy, hurt
+to ignore | ignorieren | verb | to pay no attention to someone or something | He ignored my message. | disregard, overlook
