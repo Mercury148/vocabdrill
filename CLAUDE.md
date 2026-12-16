@@ -56,8 +56,8 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 
 ## SpielerInnennamen und Gruppen
 
-- SuS **wählen** einen Namen aus `inhalte/tiere.txt` (Tiere, die in den letzten 150 Jahren gelebt haben; ausgestorbene
-  mit Jahreszahl). **Keine frei eingegebenen Namen**, nichts selbst generieren. Jeder Name nur **einmal**, first come,
+- SuS **wählen** einen Namen aus `inhalte/tiere.txt` (Tiere, die in den letzten **500 Jahren** gelebt haben, also seit
+  1526; ausgestorbene mit Jahreszahl, z. B. Dodo † 1681). Keine Namen, die in Klasse 9 zu Wortwitzen einladen. **Keine frei eingegebenen Namen**, nichts selbst generieren. Jeder Name nur **einmal**, first come,
   first served (Prüfung am Server). Liste darf ergänzt werden.
 - Allgemein: **Kein frei eingegebener Text, den andere SuS sehen** (Schutz vor Beleidigungen/Mobbing). Gruppennamen
   kommen ebenfalls aus einer festen Liste (`GRUPPENNAMEN` in `server/server.js`).
@@ -74,14 +74,24 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 - **Gruppenwertung** = Durchschnitt der KP pro Mitglied (kleine Gruppen nicht im Nachteil), gewertet ab 2 Mitgliedern.
 - **Streak** = Schultage in Folge mit mindestens 20 XP. Samstag/Sonntag unterbrechen nicht.
 - **Combo** in einer Runde: ab 3 richtigen in Folge +10 % je weitere 3, höchstens +50 %.
-- **Powerups** werden pro Woche durch Lernen freigeschaltet (Scanner, Schild, Overdrive, Doppelzug, Präzision). Ihre
-  Wirkung kommt mit dem Gruppenkampf.
+- **Powerups** werden pro Woche durch Lernen freigeschaltet (Scanner, Schild, Overdrive, Doppelzug, Präzision) und je
+  SchülerIn einmal pro Woche in den Sektoren eingesetzt.
 - Woche = ISO-Kalenderwoche (Montag 0 Uhr, Uhrzeit des Rechners).
 - Werte für Punkte und Limits stehen nur in `server/spiel.js`. Wer sie ändert, ändert diese Liste mit.
 
-## Gruppenkampf
+## Gruppenkampf: PvP und PvE
 
-- **Noch offen:** drei Vorschläge in `KONZEPT-GRUPPENKAMPF.md`. Erst bauen, wenn die NutzerIn sich entschieden hat.
+Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` – bei Änderungen dort mitpflegen.
+
+- **PvP – Sektoren** (`server/karte.js`, Zeichnung `web/karte.js`): 37 Sechseck-Sektoren, jeder = Wortfeld/Unit.
+  Energie kommt aus den Kampfpunkten der Gruppe (mit Wochenlimit); eingesetzt wird sie **nur durch Lernen im Wortfeld
+  des Sektors** (Einsatz-Runde, ab 7/10). Auswertung montags 0 Uhr. Basen sind nicht angreifbar.
+- **PvE – Raid-Bosse** (`server/raid.js`): ein Boss pro Woche, jede richtige Antwort ist ein Treffer (in Höhe der
+  Kampfpunkte), Schwäche ×2. **Schildkerne** sorgen dafür, dass nur mehrere Gruppen zusammen gewinnen können.
+  Belohnung: Energie für die Sektoren und Trophäen.
+- Grundsätze: Fortschritt im Kampf entsteht **nur durch Lernen**, nie durch Klicken oder Zeit. Alles läuft über die
+  gedeckelten Kampfpunkte, damit das Feld ausgeglichen bleibt. Fremde Energie bleibt verborgen (außer Scanner).
+  Kampfregeln nur am Server prüfen.
 
 ## Daten (server/speicher.js)
 
@@ -121,7 +131,7 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 - Ohne Electron starten: `node server/start.js --daten <ordner>` (gibt Adresse, PIN und Lehrkraft-Link aus).
 - Desktop-Programm: `npm ci`, dann `npm start` (unter Linux im Container: `xvfb-run -a node_modules/.bin/electron . --no-sandbox`).
   Das gepackte Programm lässt sich im Container mit `npx electron-builder --linux dir` prüfen (gleiches `app.asar` wie am Mac).
-- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak). Oberfläche mit Playwright prüfen, z. B.
+- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Sektoren, Raid). Oberfläche mit Playwright prüfen, z. B.
   `devices['Galaxy Tab S4 landscape']` und `devices['Pixel 7']`.
 - **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
   dann *Actions → Programm bauen* starten (`.github/workflows/programm-bauen.yml`; baut das Mac-DMG, Windows nur mit

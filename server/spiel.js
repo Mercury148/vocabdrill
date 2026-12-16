@@ -21,11 +21,11 @@ const KAMPF_MAX = 550;
 // Powerups: werden mit Lernen in der laufenden Woche freigeschaltet (je eins pro Woche). Was sie im Gruppenkampf
 // bewirken, hängt vom gewählten Kampfmodus ab (KONZEPT-GRUPPENKAMPF.md).
 const POWERUPS = [
-  { id: "scanner", name: "Scanner", text: "ab 150 XP in dieser Woche", pruefe: s => s.wocheXp >= 150 },
-  { id: "schild", name: "Schild", text: "ab 350 XP in dieser Woche", pruefe: s => s.wocheXp >= 350 },
-  { id: "overdrive", name: "Overdrive", text: "5 Schultage Streak", pruefe: s => s.streak >= 5 },
-  { id: "doppelzug", name: "Doppelzug", text: "ab 600 XP in dieser Woche", pruefe: s => s.wocheXp >= 600 },
-  { id: "fehlerfrei", name: "Präzision", text: "eine Runde ohne Fehler in dieser Woche", pruefe: s => s.perfekt }
+  { id: "scanner", name: "Scanner", text: "ab 150 XP in dieser Woche", wirkung: "Energie aller Gruppen in einem Sektor sehen", pruefe: s => s.wocheXp >= 150 },
+  { id: "schild", name: "Schild", text: "ab 350 XP in dieser Woche", wirkung: "Eigener Sektor kann diese Woche nicht verloren gehen", pruefe: s => s.wocheXp >= 350 },
+  { id: "overdrive", name: "Overdrive", text: "5 Schultage Streak", wirkung: "+50 % auf eure Energie in einem Sektor", pruefe: s => s.streak >= 5 },
+  { id: "doppelzug", name: "Doppelzug", text: "ab 600 XP in dieser Woche", wirkung: "Einen nicht angrenzenden Sektor angreifen", pruefe: s => s.wocheXp >= 600 },
+  { id: "fehlerfrei", name: "Präzision", text: "eine Runde ohne Fehler in dieser Woche", wirkung: "Gewinnt einen Gleichstand in einem Sektor", pruefe: s => s.perfekt }
 ];
 
 const RANG = ["KadettIn", "FunkerIn", "NavigatorIn", "PilotIn", "KommandantIn", "Orbit-Legende"];
@@ -102,7 +102,8 @@ function gutschreiben(s, xp, jetzt = new Date()) {
 
 function powerups(s) {
   const zustand = { wocheXp: wocheXp(s), streak: streakAktuell(s), perfekt: s.perfektWoche === isoWoche() };
-  return POWERUPS.map(p => ({ id: p.id, name: p.name, text: p.text, frei: !!p.pruefe(zustand) }));
+  const benutzt = (s.powerupsBenutzt && s.powerupsBenutzt[isoWoche()]) || [];
+  return POWERUPS.map(p => ({ id: p.id, name: p.name, text: p.text, wirkung: p.wirkung, frei: !!p.pruefe(zustand), benutzt: benutzt.includes(p.id) }));
 }
 
 // Öffentliches Bild einer SchülerIn (für die SuS selbst)

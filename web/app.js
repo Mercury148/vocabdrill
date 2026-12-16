@@ -35,9 +35,24 @@
     woerterbuch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>',
     grammatik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg>',
     gruppe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>',
+    sektoren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 2.3v4.6L8 12.2 4 9.9V5.3zM16 7.6l4 2.3v4.6l-4 2.3-4-2.3V9.9zM8 12.2l4 2.3v4.6L8 21.4l-4-2.3v-4.6z"/></svg>',
+    raid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9 11l2 2 4-4"/></svg>',
     bestenliste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>'
   };
   const FLAMME = '<svg class="streak-flamme" viewBox="0 0 22 26"><path d="M11 1c1 5 7 7 7 14a7 7 0 01-14 0c0-4 2-6 3-8 0 3 1 4 2.5 4C9 8 10 5 11 1z" fill="#cdb173" opacity=".9"/><path d="M11 13c.5 2.5 3 3.5 3 6.5a3 3 0 01-6 0c0-2 1.5-3 3-6.5z" fill="#141914" opacity=".55"/></svg>';
+
+  // Retro-Boss: Gehäuse mit Antennen, Auge und dem Zeichen seiner Schwäche
+  function bossBild(boss, besiegt) {
+    const zeichen = { falschfreund: "≠", typotitan: "Aa", synonymonster: "≈", grammatron: "if", kraken: "⇄" }[boss.id] || "?";
+    const tentakel = boss.id === "kraken" ? '<path d="M40 128c-6 18 6 30-8 40M62 132c0 18 10 24 4 38M98 132c0 18-10 24-4 38M120 128c6 18-6 30 8 40" stroke="#7fa08a" stroke-width="6" fill="none" stroke-linecap="round"/>' : '<path d="M52 132l-8 30M108 132l8 30" stroke="#5d8c77" stroke-width="7" stroke-linecap="round"/>';
+    return `<svg class="boss-bild${besiegt ? " besiegt" : ""}" viewBox="0 0 160 180" aria-hidden="true">
+      <path d="M58 30L46 8M102 30l12-22" stroke="#aaa96b" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="8" r="5" fill="#cdb173"/><circle cx="114" cy="8" r="5" fill="#cdb173"/>
+      ${tentakel}
+      <rect x="24" y="28" width="112" height="108" rx="26" fill="#263027" stroke="#9ccbb4" stroke-width="3"/>
+      <rect x="38" y="44" width="84" height="40" rx="12" fill="#141914" stroke="#354236" stroke-width="2"/>
+      <circle cx="80" cy="64" r="13" fill="${besiegt ? "#66735f" : "#c4826d"}"/><circle cx="80" cy="64" r="5" fill="#141914"/>
+      <text x="80" y="120" text-anchor="middle" font-family="Chakra, sans-serif" font-weight="700" font-size="26" fill="#aaa96b">${zeichen}</text></svg>`;
+  }
 
   const MODI = {
     rechtschreibung: { titel: "Rechtschreib-Drill", text: "Deutsch → Englisch tippen. Jeder Buchstabe zählt.", punkte: 10 },
@@ -101,7 +116,7 @@
     try { const r = await api("/api/tiere"); tiere = r.tiere; } catch (e) { return fehler(e); }
     ziel.innerHTML = `<input type="search" id="suche" placeholder="Tier suchen … (${tiere.length} frei)" autocomplete="off">
       <div class="tier-gitter" id="tiere"></div>
-      <p class="leise" style="margin-top:10px">Mit Jahreszahl: Arten, die in den letzten 150 Jahren ausgestorben sind.</p>`;
+      <p class="leise" style="margin-top:10px">Zur Wahl stehen Tiere der letzten 500 Jahre. Mit Jahreszahl: Arten, die seitdem ausgestorben sind.</p>`;
     const zeichne = () => {
       const q = $("#suche").value.trim().toLowerCase();
       $("#tiere").innerHTML = tiere.filter(t => !q || t.name.toLowerCase().includes(q)).map(t =>
@@ -125,7 +140,8 @@
 
   /* ---------- Startseite ---------- */
   async function zeigeHome() {
-    try { const r = await api("/api/ich"); if (!r.angemeldet) return zeigeStart(); profil = r.profil; } catch (e) { return fehler(e); }
+    let raid = null;
+    try { const r = await api("/api/ich"); if (!r.angemeldet) return zeigeStart(); profil = r.profil; raid = await api("/api/raid"); } catch (e) { return fehler(e); }
     zeigeIch();
     const p = profil;
     const lvlAnteil = Math.min(100, 100 * (p.xp - p.von) / Math.max(1, p.bis - p.von));
@@ -133,6 +149,10 @@
     const kampfAnteil = Math.min(100, 100 * p.kampfpunkte / p.kampfMax);
     const stufe1 = 100 * 300 / p.kampfMax;
     ansicht.innerHTML = `
+      ${raid ? `<div class="konsole boss-banner" id="boss-banner" role="button" tabindex="0">${bossBild(raid.boss, raid.besiegt)}
+        <div style="flex:1"><span class="etikett">Raid-Boss der Woche${raid.besiegt ? " · besiegt" : ""}</span><div style="font-weight:600;font-size:1.15rem">${esc(raid.boss.name)}</div>
+        <div class="hp-balken"><i style="width:${100 * raid.rest / raid.max}%"></i></div></div>
+        <div class="leise" style="text-align:right">Schwäche:<br><b style="color:var(--text)">${esc(MODI[raid.boss.schwaeche].titel)}</b></div></div>` : ""}
       <div class="status-reihe">
         <div class="konsole"><span class="etikett">Level ${p.level} · ${esc(p.rang)}</span>
           <div class="wert-gross">${zahl(p.xp)} <small>XP</small></div>
@@ -157,13 +177,16 @@
       <div class="abschnitt-titel"><span class="etikett">Crew &amp; Rangliste</span></div>
       <div class="kacheln">
         <button class="kachel" data-ziel="gruppe"><span class="symbol">${SYM.gruppe}</span><h3>Meine Gruppe</h3><p>${p.gruppe ? "Deine Crew und ihr Platz in der Wochenwertung." : "Gründe eine Gruppe oder tritt einer bei (max. 5)."}</p></button>
+        <button class="kachel" data-ziel="sektoren"><span class="symbol">${SYM.sektoren}</span><h3>Sektoren</h3><p>PvP: Erobert mit eurer Gruppe Sektoren auf der Karte. Jeder Sektor ist ein Wortfeld.</p></button>
+        <button class="kachel" data-ziel="raid"><span class="symbol">${SYM.raid}</span><h3>Raid-Boss</h3><p>PvE: Nur mehrere Gruppen zusammen können den Boss der Woche besiegen.</p></button>
         <button class="kachel" data-ziel="bestenliste"><span class="symbol">${SYM.bestenliste}</span><h3>Highscores</h3><p>Gruppen, Woche, Gesamt-XP, Streaks und Rekorde je Modus.</p></button>
       </div>
       <div class="abschnitt-titel"><span class="etikett">Powerups dieser Woche</span></div>
-      <div class="powerups">${p.powerups.map(u => `<div class="powerup ${u.frei ? "frei" : ""}"><span class="chip">${u.frei ? "✓" : "–"}</span><div>${esc(u.name)}<small>${esc(u.text)}</small></div></div>`).join("")}</div>
-      <p class="leise" style="margin-top:10px">Powerups werden im Gruppenkampf eingesetzt. Der Kampfmodus wird gerade gebaut.</p>`;
+      <div class="powerups">${p.powerups.map(u => `<div class="powerup ${u.frei && !u.benutzt ? "frei" : ""}" title="${esc(u.wirkung)}"><span class="chip">${u.benutzt ? "●" : u.frei ? "✓" : "–"}</span><div>${esc(u.name)}<small>${u.benutzt ? "diese Woche eingesetzt" : esc(u.text)}</small></div></div>`).join("")}</div>
+      <p class="leise" style="margin-top:10px">Powerups setzt du in den Sektoren ein – jedes einmal pro Woche.</p>`;
     ansicht.querySelectorAll("[data-modus]").forEach(b => b.onclick = () => zeigeAuswahl(b.dataset.modus));
-    ansicht.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => ({ woerterbuch: zeigeWoerterbuch, gruppe: zeigeGruppe, bestenliste: zeigeBestenlisten })[b.dataset.ziel]());
+    ansicht.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => ({ woerterbuch: zeigeWoerterbuch, gruppe: zeigeGruppe, bestenliste: zeigeBestenlisten, sektoren: () => zeigeSektoren(), raid: zeigeRaid })[b.dataset.ziel]());
+    const bb = $("#boss-banner"); if (bb) bb.onclick = zeigeRaid;
     window.scrollTo(0, 0);
   }
   const zurueckKnopf = '<button class="knopf flach klein zurueck" id="zurueck">← Zurück</button>';
@@ -198,7 +221,7 @@
     let r;
     try { r = await api("/api/runde", opt); } catch (e) { return fehler(e); }
     if (!r.ok) return hinweis(r.fehler, true);
-    const zustand = { runde: r.runde, modus: r.modus, opt, punkte: 0, verlauf: [] };
+    const zustand = { runde: r.runde, modus: r.modus, opt, punkte: 0, verlauf: [], einsatz: r.einsatz };
     zeigeFrage(zustand, r.frage);
   }
 
@@ -211,7 +234,7 @@
       <div class="drill-kopf"><button class="knopf flach klein" id="abbruch" title="Runde abbrechen">✕</button>
         <div class="fortschritt">${balken}</div><div><div class="punkte-anzeige">${z.punkte} P.</div><div class="combo" id="combo"></div></div></div>
       <div class="konsole frage-karte" id="karte">
-        <span class="etikett">${esc(m.titel)} · ${f.nr}/${f.von}${richtungText ? " · " + richtungText : ""}</span>
+        <span class="etikett">${z.einsatz ? `Einsatz Sektor ${esc(z.einsatz.slice(1))} · ab 7 richtig` : esc(m.titel)} · ${f.nr}/${f.von}${richtungText ? " · " + richtungText : ""}</span>
         ${f.art === "paare" ? `<div class="frage-text satz">${esc(f.frage)}</div>` : `<div class="frage-text ${satz ? "satz" : ""}">${esc(f.art === "eingabe" ? f.frage.replace(/\s*;\s*/g, " / ") : f.frage).replace("___", '<span style="color:var(--mint)">_____</span>')}</div>`}
         ${f.info ? `<div class="frage-info">${esc(f.info)}</div>` : ""}
         ${f.art === "eingabe" ? `<form id="antwort-form"><div class="eingabe-zeile">${f.vorsatz ? `<span class="vorsatz">${esc(f.vorsatz)}</span>` : ""}
@@ -221,7 +244,7 @@
           : `<div class="optionen">${f.optionen.map((o, i) => `<button class="option" data-o="${esc(o)}"><span class="taste">${i + 1}</span>${esc(o)}</button>`).join("")}</div>`}
         <div id="rueck"></div>
       </div></div>`;
-    $("#abbruch").onclick = async () => { if (await frage("Runde abbrechen?", "<p>Bisher verdiente Punkte bleiben dir.</p>", "Abbrechen", "Weiter üben")) zeigeHome(); };
+    $("#abbruch").onclick = async () => { if (await frage("Runde abbrechen?", `<p>Bisher verdiente Punkte bleiben dir.${z.einsatz ? " Die Energie wird aber nicht eingesetzt." : ""}</p>`, "Abbrechen", "Weiter üben")) z.einsatz ? zeigeSektoren(z.einsatz) : zeigeHome(); };
     const hk = $("#hilfe-knopf"); if (hk) hk.onclick = () => { $("#hilfe").classList.remove("versteckt"); hk.remove(); $("#antwort").focus(); };
     let gesendet = false;
     const senden = async antwort => {
@@ -274,7 +297,7 @@
     ansicht.querySelectorAll(".option").forEach(b => { b.disabled = true; if (b.dataset.o === l.richtig) b.classList.add("richtig"); else if (b.classList.contains("gewaehlt")) b.classList.add("falsch"); });
 
     const urteil = { richtig: "Richtig", fast: "Fast richtig – auf die Schreibweise achten", falsch: f.art === "paare" ? "Daneben" : "Leider falsch" }[l.ergebnis];
-    let html = `<div class="urteil">${urteil}${l.punkte ? ` · +${l.punkte} P.` : ""}</div>`;
+    let html = `<div class="urteil">${urteil}${l.punkte ? ` · +${l.punkte} P.` : ""}${l.schaden ? `<span class="schaden-tag">−${l.schaden} HP Boss</span>` : ""}</div>`;
     if (f.art === "eingabe") {
       if (l.ergebnis !== "richtig") html += `<div class="loesung">${esc(l.richtig)}</div>`;
       if (z.modus === "rechtschreibung" && l.ergebnis === "falsch" && l.eingabe.trim()) {
@@ -308,10 +331,13 @@
       <div class="wert-gross">${e.punkte} <small>P.</small></div>
       ${e.rekord ? `<div class="rekord-band">NEUER REKORD${e.bisher ? ` · vorher ${e.bisher}` : ""}</div>` : ""}
       <p>${e.richtig} von ${e.von} richtig${e.fehler === 0 ? " – fehlerfrei! Powerup „Präzision“ freigeschaltet." : "."}</p>
+      ${e.schaden ? `<p class="leise">Schaden am Raid-Boss: <b style="color:var(--rost)">${e.schaden}</b></p>` : ""}
+      ${e.einsatz ? `<p class="meldung ${e.einsatz.ok ? "gut" : "fehler"}" style="max-width:520px;margin:0 auto 18px">${esc(e.einsatz.text)}</p>` : ""}
       <div class="balken" style="max-width:420px;margin:0 auto 22px"><i style="width:${100 * e.richtig / e.von}%"></i></div>
       <div class="schalter-reihe" style="justify-content:center"><button class="knopf primaer" id="nochmal">Noch eine Runde</button><button class="knopf" id="heim">Zur Übersicht</button></div></div>`;
     $("#nochmal").onclick = () => starteRunde(z.opt);
     $("#heim").onclick = zeigeHome;
+    if (z.einsatz) { $("#heim").textContent = "Zur Karte"; $("#heim").onclick = () => zeigeSektoren(z.einsatz); $("#nochmal").textContent = "Noch ein Einsatz"; }
     $("#nochmal").focus();
   }
 
@@ -373,6 +399,78 @@
       <div style="margin-top:18px"><button class="knopf gefahr klein" id="verlassen">Gruppe verlassen</button></div></div>`;
     zurueckBinden();
     $("#verlassen").onclick = async () => { if (!(await frage("Gruppe verlassen?", `<p>Du kannst später wieder mit dem Code <b>${esc(g.code)}</b> beitreten, wenn noch Platz ist.</p>`, "Verlassen"))) return; try { await api("/api/gruppe/verlassen", {}); zeigeGruppe(); } catch (e) { fehler(e); } };
+  }
+
+  /* ---------- Sektoren (PvP) ---------- */
+  async function zeigeSektoren(auswahl = null) {
+    let a; try { a = await api("/api/karte"); } catch (e) { return fehler(e); }
+    if (!auswahl) auswahl = (a.sektoren.find(s => s.ziel && s.besitzer !== a.ich) || {}).id || null;
+    const gr = Object.fromEntries(a.gruppen.map(g => [g.id, g]));
+    const s = a.sektoren.find(x => x.id === auswahl);
+    let seite = "";
+    if (!a.ich) seite = `<p class="meldung">Für die Sektoren brauchst du eine Gruppe.</p><button class="knopf primaer" id="zur-gruppe" style="margin-top:12px">Gruppe finden</button>`;
+    else {
+      const b = a.budget;
+      seite = `<span class="etikett">Energie eurer Gruppe · Woche ${esc(a.woche.slice(-3))}</span>
+        <div class="energie-anzeige">${b.frei} <small class="leise">von ${b.gesamt} frei</small></div>
+        <p class="leise">Energie kommt aus euren Kampfpunkten (Ø ${a.regeln.proKp} KP = 1 Energie, max. ${a.regeln.max}). Eine Einsatz-Runde mit mindestens ${a.regeln.minRichtig}/10 richtig setzt ${a.regeln.einsatz} Energie (fehlerfrei ${a.regeln.einsatzPerfekt}).</p>`;
+      if (s) {
+        const besitz = s.basis ? `Basis von ${esc(gr[s.basis].name)}` : s.besitzer ? `gehört ${esc(gr[s.besitzer].name)}` : "neutral";
+        const energie = s.energie ? Object.entries(s.energie).map(([gid, n]) => `${esc(gr[gid] ? gr[gid].name : "?")}: ${n}`).join(" · ") || "niemand" : null;
+        const pus = (a.powerups || []).filter(p => p.frei && !p.benutzt);
+        seite += `<div class="konsole" style="margin-top:14px;padding:16px"><span class="etikett">Sektor ${esc(s.id.slice(1))}</span>
+          <h2 style="margin:4px 0">${esc(s.thema)}</h2><p class="leise" style="margin:0">${besitz}${s.schild ? " · Schild aktiv" : ""}</p>
+          ${s.eigeneEnergie ? `<p style="margin:8px 0 0">Eure Energie hier: <b class="mono">${s.eigeneEnergie}</b></p>` : ""}
+          ${energie ? `<p class="leise" style="margin:6px 0 0">Scanner: ${energie}</p>` : ""}
+          ${s.ziel ? `<button class="knopf primaer" id="einsatz" style="margin-top:12px;width:100%" ${b.frei ? "" : "disabled"}>${s.besitzer === a.ich ? "Verstärken" : "Angreifen"} · Einsatz-Runde</button>`
+            : s.basis ? "" : `<p class="leise" style="margin-top:10px">Nicht erreichbar – grenzt nicht an euer Gebiet.</p>`}
+          ${pus.length && !s.basis ? `<div class="etikett" style="margin-top:14px">Powerup einsetzen</div><div class="powerup-knoepfe">${pus.map(p => `<button class="knopf klein" data-pu="${p.id}" title="${esc(p.wirkung)}">${esc(p.name)}</button>`).join("")}</div>` : ""}</div>`;
+      }
+    }
+    seite += `<div class="etikett" style="margin-top:18px">Gruppen · Sektoren</div><div class="legende">${a.gruppen.map(g => `<div class="zeile ${g.id === a.ich ? "ich" : ""}"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren}</span>${g.trophaeen ? `<span class="leise" title="Raid-Trophäen">🏆${g.trophaeen}</span>` : ""}</div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>`;
+    if (a.verlauf.length && a.verlauf[0].meldungen.length) seite += `<div class="etikett" style="margin-top:18px">Letzte Auswertung (${esc(a.verlauf[0].woche.slice(-3))})</div><ul class="verlauf-liste">${a.verlauf[0].meldungen.slice(0, 8).map(m => `<li>${esc(m.an)} erobert ${esc(m.sektor.slice(1))} (${esc(m.thema)})${m.von ? ` von ${esc(m.von)}` : ""}</li>`).join("")}</ul>`;
+    ansicht.innerHTML = `${zurueckKnopf}<div class="karte-raster"><div class="konsole"><span class="etikett">Sektoren · Saison ${a.saison} · Auswertung Montag 0 Uhr</span>
+      <div id="karte">${VDKarte.svg(a, { auswahl })}</div>
+      <p class="leise" style="margin:8px 0 0">◆ Basis · gestrichelt = erreichbar · +n = eure Energie diese Woche · ⛨ Schild</p></div>
+      <div class="konsole">${seite}</div></div>`;
+    zurueckBinden();
+    VDKarte.binde($("#karte"), id => zeigeSektoren(id));
+    const zg = $("#zur-gruppe"); if (zg) zg.onclick = zeigeGruppe;
+    const ein = $("#einsatz"); if (ein) ein.onclick = () => starteRunde({ einsatz: s.id });
+    ansicht.querySelectorAll("[data-pu]").forEach(k => k.onclick = async () => {
+      const p = a.powerups.find(x => x.id === k.dataset.pu);
+      if (!(await frage(`${esc(p.name)} einsetzen?`, `<p>${esc(p.wirkung)} – auf Sektor <b>${esc(s.id.slice(1))}</b> (${esc(s.thema)}). Geht nur einmal pro Woche.</p>`, "Einsetzen"))) return;
+      try { const r = await api("/api/karte/powerup", { sektor: s.id, powerup: p.id }); hinweis(r.ok ? r.text : r.fehler, !r.ok); zeigeSektoren(s.id); } catch (e) { fehler(e); }
+    });
+  }
+
+  /* ---------- Raid-Boss (PvE) ---------- */
+  async function zeigeRaid() {
+    let r; try { r = await api("/api/raid"); } catch (e) { return fehler(e); }
+    const schwach = MODI[r.boss.schwaeche];
+    const kerneHtml = Array.from({ length: r.kerne.anzahl }, (_, i) => r.kerne.gebrochen[i]
+      ? `<span class="kern gebrochen">Kern ${i + 1} · ${esc(r.kerne.gebrochen[i])}</span>` : `<span class="kern">Kern ${i + 1} intakt</span>`).join("");
+    const schildHaelt = !r.besiegt && r.rest === 0;
+    ansicht.innerHTML = `${zurueckKnopf}<div class="konsole"><div class="raid-kopf">${bossBild(r.boss, r.besiegt)}
+      <div><span class="etikett">Raid-Boss · Woche ${esc(r.woche.slice(-3))}</span><h1 style="margin:4px 0">${esc(r.boss.name)}</h1>
+        <p class="leise">${esc(r.boss.text)}</p>
+        <div class="hp-balken"><i style="width:${100 * r.rest / r.max}%"></i><span>${r.besiegt ? "BESIEGT" : `${r.rest} / ${r.max} HP`}</span></div>
+        <div class="kerne">${kerneHtml}</div>
+        ${schildHaelt ? '<p class="meldung" style="margin-top:10px">Die Lebenspunkte sind weg – aber die Schildkerne halten! Weitere Gruppen müssen mitmachen.</p>' : ""}
+      </div></div>
+      <div class="zweispaltig" style="margin-top:18px">
+        <div><span class="etikett">So geht's</span>
+          <p style="margin-top:6px">Jede richtige Antwort in jedem Modus trifft den Boss. Schwäche: <b>${esc(schwach.titel)}</b> – dort zählt jeder Treffer doppelt.</p>
+          <p class="leise">Der Boss hat ${r.kerne.anzahl} Schildkern${r.kerne.anzahl === 1 ? "" : "e"}. Eine Gruppe bricht einen Kern ab ${r.kernSchwelle} Schaden. Ohne gebrochene Kerne fällt der Boss nicht – ihr braucht also mehrere Gruppen.
+          Belohnung für jede Gruppe ab ${r.belohnungSchwelle} Schaden: +${r.belohnungEnergie} Energie für die Sektoren und eine Trophäe.</p>
+          <p>Dein Schaden diese Woche: <b class="mono" style="color:var(--rost)">${r.meinSchaden}</b></p>
+          ${r.besiegt ? "" : `<button class="knopf primaer" id="angriff">Angreifen mit ${esc(schwach.titel)} (×2)</button>`}</div>
+        <div><span class="etikett">Schaden der Gruppen</span>
+          ${r.gruppen.length ? `<table class="tabelle"><tbody>${r.gruppen.map(g => `<tr class="${g.id === r.meineGruppe ? "ich" : ""}"><td><b>${esc(g.name)}</b>${g.kern ? ' <span class="tag mint">Kern</span>' : ""}${g.belohnung ? ' <span class="tag">Belohnung</span>' : ""}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden.</p>'}
+          ${r.top.length ? `<span class="etikett" style="display:block;margin-top:14px">Top-AngreiferInnen</span><table class="tabelle"><tbody>${r.top.map((t, i) => `<tr><td class="mono">${i + 1}</td><td>${esc(t.name)}</td><td class="zahl">${t.schaden}</td></tr>`).join("")}</tbody></table>` : ""}</div></div>
+      ${r.verlauf.length ? `<span class="etikett" style="display:block;margin-top:18px">Frühere Bosse</span><ul class="verlauf-liste">${r.verlauf.map(v => `<li>${esc(v.woche.slice(-3))}: ${esc(v.name)} – ${v.besiegt ? "besiegt" : "entkommen"}</li>`).join("")}</ul>` : ""}</div>`;
+    zurueckBinden();
+    const an = $("#angriff"); if (an) an.onclick = () => zeigeAuswahl(r.boss.schwaeche);
   }
 
   /* ---------- Bestenlisten ---------- */

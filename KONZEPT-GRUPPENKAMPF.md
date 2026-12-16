@@ -1,6 +1,62 @@
-# Gruppenkampf – drei Vorschläge
+# Gruppenkampf – PvP und PvE
 
-Stand: 16.12.2026 · **Entscheidung offen** – gebaut wird erst, wenn eine Variante gewählt ist.
+Stand: 16.12.2026 · **Entschieden und gebaut:** PvP **und** PvE.
+
+- **PvP: Sektoren** (Vorschlag 1) – Territorialkampf auf der Karte. Code: `server/karte.js`, Karte: `web/karte.js`.
+- **PvE: Raid-Bosse** – jede Woche ein Boss, den nur mehrere Gruppen gemeinsam besiegen können. Code: `server/raid.js`.
+- Verbindung: Ein besiegter Boss gibt den beteiligten Gruppen Energie für die Sektoren. Zusammenarbeit im PvE stärkt
+  also jede Gruppe im PvP.
+- Vorschläge 2 (Arena) und 3 (Expedition) bleiben unten als Ideen für später stehen.
+
+## Sektoren – Regeln, wie gebaut
+
+| Regel | Wert |
+|---|---|
+| Karte | 37 Sechseck-Sektoren (Radius 3); jeder Sektor = ein Wortfeld bzw. eine Unit, reihum verteilt |
+| Basis | jede Gruppe bekommt einen Randsektor, möglichst weit von den anderen; nicht angreifbar |
+| Energie-Budget pro Woche | Ø Kampfpunkte der Gruppe ÷ 25, abgerundet, höchstens 22 – plus Raid-Bonus |
+| Einsatz | nur über eine **Einsatz-Runde** (10 Aufgaben Übersetzung im Wortfeld des Sektors) |
+| Erfolg | ab 7/10 richtig: 2 Energie in den Sektor, fehlerfrei 3 |
+| Ziele | eigene Sektoren (verstärken) und angrenzende fremde/neutrale (angreifen) |
+| Sichtbarkeit | eigene Energie sieht die Gruppe, fremde nur mit Scanner; die Lehrkraft sieht alles |
+| Auswertung | Montag 0 Uhr: meiste Energie gewinnt; Besitzende ×1,2 + 1 Grundwache; Gleichstand: Besitz bleibt, sonst Präzision |
+| Saison | läuft, bis die Lehrkraft „Neue Saison“ startet (Sektoren neutral, Wortfelder neu verteilt, Basen bleiben) |
+
+Powerups (je SchülerIn einmal pro Woche, wirken für die ganze Gruppe):
+
+| Powerup | freigeschaltet | Wirkung |
+|---|---|---|
+| Scanner | 150 XP in der Woche | Energie aller Gruppen in einem Sektor sehen |
+| Schild | 350 XP | eigener Sektor kann diese Woche nicht verloren gehen |
+| Overdrive | 5 Schultage Streak | +50 % auf die eigene Energie in einem Sektor |
+| Doppelzug | 600 XP | ein nicht angrenzender Sektor wird diese Woche zum Ziel (einmal pro Gruppe) |
+| Präzision | fehlerfreie Runde | gewinnt einen Gleichstand in einem Sektor |
+
+## Raid-Bosse – Regeln, wie gebaut
+
+| Regel | Wert |
+|---|---|
+| Boss | jede Woche ein neuer (5 im Wechsel), jeweils mit einer Schwäche (ein Lernmodus) |
+| Lebenspunkte | 120 je aktiver SchülerIn (aktiv = in den letzten 14 Tagen gelernt), mindestens 900 |
+| Schaden | jede richtige Antwort in jedem Modus, in Höhe der gewonnenen Kampfpunkte (also mit Wochenlimit); Schwäche ×2 |
+| Schildkerne | so viele wie gewertete Gruppen (ab 2 Mitgliedern), höchstens 3; eine Gruppe bricht einen Kern ab 12 % der HP |
+| Sieg | HP auf 0 **und** alle Kerne gebrochen → eine Gruppe allein schafft es nie |
+| Belohnung | jede Gruppe ab 5 % Schaden: +4 Energie für die Sektoren (diese Woche) und eine Trophäe |
+
+| Boss | Schwäche |
+|---|---|
+| Der Falsche Freund | False-Friend-Finder |
+| Typo-Titan | Rechtschreib-Drill |
+| Das Synonymonster | Synonym-Finder |
+| Grammatron 3000 | Grammatik |
+| Der Übersetzungs-Kraken | Übersetz-Drill |
+
+Stellschrauben, falls es in der Klasse zu leicht oder zu schwer ist: `HP_PRO_SUS`, `KERN_ANTEIL` in `server/raid.js`,
+`ENERGIE_PRO_KP`, `MIN_RICHTIG`, `VERTEIDIGUNG` in `server/karte.js`.
+
+---
+
+# Ursprüngliche drei Vorschläge
 
 ## Was schon steht (gilt für alle drei Varianten)
 
@@ -120,6 +176,5 @@ Gruppen weiter hinten).
 | Bezug zu Units | stark (Sektor = Unit) | über Disziplinen | über Hindernisse |
 | Bauaufwand | hoch | mittel | mittel |
 
-**Empfehlung:** Vorschlag 1 („Sektoren“), weil er den gewünschten Territorialkampf umsetzt und die Units aus
-Access 5 direkt zu umkämpften Orten macht – das lenkt das Lernen dorthin, wo es im Unterricht gerade gebraucht wird.
-Gut kombinierbar: das Klassenziel aus Vorschlag 3 als wöchentlicher Bonus für alle.
+**Gewählt:** Vorschlag 1 („Sektoren“) als PvP, dazu Raid-Bosse als PvE (Weiterentwicklung des gemeinsamen Gegners
+aus Vorschlag 3).

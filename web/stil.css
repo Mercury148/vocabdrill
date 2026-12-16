@@ -268,3 +268,41 @@ textarea { font-family: var(--mono); font-size: .9rem; min-height: 160px; resize
   .kopf .ich-chip .lvl { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Sektoren ---------- */
+.karte-raster { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .karte-raster { grid-template-columns: 1fr; } }
+.karte-svg { width: 100%; height: auto; display: block; max-height: 72vh; }
+.karte-svg .sektor { cursor: pointer; outline: none; }
+.karte-svg .sektor polygon { transition: fill-opacity .15s, stroke .15s; }
+.karte-svg .sektor:hover polygon:first-child, .karte-svg .sektor:focus-visible polygon:first-child { stroke: #bfe0cf; }
+.karte-svg text { text-anchor: middle; pointer-events: none; }
+.k-id { font-family: var(--mono); font-size: 9px; fill: #93a08f; }
+.k-thema { font-family: var(--ui); font-weight: 600; font-size: 9.5px; fill: #dde5d8; letter-spacing: .04em; }
+.k-basis { font-size: 18px; fill: #141914; }
+.k-schild { font-size: 14px; fill: #cdb173; }
+.k-energie { font-family: var(--mono); font-size: 10px; font-weight: 500; fill: #bfe0cf; }
+.legende { display: grid; gap: 6px; margin-top: 10px; }
+.legende .zeile { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--linie); }
+.legende .zeile.ich { border-color: var(--mint-dunkel); }
+.legende .punkt { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.legende .name { flex: 1; font-weight: 500; }
+.energie-anzeige { font-family: var(--mono); font-size: 1.6rem; color: var(--mint); }
+.powerup-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.verlauf-liste { margin: 6px 0 0; padding-left: 18px; color: var(--leise); font-size: .9rem; }
+
+/* ---------- Raid ---------- */
+.raid-kopf { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center; }
+@media (max-width: 640px) { .raid-kopf { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+.boss-bild { width: 180px; height: 180px; filter: drop-shadow(0 0 18px rgba(196, 130, 109, .25)); }
+.boss-bild.besiegt { filter: grayscale(1) opacity(.5); }
+.hp-balken { height: 22px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--linie-hell); overflow: hidden; position: relative; margin: 10px 0 6px; }
+.hp-balken > i { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(90deg, var(--rost) 0 10px, #b07562 10px 12px); transition: width .6s; }
+.hp-balken > span { position: relative; display: block; text-align: center; font-family: var(--mono); font-size: .8rem; line-height: 22px; color: var(--text); text-shadow: 0 1px 2px #000; }
+.kerne { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.kern { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--bernstein); color: var(--bernstein); font-family: var(--mono); font-size: .8rem; }
+.kern.gebrochen { border-color: var(--linie); color: var(--dunkel); text-decoration: line-through; }
+.boss-banner { display: flex; align-items: center; gap: 14px; cursor: pointer; margin-bottom: 22px; padding: 14px 18px; }
+.boss-banner .boss-bild { width: 54px; height: 54px; flex: none; }
+.boss-banner .hp-balken { height: 10px; margin: 6px 0 0; }
+.schaden-tag { font-family: var(--mono); font-size: .8rem; color: var(--rost); margin-left: 8px; }

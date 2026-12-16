@@ -11,9 +11,13 @@ im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner 
   Englisch erklären, beide Richtungen), **Grammatik** (Prototyp).
 - **Game-ification:** XP und Level, Streaks (Schultage in Folge), Combos, Rekorde je Modus, Highscores,
   Powerups, Wochenlimit für Kampfpunkte (fair für alle, Fleiß lohnt sich trotzdem).
-- **Tiernamen statt echter Namen:** SuS wählen ein Tier aus einer Liste (jedes nur einmal), bekommen einen Code zum
-  Wiederanmelden.
-- **Gruppen** bis 5 SuS mit Wochenwertung. Gruppenkampf: drei Vorschläge in `KONZEPT-GRUPPENKAMPF.md`.
+- **Tiernamen statt echter Namen:** SuS wählen eines von über 800 Tieren der letzten 500 Jahre (jedes nur einmal),
+  bekommen einen Code zum Wiederanmelden.
+- **Gruppen** bis 5 SuS mit Wochenwertung.
+- **PvP – Sektoren:** Gruppen erobern Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen geht nur durch
+  Lernen in diesem Wortfeld.
+- **PvE – Raid-Boss der Woche:** Die Klasse kämpft gemeinsam; nur mehrere Gruppen zusammen können ihn besiegen.
+  Regeln: `KONZEPT-GRUPPENKAMPF.md`.
 - **Lehrkraft-Konsole** am Mac: Klassen-PIN, Fortschritt aller SuS (XP, Quote, Streak, schwierige Wörter), Gruppen,
   Vokabel-Import (Wortliste aus Access 5), Export als CSV.
 

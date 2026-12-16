@@ -19,7 +19,9 @@ const leer = () => ({
   gruppen: {},        // id → { id, name, code, mitglieder: [], erstellt }
   geraete: {},        // Geräte-Zeichen (Cookie) → SuS-id
   raum: {},           // Klassen-PIN: { pin, seit, gen, ohneGnade, zugaenge: { zeichen: gen } }
-  eigeneVokabeln: []  // von der Lehrkraft importiert (z. B. Wortliste aus Access 5)
+  eigeneVokabeln: [], // von der Lehrkraft importiert (z. B. Wortliste aus Access 5)
+  karte: {},          // Sektoren (server/karte.js)
+  raid: {}            // Raid-Boss der Woche (server/raid.js)
 });
 
 function heute(d = new Date()) {

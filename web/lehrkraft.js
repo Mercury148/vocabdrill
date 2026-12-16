@@ -126,8 +126,32 @@
     zeichneVokabeln();
   };
 
+  /* ---------- Sektoren und Raid ---------- */
+  async function zeichneKampf() {
+    const [a, r] = await Promise.all([api("/api/lk/karte"), api("/api/lk/raid")]);
+    const gr = Object.fromEntries(a.gruppen.map(g => [g.id, g]));
+    $("#karte-panel").innerHTML = `<span class="etikett">Sektoren · Saison ${a.saison} · Woche ${esc(a.woche)}</span>
+      <div id="lk-karte" style="margin-top:8px">${VDKarte.svg(a, { lehrkraft: true })}</div>
+      <p class="leise">⚡ = eingesetzte Energie aller Gruppen diese Woche (nur hier sichtbar). Auswertung jeden Montag 0 Uhr.</p>
+      <div class="legende">${a.gruppen.map(g => `<div class="zeile"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren} ${g.sektoren === 1 ? "Sektor" : "Sektoren"}</span><span class="leise">${g.trophaeen} ${g.trophaeen === 1 ? "Trophäe" : "Trophäen"}</span></div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>
+      <button class="knopf gefahr klein" id="neue-saison" style="margin-top:14px">Neue Saison starten</button>
+      <p class="leise" style="margin-top:6px">Neue Saison: alle Sektoren werden neutral, die Wortfelder neu verteilt (z. B. nach dem Import neuer Units).</p>`;
+    $("#neue-saison").onclick = async () => { if (await frage("Neue Saison?", "<p>Alle eroberten Sektoren werden wieder neutral, Energie dieser Woche verfällt. Die Basen bleiben. Die Wortfelder der aktuellen Vokabeln werden neu verteilt.</p>", "Neue Saison")) { await api("/api/lk/karte/neue-saison", {}); zeichneKampf(); } };
+    VDKarte.binde($("#lk-karte"), id => {
+      const s = a.sektoren.find(x => x.id === id);
+      const e = Object.entries(s.energie || {}).map(([gid, n]) => `${esc(gr[gid] ? gr[gid].name : "?")}: ${n}`).join("<br>") || "keine Energie diese Woche";
+      frage(`Sektor ${esc(id.slice(1))} · ${esc(s.thema)}`, `<p>${s.basis ? "Basis von " + esc(gr[s.basis].name) : s.besitzer ? "Besitz: " + esc(gr[s.besitzer].name) : "neutral"}${s.schild ? " · Schild" : ""}</p><p>${e}</p>`, "", "Schließen");
+    });
+    $("#raid-panel").innerHTML = `<span class="etikett">Raid-Boss der Woche</span><h2 style="margin:6px 0">${esc(r.boss.name)}${r.besiegt ? " – besiegt" : ""}</h2>
+      <p class="leise">Schwäche: ${esc(MODI[r.boss.schwaeche])} · ${r.max} HP (120 pro aktiver SchülerIn)</p>
+      <div class="hp-balken"><i style="width:${100 * r.rest / r.max}%"></i><span>${r.rest} / ${r.max} HP</span></div>
+      <p>Schildkerne: ${r.kerne.gebrochen.length} von ${r.kerne.anzahl} gebrochen${r.kerne.gebrochen.length ? " (" + r.kerne.gebrochen.map(esc).join(", ") + ")" : ""}</p>
+      ${r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th class="zahl">Schaden</th></tr></thead><tbody>${r.gruppen.map(g => `<tr><td>${esc(g.name)}${g.belohnung ? ' <span class="tag mint">belohnt</span>' : ""}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden diese Woche.</p>'}
+      ${r.verlauf.length ? `<p class="leise" style="margin-top:12px">Frühere: ${r.verlauf.map(v => `${esc(v.woche.slice(-3))} ${esc(v.name)} (${v.besiegt ? "besiegt" : "entkommen"})`).join(" · ")}</p>` : ""}`;
+  }
+
   async function aktualisiere() {
-    try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) await zeichneSuS(); } catch { /* nächster Versuch */ }
+    try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) { await zeichneSuS(); await zeichneKampf(); } } catch { /* nächster Versuch */ }
   }
   aktualisiere(); zeichneVokabeln();
   setInterval(aktualisiere, 10000);

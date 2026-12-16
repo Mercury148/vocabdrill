@@ -39,7 +39,12 @@ function gewichteteAuswahl(woerter, stat, n) {
   return out;
 }
 
-function erstelleRunden(inhalte) {
+/**
+ * haken.treffer(sus, modus, kp)                   → Schaden am Raid-Boss (Zahl)
+ * haken.einsatzPruefen(sus, sektorId)              → { ok, fehler, sektor }
+ * haken.einsatzAbschliessen(sus, sektorId, r, f)   → { ok, menge, text }
+ */
+function erstelleRunden(inhalte, haken = {}) {
   const runden = new Map();   // id → Runde (nur im Speicher; nach 2 h verworfen)
   setInterval(() => { const alt = Date.now() - 2 * 3600000; for (const [id, r] of runden) if (r.start < alt) runden.delete(id); }, 600000).unref();
 
@@ -99,6 +104,12 @@ function erstelleRunden(inhalte) {
     optionen: f.optionen || null, richtung: f.richtung || "", vorsatz: f.vorsatz || "" });
 
   function starte(sus, modus, opt = {}) {
+    // Einsatz-Runde für einen Sektor: Übersetzung im Wortfeld des Sektors
+    if (opt.einsatz) {
+      const p = haken.einsatzPruefen ? haken.einsatzPruefen(sus, opt.einsatz) : { ok: false, fehler: "Sektoren sind aus." };
+      if (!p.ok) return { ok: false, fehler: p.fehler };
+      modus = "uebersetzung"; opt = { einsatz: p.sektor.id, thema: p.sektor.thema, richtung: "mix" };
+    }
     if (!MODI.includes(modus)) return { ok: false, fehler: "Unbekannter Modus" };
     const fragen = fragenFuer(modus, sus, opt);
     if (!fragen.length) return { ok: false, fehler: "Für diese Auswahl gibt es noch keine Aufgaben." };
@@ -106,7 +117,7 @@ function erstelleRunden(inhalte) {
     for (const [id, r] of runden) if (r.susId === sus.id) runden.delete(id);
     const id = crypto.randomBytes(12).toString("hex");
     runden.set(id, { id, susId: sus.id, modus, fragen, i: 0, combo: 0, punkte: 0, richtig: 0, fehler: 0, start: Date.now(), opt });
-    return { ok: true, runde: id, modus, frage: oeffentlich(fragen[0], 0, fragen.length) };
+    return { ok: true, runde: id, modus, einsatz: opt.einsatz || null, frage: oeffentlich(fragen[0], 0, fragen.length) };
   }
 
   function beantworte(sus, rundeId, antwort) {
@@ -137,10 +148,13 @@ function erstelleRunden(inhalte) {
     const ms = sus.modusStat[r.modus] || [0, 0];
     if (basis) ms[0]++; else ms[1]++;
     sus.modusStat[r.modus] = ms;
+    const kpVorher = spiel.kampfpunkte(spiel.wocheXp(sus));
     spiel.gutschreiben(sus, punkte);
+    const schaden = haken.treffer ? haken.treffer(sus, r.modus, spiel.kampfpunkte(spiel.wocheXp(sus)) - kpVorher) : 0;
+    r.schaden = (r.schaden || 0) + schaden;
 
     const loesung = {
-      ergebnis, punkte, combo: r.combo, faktor, eingabe: String(antwort || ""),
+      ergebnis, punkte, combo: r.combo, faktor, schaden, eingabe: String(antwort || ""),
       richtig: f.art === "eingabe" ? erste(f.loesung) : f.loesung,
       alleRichtigen: f.art === "eingabe" ? f.loesung : "",
       wort: f.wort ? { en: f.wort.en, de: f.wort.de, erklaerung: f.wort.erklaerung, beispiel: f.wort.beispiel, synonyme: f.wort.synonyme } : null,
@@ -156,7 +170,8 @@ function erstelleRunden(inhalte) {
       if (rekord) sus.best[r.modus] = r.punkte;
       sus.runden = (sus.runden || 0) + 1;
       if (r.fehler === 0) sus.perfektWoche = spiel.isoWoche();
-      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher };
+      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher, schaden: r.schaden || 0 };
+      if (r.opt.einsatz && haken.einsatzAbschliessen) ende.einsatz = haken.einsatzAbschliessen(sus, r.opt.einsatz, r.richtig, r.fehler);
       runden.delete(r.id);
     }
     return { ok: true, loesung, naechste, ende };

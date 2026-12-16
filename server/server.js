@@ -23,6 +23,8 @@ const crypto = require("node:crypto");
 const spiel = require("./spiel.js");
 const { erstelleInhalte, glatt } = require("./inhalte.js");
 const { erstelleRunden } = require("./runden.js");
+const { erstelleKarte } = require("./karte.js");
+const { erstelleRaid } = require("./raid.js");
 
 const PIN_DAUER = 24 * 3600000;
 const PIN_GNADE = 90 * 60000;
@@ -35,7 +37,7 @@ const GRUPPENNAMEN = ["Orbit", "Nebula", "Quasar", "Pulsar", "Komet", "Polaris",
 const TYPEN = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml",
   ".csv": "text/csv; charset=utf-8", ".webmanifest": "application/manifest+json" };
-const FREI = [/^stil\.css$/, /^fonts\/[\w.-]+\.woff2$/, /^icon\.svg$/];   // ohne Anmeldung (enthalten keine Daten)
+const FREI = [/^stil\.css$/, /^fonts\/[\w.-]+\.woff2$/, /^icon\.svg$/, /^karte\.js$/];   // ohne Anmeldung (enthalten keine Daten)
 
 const zufallsZiffern = n => Array.from({ length: n }, () => crypto.randomInt(10)).join("");
 const zeichen = () => crypto.randomBytes(24).toString("hex");
@@ -51,7 +53,9 @@ function erstelleServer(o) {
   const d = speicher.daten;
   const web = path.join(o.wurzel, "web");
   const inhalte = erstelleInhalte(path.join(o.wurzel, "inhalte"), speicher);
-  const runden = erstelleRunden(inhalte);
+  const karte = erstelleKarte(speicher, inhalte);
+  const raid = erstelleRaid(speicher, karte);
+  const runden = erstelleRunden(inhalte, { treffer: raid.treffer, einsatzPruefen: karte.einsatzPruefen, einsatzAbschliessen: karte.einsatzAbschliessen });
   const lehrkraftSchluessel = zeichen();   // nur im Speicher, neu bei jedem Start
   const lehrkraftSitzungen = new Set();
   const fehlversuche = new Map();          // "pin:ip" bzw. "code:ip" → { n, bis }
@@ -174,7 +178,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     const g = gruppeVon(s); s.gruppe = null;
     if (!g) return;
     g.mitglieder = g.mitglieder.filter(id => id !== s.id);
-    if (!g.mitglieder.length) delete d.gruppen[g.id];
+    if (!g.mitglieder.length) { delete d.gruppen[g.id]; karte.gruppeWeg(g.id); }
   }
   function gruppenInfo(s) {
     const g = gruppeVon(s);
@@ -198,6 +202,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     const id = "g" + crypto.randomBytes(5).toString("hex");
     d.gruppen[id] = { id, name, code, mitglieder: [s.id], erstellt: Date.now() };
     s.gruppe = id;
+    karte.basisVergeben(d.gruppen[id]);
     speicher.speichern(); speicher.protokoll(`Gruppe ${name} gegründet von ${s.name}`);
     json(res, 200, { ok: true, ...gruppenInfo(s) });
   }
@@ -307,6 +312,9 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     if (p === "/api/lk/sus") return json(res, 200, { sus: lkSusListe(), gruppen: spiel.gruppenWertung(d) });
     if (p === "/api/lk/export.csv") return sende(res, 200, TYPEN[".csv"], exportCsv(), { "Content-Disposition": `attachment; filename="vocabdrill-${spiel.isoWoche()}.csv"` });
     if (p === "/api/lk/bestenlisten") return json(res, 200, spiel.bestenlisten(d));
+    if (p === "/api/lk/karte") return json(res, 200, karte.ansicht(null));
+    if (p === "/api/lk/raid") return json(res, 200, raid.ansicht(null));
+    if (p === "/api/lk/karte/neue-saison" && post) { karte.neueSaison("Sektoren: neue Saison von der Lehrkraft gestartet"); return json(res, 200, karte.ansicht(null)); }
     let m = /^\/api\/lk\/sus\/(s[a-f0-9]+)(?:\/([\w-]+))?$/.exec(p);
     if (m) {
       const s = d.sus[m[1]]; if (!s) return json(res, 404, { ok: false, fehler: "nicht gefunden" });
@@ -326,7 +334,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     if (m && post) {
       const g = d.gruppen[m[1]]; if (!g) return json(res, 404, { ok: false });
       for (const id of g.mitglieder) if (d.sus[id]) d.sus[id].gruppe = null;
-      delete d.gruppen[g.id]; speicher.speichern(); speicher.protokoll(`Gruppe ${g.name} von der Lehrkraft aufgelöst`);
+      delete d.gruppen[g.id]; karte.gruppeWeg(g.id); speicher.speichern(); speicher.protokoll(`Gruppe ${g.name} von der Lehrkraft aufgelöst`);
       return json(res, 200, { ok: true });
     }
     if (p === "/api/lk/vokabeln") {
@@ -359,7 +367,10 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
 
     if (p === "/api/abmelden" && post) { const z = cookie(req, "vd_sus"); delete d.geraete[z]; speicher.speichern(); return json(res, 200, { ok: true }, { "Set-Cookie": keks("vd_sus", "0".repeat(48), 0) }); }
     if (p === "/api/auswahl") return json(res, 200, { themen: inhalte.themen(), grammatik: inhalte.grammatik.themen.map(t => ({ id: t.id, titel: t.titel, erklaerung: t.erklaerung })) });
-    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung })); }
+    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung, einsatz: b.einsatz ? String(b.einsatz) : null })); }
+    if (p === "/api/karte") return json(res, 200, karte.ansicht(s));
+    if (p === "/api/karte/powerup" && post) { const b = await leseJson(req); return json(res, 200, karte.powerupEinsetzen(s, String(b.sektor || ""), String(b.powerup || ""))); }
+    if (p === "/api/raid") return json(res, 200, raid.ansicht(s));
     if (p === "/api/antwort" && post) {
       const b = await leseJson(req);
       const r = runden.beantworte(s, String(b.runde || ""), String(b.antwort ?? "").slice(0, 200));

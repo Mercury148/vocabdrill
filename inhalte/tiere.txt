@@ -1,352 +1,842 @@
-# Wählbare SpielerInnennamen: Tiere, die in den letzten 150 Jahren gelebt haben (englische Namen).
-# Ausgestorbene Arten mit Jahr des Aussterbens (nur ab 1876): Name | Jahr
+# Wählbare SpielerInnennamen: Tiere, die in den letzten 500 Jahren (seit 1526) gelebt haben – englische Namen.
+# Ausgestorbene Arten mit Jahr des Aussterbens (nur ab 1526): Name | Jahr
 # Jeder Name kann nur einmal vergeben werden (first come, first served). Ergänzen jederzeit möglich.
+# Bewusst weggelassen: Namen, die in Klasse 9 zu Wortwitzen einladen (z. B. Booby, Dik-Dik, Tit), und Sammelbegriffe.
 Aardvark
 Aardwolf
 Addax
+Adelie Penguin
+African Buffalo
 African Elephant
+African Grey Parrot
+African Penguin
 African Wild Dog
+Agouti
 Albatross
 Alligator
 Alpaca
+Alpine Chough
 Alpine Ibex
+Alpine Marmot
+Amazon River Dolphin
+American Bison
+American Crocodile
+American Robin
 Amur Leopard
+Amur Tiger
 Anaconda
+Andean Bear
+Andean Condor
 Angelfish
 Anglerfish
+Angora Rabbit
 Ant
+Antarctic Krill
 Anteater
 Antelope
+Arabian Oryx
+Arctic Char
 Arctic Fox
 Arctic Hare
 Arctic Tern
+Arctic Wolf
 Armadillo
+Asian Black Bear
 Asian Elephant
+Atlantic Puffin
+Atlantic Salmon
+Australian Pelican
+Avocet
 Axolotl
 Aye-Aye
 Baboon
+Bactrian Camel
 Badger
 Bald Eagle
+Banded Mongoose
 Bandicoot
+Bank Vole
+Barbary Macaque
 Barn Owl
+Barn Swallow
 Barracuda
 Basilisk
+Basking Shark
 Bat
+Bat-Eared Fox
 Bearded Dragon
+Bearded Vulture
 Beaver
 Bee
+Beech Marten
 Beetle
 Beluga
+Bengal Cat
 Bengal Tiger
+Bichon
 Bighorn Sheep
 Binturong
 Bison
 Black Bear
+Black Grouse
+Black Kite
 Black Mamba
 Black Panther
+Black Rhino
+Black Stork
+Black Swan
+Blackbird
+Blackcap
 Blobfish
+Blue Crab
 Blue Jay
+Blue Morpho
+Blue Tang
 Blue Whale
+Blue-Ringed Octopus
+Bluefin Tuna
 Boa
 Bobcat
+Bobolink
+Bonefish
 Bongo
 Bonobo
-Booby
+Border Collie
+Bornean Orangutan
+Bottlenose Dolphin
+Box Jellyfish
 Brown Bear
+Brown Hare
+Brown Pelican
+Brown Trout
 Budgerigar
 Buffalo
+Bullfinch
 Bullfrog
 Bumblebee
+Burrowing Owl
+Bush Baby
+Bush Dog
 Butterfly
 Buzzard
 Caiman
+California Condor
+California Sea Lion
 Camel
+Camel Spider
+Canada Goose
+Canada Lynx
+Cape Buffalo
+Capercaillie
 Capybara
 Caracal
 Cardinal
 Caribou
+Carp
 Cassowary
 Catfish
+Cave Salamander
 Centipede
+Chaffinch
 Chameleon
 Chamois
 Cheetah
 Chickadee
+Chicken
+Chiffchaff
 Chimpanzee
 Chinchilla
+Chinstrap Penguin
 Chipmunk
+Chital
 Cicada
+Cichlid
+Clouded Leopard
 Clownfish
 Coati
 Cobra
 Cockatoo
+Coconut Crab
+Coho Salmon
+Collared Dove
+Comet Moth
+Common Frog
+Common Loon
+Common Toad
 Condor
 Coral Snake
+Corgi
 Cormorant
+Corn Snake
+Cottontail
 Cougar
+Cow
 Coyote
+Coypu
 Crab
 Crane
+Crested Gecko
+Crested Newt
 Cricket
 Crocodile
+Crossbill
 Crow
+Crowned Crane
+Cuckoo
+Curlew
 Cuttlefish
+Dachshund
+Dall Sheep
+Dalmatian
+Damselfly
+Darwin's Frog
+Death's-Head Hawkmoth
+Desert Tortoise
 Dhole
-Dik-Dik
+Diamondback Terrapin
 Dingo
+Dipper
+Discus
 Dolphin
+Dolphin Fish
 Donkey
 Dormouse
+Dotterel
+Dove
 Dragonfly
+Dromedary
+Duck
 Dugong
 Dung Beetle
+Dunnock
+Dusky Dolphin
+Dwarf Mongoose
 Eagle Owl
+Eagle Ray
 Earthworm
+Eastern Bluebird
 Echidna
 Eel
 Egret
+Eider
 Eland
 Electric Eel
+Elephant Seal
+Elephant Shrew
 Elk
+Emerald Tree Boa
+Emperor Moth
 Emperor Penguin
+Emperor Tamarin
 Emu
 Ermine
+Eurasian Lynx
+European Bee-Eater
+European Bison
+European Hedgehog
+European Otter
+European Robin
+Fairy Penguin
 Falcon
+Fallow Deer
 Fennec Fox
 Ferret
+Fiddler Crab
+Fieldfare
+Fin Whale
 Fire Salamander
+Firecrest
 Firefly
+Fishing Cat
 Flamingo
+Flounder
+Flying Fish
 Flying Fox
 Flying Squirrel
 Fossa
+Fox Terrier
 Frigatebird
+Frilled Lizard
 Fruit Bat
+Fur Seal
+Galapagos Penguin
+Galapagos Tortoise
 Gannet
+Gaur
 Gazelle
 Gecko
+Gemsbok
+Gentoo Penguin
 Gerbil
+Gerenuk
 Gharial
+Ghost Crab
+Giant Anteater
+Giant Clam
+Giant Otter
 Giant Panda
+Giant Squid
 Giant Tortoise
 Gibbon
 Gila Monster
+Gila Woodpecker
 Giraffe
 Glass Frog
+Glow-Worm
 Gnu
 Goat
+Goby
+Goldcrest
 Golden Eagle
+Golden Jackal
+Golden Lion Tamarin
+Golden Pheasant
 Golden Retriever
 Goldfinch
 Goldfish
 Goose
+Gopher
+Gopher Tortoise
 Gorilla
+Goshawk
+Grass Snake
 Grasshopper
+Great Crested Grebe
+Great Hornbill
 Great White Shark
+Greater Kudu
+Green Anole
+Green Sea Turtle
+Green Woodpecker
+Grey Heron
+Grey Seal
+Grey Squirrel
+Grey Wolf
 Grizzly Bear
 Groundhog
+Grouse
+Guanaco
+Guillemot
+Guinea Fowl
 Guinea Pig
+Gull
+Guppy
+Haddock
+Hairy Frog
+Halibut
 Hammerhead Shark
 Hamster
 Harbor Seal
+Harbour Porpoise
 Hare
+Harlequin Duck
 Harpy Eagle
+Harrier
+Harvest Mouse
 Hawk
+Hawksbill Turtle
+Hazel Dormouse
 Hedgehog
+Hercules Beetle
+Hermit Crab
 Heron
+Herring
+Highland Cow
 Hippopotamus
+Hoatzin
 Honey Badger
+Hoopoe
 Hornbill
 Horned Lizard
+Horned Owl
 Horse
+Horseshoe Crab
+House Martin
+House Sparrow
 Howler Monkey
 Humboldt Penguin
 Hummingbird
 Humpback Whale
+Husky
+Hyacinth Macaw
 Hyena
+Iberian Lynx
 Ibis
+Icefish
 Iguana
 Impala
+Indian Rhino
+Indri
+Irish Wolfhound
+Jacana
 Jackal
+Jackdaw
 Jaguar
+Jaguarundi
+Japanese Macaque
+Javan Rhino
+Jay
 Jellyfish
 Jerboa
+Jumping Spider
 Kakapo
+Kakariki
 Kangaroo
+Katydid
 Kea
+Keel-Billed Toucan
+Kelp Gull
 Kestrel
+Kiang
 Killer Whale
 King Cobra
+King Penguin
 Kingfisher
+Kingsnake
 Kinkajou
+Kittiwake
 Kiwi
+Klipspringer
 Koala
+Koi
 Komodo Dragon
 Kookaburra
+Kowari
 Krill
+Kudu
 Ladybird
+Lammergeier
+Lapwing
+Leaf-Cutter Ant
+Leafy Seadragon
+Leatherback Turtle
 Lemming
+Lemon Shark
 Lemur
 Leopard
+Leopard Gecko
 Leopard Seal
+Lesser Kudu
 Lion
 Lionfish
+Little Owl
 Llama
 Lobster
+Long-Eared Owl
 Loris
+Lovebird
+Lowland Gorilla
+Lungfish
 Lynx
+Lyrebird
 Macaw
+Mackerel
+Magellanic Penguin
 Magpie
+Malayan Tapir
+Mallard
 Manatee
+Mandarin Duck
 Mandrill
+Maned Wolf
 Manta Ray
 Mantis Shrimp
+Mara
+Marabou Stork
+Marbled Polecat
+Margay
+Markhor
 Marmot
+Marsh Harrier
+Marten
+Masked Owl
+Meadowlark
 Meerkat
+Merlin
+Mexican Wolf
+Midge
+Milk Snake
 Mink
+Minke Whale
+Mockingbird
 Mole
+Monarch Butterfly
 Mongoose
+Monitor Lizard
+Moon Jellyfish
+Moorhen
 Moose
 Moray Eel
+Mosquito
 Mountain Goat
 Mountain Gorilla
+Mountain Lion
+Mountain Zebra
 Mouse Deer
+Mudskipper
+Mule Deer
+Muntjac
+Musk Deer
 Musk Ox
+Muskrat
+Mute Swan
+Naked Mole-Rat
 Narwhal
+Nautilus
+Nene
 Newt
 Nightingale
+Nightjar
+Nile Crocodile
+Nile Monitor
+Northern Cardinal
+Northern Gannet
+Nubian Ibex
 Numbat
+Nuthatch
 Nutria
+Nyala
+Oarfish
 Ocelot
 Octopus
 Okapi
+Olive Baboon
+Olm
 Opossum
 Orangutan
+Orca
+Oriole
 Oryx
 Osprey
 Ostrich
 Otter
+Ovenbird
 Owl
+Owl Monkey
+Oxpecker
 Oyster
+Pacific Salmon
+Painted Lady
+Painted Stork
+Palm Cockatoo
 Pangolin
+Panther Chameleon
+Paradise Tanager
 Parrot
+Parrotfish
+Partridge
 Peacock
+Peacock Spider
 Pelican
 Penguin
 Peregrine Falcon
 Pheasant
+Pied Flycatcher
+Pigeon
 Pika
+Pilot Whale
+Pine Marten
+Pink Fairy Armadillo
+Pipistrelle
 Piranha
+Plains Zebra
 Platypus
+Plover
+Pochard
 Poison Dart Frog
 Polar Bear
+Polecat
+Pomeranian
+Pond Skater
+Poodle
 Porcupine
 Porpoise
+Potoroo
 Prairie Dog
 Praying Mantis
+Proboscis Monkey
+Przewalski's Horse
+Pudu
+Puffer Fish
 Puffin
 Puma
+Pygmy Goat
+Pygmy Hippo
+Pygmy Marmoset
+Pygmy Seahorse
 Python
+Quail
+Quetzal
 Quokka
 Quoll
 Rabbit
 Raccoon
+Rainbow Lorikeet
+Rainbow Trout
 Rattlesnake
 Raven
+Red Deer
 Red Fox
+Red Kangaroo
+Red Kite
 Red Panda
+Red Squirrel
+Red-Eyed Tree Frog
+Redstart
+Reed Warbler
 Reindeer
 Rhinoceros
+Ribbon Seal
+Right Whale
+Ring-Tailed Lemur
+Ringed Seal
 Ringtail
+River Otter
+Roadrunner
 Robin
 Rockhopper Penguin
+Roe Deer
+Rook
+Roseate Spoonbill
+Rosy Boa
+Royal Python
+Ruby-Throated Hummingbird
+Sable
+Sable Antelope
+Saiga
+Sailfish
+Saker Falcon
 Salamander
 Sand Cat
+Sand Lizard
+Sand Martin
+Sandpiper
 Saola
+Sardine
+Sawfish
 Scarlet Ibis
+Scarlet Macaw
 Scorpion
+Sea Anemone
+Sea Cucumber
 Sea Dragon
 Sea Lion
 Sea Otter
 Sea Turtle
+Sea Urchin
 Seahorse
 Secretary Bird
+Sei Whale
 Serval
+Shetland Pony
 Shoebill
+Shrew
 Siamang
+Siamese Cat
+Siberian Husky
+Sidewinder
+Silver Fox
 Skunk
+Skylark
 Sloth
 Sloth Bear
+Slow Loris
+Slow Worm
+Snapping Turtle
+Snow Goose
 Snow Leopard
+Snow Monkey
+Snowshoe Hare
 Snowy Owl
+Sockeye Salmon
+Song Thrush
+Southern Cassowary
+Spadefoot Toad
 Sparrow
+Sparrowhawk
+Spectacled Bear
 Spider Monkey
+Spiny Lobster
+Spoonbill
+Spotted Hyena
+Springbok
+Springtail
 Squid
 Squirrel
+Stag Beetle
 Starfish
+Starling
+Steenbok
+Stick Insect
 Stingray
 Stoat
+Stonechat
 Stork
+Striped Hyena
 Sugar Glider
+Sumatran Rhino
+Sumatran Tiger
 Sun Bear
+Sun Conure
+Sunbird
 Swallow
 Swan
+Swift
+Swift Fox
 Swordfish
+Takin
+Tamandua
 Tamarin
 Tapir
 Tarantula
 Tarsier
 Tasmanian Devil
+Tasmanian Tiger Snake
+Tawny Owl
+Tench
+Termite
+Thomson's Gazelle
+Thorny Devil
+Tiger Beetle
+Tiger Salamander
 Tiger Shark
+Timber Wolf
+Topi
+Tortoise
 Toucan
 Tree Frog
+Tree Kangaroo
+Tree Pangolin
+Trumpeter Swan
 Tuatara
+Tufted Puffin
 Tuna
+Turaco
 Turkey Vulture
+Turtle Dove
+Uakari
+Urial
 Vampire Bat
+Vervet Monkey
 Vicuna
+Vinegaroon
 Viper
 Vulture
+Wagtail
 Wallaby
+Walleye
 Walrus
+Wandering Albatross
 Warthog
 Water Buffalo
+Water Vole
+Waxwing
 Weasel
 Weaver Bird
+Weddell Seal
 Whale Shark
+Wheatear
+Whinchat
+White Rhino
+White Stork
+White-Tailed Eagle
+Whooper Swan
 Wild Boar
+Wild Horse
 Wildcat
+Wildebeest
+Willow Warbler
 Wolf
+Wolf Spider
 Wolverine
 Wombat
+Wood Duck
+Wood Frog
+Wood Mouse
+Woodlouse
 Woodpecker
+Wren
+Wrybill
 Yak
+Yellow Tang
+Yellowhammer
 Zebra
 Zebra Finch
-# Ausgestorben seit 1876
+Zebu
+Zorilla
+# Ausgestorben seit 1526
+Aurochs | 1627
+Broad-billed Parrot | 1680
+Dodo | 1681
+Red Rail | 1693
+Reunion Ibis | 1710
+Steller's Sea Cow | 1768
+Sardinian Pika | 1774
+Rodrigues Solitaire | 1778
+Bluebuck | 1800
+King Island Emu | 1805
+Kangaroo Island Emu | 1827
+Mascarene Parrot | 1834
+Lord Howe Swamphen | 1834
+Oahu Oo | 1837
+Great Auk | 1844
+Norfolk Kaka | 1851
+Spectacled Cormorant | 1852
+Cape Lion | 1858
+Kioea | 1859
+Cuban Macaw | 1864
+Atlas Bear | 1870
+Broad-faced Potoroo | 1875
+Falkland Islands Wolf | 1876
+Eastern Elk | 1877
+Labrador Duck | 1878
 Quagga | 1883
-Bubal Hartebeest | 1923
+Eastern Hare-Wallaby | 1890
+Portuguese Ibex | 1892
+Hawaiian Rail | 1893
+Sea Mink | 1894
+Stephens Island Wren | 1895
+Guadalupe Caracara | 1900
+Rocky Mountain Locust | 1902
+Christmas Island Rat | 1903
+Bishop's Oo | 1904
+Japanese Wolf | 1905
+Huia | 1907
+Black Mamo | 1907
 Tarpan | 1909
+Newfoundland Wolf | 1911
 Passenger Pigeon | 1914
+Laughing Owl | 1914
 Carolina Parakeet | 1918
+Bubal Hartebeest | 1923
+California Grizzly Bear | 1924
+Kenai Peninsula Wolf | 1925
+Paradise Parrot | 1927
+Syrian Onager | 1927
 Heath Hen | 1932
+Desert Rat-Kangaroo | 1935
 Thylacine | 1936
 Schomburgk's Deer | 1938
 Bali Tiger | 1940
-Caspian Tiger | 1970
-Javan Tiger | 1979
+Xerces Blue | 1941
+Toolache Wallaby | 1943
+Laysan Rail | 1944
+Wake Island Rail | 1945
 Caribbean Monk Seal | 1952
+Mexican Grizzly Bear | 1964
+Arabian Ostrich | 1966
+Caspian Tiger | 1970
+Japanese Sea Lion | 1974
+Javan Tiger | 1979
+Tecopa Pupfish | 1981
+Kauai Oo | 1987
 Golden Toad | 1989
-Baiji | 2006
+Atitlan Grebe | 1989
 Pyrenean Ibex | 2000
+Po'ouli | 2004
+Baiji | 2006
+Alaotra Grebe | 2010
 West African Black Rhino | 2011
 Pinta Island Tortoise | 2012
-Bramble Cay Melomys | 2016
-Toolache Wallaby | 1943
-Desert Rat-Kangaroo | 1935
-Laughing Owl | 1914
-Huia | 1907
-Paradise Parrot | 1927
-Japanese Wolf | 1905
 Formosan Clouded Leopard | 2013
-Po'ouli | 2004
+Bramble Cay Melomys | 2016
