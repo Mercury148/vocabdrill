@@ -119,7 +119,8 @@ jobs:
           TAG: ${{ needs.vorbereiten.outputs.tag }}
         run: |
           shopt -s nullglob
-          DATEIEN=(dist/*.exe dist/*.dmg dist/*.AppImage dist/*.deb)
+          # latest*.yml + .blockmap braucht das Programm für die automatische Update-Suche (electron-updater)
+          DATEIEN=(dist/*.exe dist/*.dmg dist/*.AppImage dist/*.deb dist/*.blockmap dist/latest*.yml)
           if [ ${#DATEIEN[@]} -eq 0 ]; then echo "::error::Keine fertigen Dateien in dist/"; exit 1; fi
           ls -la "${DATEIEN[@]}"
           gh release upload "$TAG" "${DATEIEN[@]}" --repo "$GITHUB_REPOSITORY" --clobber

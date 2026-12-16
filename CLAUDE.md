@@ -144,6 +144,12 @@ Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` �
 
 ## macOS-Besonderheiten (desktop/main.js)
 
+- **Updates** (wie PedalwErgonomie, `desktop/main.js` + `desktop/preload.js`): 3 s nach dem Start sucht das Programm im
+  GitHub-Release dieses Repos nach einer neueren Version (`electron-updater`, `publish` in `package.json`). Windows-
+  Installer: lädt im Hintergrund, installiert beim Beenden oder per „Jetzt neu starten“. macOS und portable .exe: nur
+  Hinweis mit Download-Seite (können sich nicht selbst ersetzen). Fußleiste der Lehrkraft-Konsole zeigt Version,
+  Fortschritt und „Nach Update suchen“; dazu Menü „Nach Updates suchen“. Der Build lädt dafür `latest*.yml` und
+  `.blockmap` mit ins Release – **nicht entfernen**.
 - **Bearbeiten-Menü nie entfernen** – ohne die Menü-Rollen gehen ⌘C/⌘V/⌘A in Eingabefeldern nicht (Vokabel-Import!).
 - Fenster schließen beendet das Programm am Mac nicht: Server läuft weiter, Klick aufs Dock-Symbol öffnet die Konsole
   wieder; Beenden mit ⌘Q.

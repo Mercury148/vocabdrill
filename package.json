@@ -27,6 +27,7 @@
     },
     "files": [
       "desktop/main.js",
+      "desktop/preload.js",
       "desktop/build/icon.png",
       "server/**",
       "web/**",
@@ -66,8 +67,18 @@
       "hardenedRuntime": false,
       "minimumSystemVersion": "12.0"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Mercury148",
+        "repo": "vocabdrill"
+      }
+    ],
     "dmg": {
       "artifactName": "VocabDrill-${version}-mac.dmg"
     }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
   }
 }

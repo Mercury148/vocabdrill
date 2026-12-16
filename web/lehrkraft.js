@@ -179,6 +179,56 @@
   async function aktualisiere() {
     try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) { await zeichneSuS(); await zeichneKampf(); await zeichneSaison(); } } catch { /* nächster Versuch */ }
   }
+  /* ---------- Fußleiste: Version und Updates (nur im Desktop-Programm, wie bei PedalwErgonomie) ---------- */
+  function verbindeFussleiste() {
+    const upd = window.vdUpdate;
+    if (!upd || typeof upd.beobachte !== "function") return;
+    const fuss = $("#fuss"), box = $("#fuss-upd"), info = upd.info || {};
+    fuss.hidden = false; document.body.classList.add("mit-fuss");
+    $("#fuss-ver").textContent = `VocabDrill ${info.version || ""}${info.portabel ? " · portabel" : ""}`;
+    const mb = b => (b / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    let ausblenden = null, entfernen = null;
+    // Meldung ausblenden und danach entfernen; der Button „Nach Update suchen“ bleibt
+    const blendeAus = ms => { clearTimeout(ausblenden); clearTimeout(entfernen); ausblenden = setTimeout(() => {
+      box.classList.add("weg");
+      entfernen = setTimeout(() => { box.querySelectorAll(":scope > :not(.fuss-suchen)").forEach(e => e.remove()); box.classList.remove("weg"); }, 650);
+    }, ms); };
+    const zeige = (d, neu) => {
+      if (neu) { clearTimeout(ausblenden); clearTimeout(entfernen); box.classList.remove("weg"); }
+      const v = d.version ? " " + esc(d.version) : "";
+      if (d.status === "suche") box.innerHTML = `<span>Suche nach Updates …</span><span class="fuss-bar unbestimmt"><i></i></span>`;
+      else if (d.status === "laedt") {
+        const pct = Math.max(0, Math.min(100, d.prozent || 0));
+        const menge = d.gesamt ? ` · ${mb(d.geladen || 0)} von ${mb(d.gesamt)} MB` : "";
+        box.innerHTML = `<span>Update${v} wird heruntergeladen${menge}</span><span class="fuss-bar"><i style="width:${pct.toFixed(1)}%"></i></span><span class="fuss-pct">${Math.floor(pct)} %</span>`;
+      } else if (d.status === "bereit") {
+        box.innerHTML = `<span>Update${v} ist bereit und wird beim Beenden installiert.</span><button type="button" class="knopf primaer klein">Jetzt neu starten</button>`;
+        box.querySelector("button").onclick = () => upd.installieren();
+      } else if (d.status === "verfuegbar") {
+        box.innerHTML = `<span>Version${v} ist verfügbar.</span><button type="button" class="knopf primaer klein">Herunterladen</button>`;
+        box.querySelector("button").onclick = () => upd.downloadSeite();
+      } else if (d.status === "installiert") box.innerHTML = `<span>Update${v} wird installiert, VocabDrill startet neu …</span><span class="fuss-bar unbestimmt"><i></i></span>`;
+      else if (d.status === "fehler") box.innerHTML = `<span>Update konnte nicht geladen werden. Nächster Versuch beim nächsten Start.</span>`;
+      else if (d.status === "offline" && d.manuell) box.innerHTML = `<span>Keine Verbindung zum Update-Server.</span>`;
+      else if (d.status === "nurInstalliert") box.innerHTML = `<span>Updates gibt es nur in der installierten Version.</span>`;
+      else {
+        box.innerHTML = d.status === "aktuell" ? `<span>VocabDrill ist aktuell</span>` : "";
+        if (neu && box.innerHTML) blendeAus(4000);
+      }
+      // „Nach Update suchen“ bleibt stehen, solange gerade nichts gesucht, geladen oder installiert wird
+      if (!["suche", "laedt", "bereit", "verfuegbar", "installiert"].includes(d.status)) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "knopf klein fuss-suchen"; b.textContent = "Nach Update suchen";
+        b.onclick = () => { zeige({ status: "suche" }, true); upd.suchen(); };
+        box.appendChild(b);
+      }
+      if (["offline", "fehler", "nurInstalliert"].includes(d.status) && neu && box.querySelector("span")) blendeAus(8000);
+    };
+    zeige({ status: "" }, false);
+    upd.beobachte(d => zeige(d, true));
+  }
+  verbindeFussleiste();
+
   aktualisiere(); zeichneVokabeln();
   setInterval(aktualisiere, 10000);
   setInterval(zeichnePin, 30000);

@@ -43,6 +43,19 @@ Tests: `npm test` – 18 Tests (Antwortprüfung, Wochenlimit, Streak, Saison/Ein
 Quests, Satzbau, Energiematrix, Spezialfelder, Sektoren mit Energie, Raid-Kampf mit Tank/Healer/DPS, Limits, Finishing Touch,
 jedes Tier hat Fakt und Steckbrief). Alle grün.
 
+## Update-Suche (wie PedalwErgonomie) – eingebaut nach 0.3.0
+
+- Ab der **nächsten** Version (0.3.1/0.4.0) sucht das Programm selbst nach Updates: Windows-Installer aktualisiert sich
+  selbst, Mac und portable .exe zeigen einen Hinweis mit Download-Seite. Fußleiste unten in der Lehrkraft-Konsole +
+  Menü „Nach Updates suchen“.
+- **0.3.0 hat das noch nicht:** Wer 0.3.0 installiert hat, muss die nächste Version einmal von Hand installieren
+  (Installer drüber, Daten bleiben in Dokumente\VocabDrill). Ab dann geht es automatisch.
+- Im Container geprüft: Fußleiste (unverpackt und gepackt), `app-update.yml` im gepackten Programm, `electron-updater`
+  im `app.asar`, Update-Suche gegen GitHub („ist aktuell“). Nicht prüfbar im Container: der echte Download/Neustart unter
+  Windows (Electron traut dem Zertifikat des Container-Proxys nicht) – beim nächsten Release am Windows-PC testen.
+- Das GitHub-Release muss **veröffentlicht** (nicht Entwurf) sein und `latest.yml` + `.blockmap` enthalten; der
+  Build-Ablauf lädt beides jetzt mit hoch.
+
 ## Diese Sitzung: neue Spielschleife (Wunsch der NutzerIn)
 
 - Raid-Bosse nehmen **keinen automatischen Schaden** mehr durch Lernen. Lernen → **Quests** → **Energie** → Energie für
