@@ -1,26 +1,93 @@
 name: Programm bauen
 
-# Baut VocabDrill für macOS (.dmg, universal: Intel und Apple Silicon) – Hauptplattform ist das MacBook der Lehrkraft.
-# Windows nur, wenn beim Start das Häkchen „Windows mitbauen“ gesetzt ist.
-# Start: "Actions" → "Programm bauen" → "Run workflow". Nur auf ausdrücklichen Wunsch starten (siehe CLAUDE.md).
-# Ergebnis: unter dem Lauf als Download („Artifacts“), 14 Tage aufbewahrt.
+# Baut VocabDrill für macOS (.dmg, universal: Intel und Apple Silicon) – Hauptplattform ist das MacBook der Lehrkraft –
+# und für Windows (Installer und portable .exe). Linux nur auf Wunsch (Häkchen beim manuellen Start).
+# Start: Tag v<version> pushen (z. B. v0.2.0) oder "Actions" → "Programm bauen" → "Run workflow".
+# Nur auf ausdrücklichen Wunsch starten (siehe CLAUDE.md) und vorher "version" in package.json erhöhen.
 #
-# Der Mac-Build ist nicht von Apple signiert (nur ad hoc). Beim ersten Öffnen am Mac:
-# Rechtsklick auf VocabDrill → Öffnen, oder Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+# Ablauf OHNE Zwischenspeicher (Artifacts) – wie bei PedalwErgonomie: Der Artifact-Speicher zählt aufs monatliche
+# GitHub-Kontingent, Release-Dateien nicht. Deshalb:
+#   1. vorbereiten      legt das Release v<version> als Entwurf an (für andere unsichtbar)
+#   2. build            baut je Plattform und lädt die Dateien direkt in dieses Release hoch
+#   3. veroeffentlichen gibt den Entwurf frei, wenn alle Builds geklappt haben
+# Scheitert ein Build, bleibt das Release ein Entwurf; der nächste Lauf derselben Version macht dort weiter.
+# Das Repo ist öffentlich: Actions-Minuten (auch macOS) kosten nichts. Das Release liegt im selben Repo, daher reicht
+# das eingebaute GITHUB_TOKEN – kein zusätzliches Secret nötig.
+#
+# macOS ist nicht von Apple signiert (nur ad hoc). Beim ersten Öffnen: Rechtsklick → Öffnen, oder
+# Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       windows:
         description: "Windows mitbauen"
         type: boolean
+        default: true
+      linux:
+        description: "Linux mitbauen (ruht)"
+        type: boolean
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  mac:
-    runs-on: macos-latest
+  vorbereiten:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.wahl.outputs.liste }}
+      tag: ${{ steps.release.outputs.tag }}
+      entwurf: ${{ steps.release.outputs.entwurf }}
+    steps:
+      - id: wahl
+        shell: bash
+        run: |
+          L='{"os":"macos-latest","ziel":"--mac --universal","name":"macOS"}'
+          # Beim Tag-Push immer Windows mit, beim manuellen Start je nach Häkchen
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.windows }}" = "true" ]; then L="$L"',{"os":"windows-latest","ziel":"--win --x64","name":"Windows"}'; fi
+          if [ "${{ inputs.linux }}" = "true" ]; then L="$L"',{"os":"ubuntu-latest","ziel":"--linux --x64","name":"Linux"}'; fi
+          echo "liste=[$L]" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - id: release
+        name: Release als Entwurf anlegen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v$VERSION"
+          ZUSTAND="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || echo fehlt)"
+          if [ "$ZUSTAND" = "fehlt" ]; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "VocabDrill $TAG" \
+              --notes-file - <<'NOTIZ'
+          macOS (MacBook, Intel und Apple Silicon, ab macOS 12): .dmg öffnen und VocabDrill in „Programme“ ziehen. Das Programm ist nicht von Apple beglaubigt – beim ersten Start Rechtsklick → Öffnen, oder Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Fragt macOS nach eingehenden Netzwerkverbindungen: Erlauben. Datenordner: Dokumente/VocabDrill
+
+          Windows: Installer (Setup) oder portable Version (ohne Installation). Fragt die Firewall: Zugriff für private Netzwerke erlauben. Datenordner: Dokumente\VocabDrill
+
+          Die SuS öffnen die Adresse aus der Lehrkraft-Konsole im Browser (gleiches WLAN) und geben die Klassen-PIN ein.
+          NOTIZ
+            ENTWURF=1
+          elif [ "$ZUSTAND" = "true" ]; then
+            ENTWURF=1   # Entwurf eines früheren, gescheiterten Laufs: dort weitermachen
+          else
+            ENTWURF=""  # schon veröffentlicht: Dateien werden nur ersetzt
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "entwurf=$ENTWURF" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: vorbereiten
+    name: build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.vorbereiten.outputs.liste) }}
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"   # macOS: kein Apple-Zertifikat, nur Ad-hoc-Signatur
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,30 +96,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Bauen
-        run: npx electron-builder --mac --universal --publish never
+      - run: npx electron-builder ${{ matrix.ziel }} --publish never
+      - name: Ins Release hochladen
+        shell: bash
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: VocabDrill-mac
-          path: dist/*.dmg
-          retention-days: 14
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+        run: |
+          shopt -s nullglob
+          DATEIEN=(dist/*.exe dist/*.dmg dist/*.AppImage dist/*.deb)
+          if [ ${#DATEIEN[@]} -eq 0 ]; then echo "::error::Keine fertigen Dateien in dist/"; exit 1; fi
+          ls -la "${DATEIEN[@]}"
+          gh release upload "$TAG" "${DATEIEN[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
-  windows:
-    if: ${{ inputs.windows }}
-    runs-on: windows-latest
+  # Entwurf freigeben, wenn alle Builds geklappt haben
+  veroeffentlichen:
+    needs: [vorbereiten, build]
+    if: needs.vorbereiten.outputs.entwurf == '1'
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Bauen
-        run: npx electron-builder --win --x64 --publish never
-      - uses: actions/upload-artifact@v4
-        with:
-          name: VocabDrill-windows
-          path: dist/*.exe
-          retention-days: 14
+      - name: Release veröffentlichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

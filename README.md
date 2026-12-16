@@ -41,7 +41,8 @@ Hinweise für den Mac:
 
 ## Installieren am Mac
 
-1. *Actions → Programm bauen → Run workflow* starten; danach `VocabDrill-mac` (DMG) beim Lauf herunterladen.
+1. Unter *Releases* die neueste Version öffnen und `VocabDrill-<version>-mac.dmg` herunterladen
+   (Windows: `VocabDrill-Setup-<version>.exe` oder die portable `.exe`).
 2. DMG öffnen, VocabDrill in „Programme“ ziehen.
 3. Beim ersten Start: Rechtsklick auf VocabDrill → **Öffnen** (das Programm ist nicht bei Apple registriert). Alternativ
    Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
