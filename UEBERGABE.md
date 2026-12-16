@@ -4,7 +4,7 @@ Stand: 16.12.2026 (abends) · Version **0.2.0** gebaut und als Release veröffen
 <https://github.com/Mercury148/vocabdrill/releases/tag/v0.2.0> (Mac-DMG, Windows Setup und portable .exe).
 Noch **nicht auf dem echten MacBook und nicht mit einer echten Klasse getestet** – alles bisher im Cloud-Container mit
 Node, Electron unter `xvfb` und Playwright (Tablet/Handy nachgestellt).
-**Seit 0.2.0 neu (noch nicht gebaut):** neue Spielschleife mit Quests, Energie, Live-Raid je Team, Energiematrix und
+**Version 0.3.0 (Build gestartet am 16.12.2026):** neue Spielschleife mit Quests, Energie, Live-Raid je Team, Energiematrix und
 Spezialfeldern – siehe „Diese Sitzung“ unten.
 
 Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-I und „SuS“: Skill `gendern`.
@@ -80,7 +80,7 @@ jedes Tier hat Fakt und Steckbrief). Alle grün.
 
 - **Build starten:** Claude-Sitzungen dürfen nur auf den Arbeitsbranch pushen – Tags und das Starten des Ablaufs per
   API werden abgelehnt. Deshalb startet ein Commit mit **`[programm bauen]`** in der Nachricht den Build. Vorher die
-  Version in `package.json` einmal erhöhen (nächste: **0.3.0**) und `npm install --package-lock-only` laufen lassen.
+  Version in `package.json` einmal erhöhen (nächste: **0.4.0**) und `npm install --package-lock-only` laufen lassen.
   Nur auf ausdrücklichen Wunsch bauen.
 - **Kein Artifact-Speicher:** Das monatliche GitHub-Kontingent der NutzerIn ist voll. Builds laden direkt ins Release
   (erst Entwurf, dann freigegeben). So beibehalten. Prüfen: `gh api repos/Mercury148/vocabdrill/actions/artifacts`

@@ -1,7 +1,7 @@
 {
   "name": "vocabdrill",
   "productName": "VocabDrill",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Englisch-Lernprogramm für Klasse 9 (B1+, Access 5 Hessen) im Klassen-WLAN – läuft auf dem MacBook der Lehrkraft",
   "author": "Jan Poljak",
   "license": "UNLICENSED",
