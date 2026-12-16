@@ -396,6 +396,7 @@
         ${p.deko && p.deko.titel ? `<div class="titel-chip gross">${esc(p.deko.titel)}</div>` : ""}
         <div class="lade-team leise">${p.team ? `Team <b style="color:${p.team.farbe}">${esc(p.team.name)}</b> · ${esc(p.gruppeName)}` : ""}${p.rolle ? " · " + ROLLE[p.rolle].name : ""}</div>
         ${t.fakt ? `<div class="konsole lade-fakt"><span class="etikett">${t.ausgestorben ? `Not-so-fun fact · ausgestorben ${t.ausgestorben}` : "Fun fact"}</span><p lang="en">${esc(t.fakt)}</p></div>` : ""}
+        ${t.stat ? `<div class="lade-stat ${t.stat.gefaehrdet ? "gefaehrdet" : ""}"><span class="etikett">Steckbrief · ${esc(t.stat.name)}</span><b lang="en">${esc(t.stat.wert)}</b></div>` : ""}
         <div class="lade-balken"><i></i></div>
         <div class="lade-tipp leise">Lade Daten …</div></div>`;
       document.body.appendChild(el);

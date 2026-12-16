@@ -1,0 +1,843 @@
+# Steckbriefe der Tiere für den Ladebildschirm (echte Werte, englisch).
+# Zeile: Tiername | schlüssel: wert | schlüssel: wert …  – auf dem Ladebildschirm wird zufällig EIN Wert gezeigt.
+# Schlüssel: size, weight, home, food, enemies, population, status (IUCN-Kürzel LC/NT/VU/EN/CR/EW/EX/DD oder Text), life, speed,
+#            dives, quills, nest, produces (seltene Sonderwerte)
+# Nur Werte eintragen, die stimmen – lieber gerundet ("about", Spannen) als scheinbar genau. Unsicheres weglassen.
+# Bestände (population) und Gefährdung (status) ändern sich: bei Bedarf mit der aktuellen IUCN Red List abgleichen.
+Aardvark | size: 1–1.3 m long (body) | weight: 40–65 kg | home: grasslands and savannas south of the Sahara | food: ants and termites | enemies: lions, leopards, hyenas, pythons | status: LC | life: about 20 years in zoos
+Aardwolf | size: 55–80 cm long (body) | weight: 8–14 kg | home: dry grasslands of eastern and southern Africa | food: termites | enemies: jackals, lions, leopards | status: LC
+Addax | size: about 1 m tall at the shoulder | weight: 60–125 kg | home: Sahara desert | food: desert grasses and plants | population: fewer than 100 in the wild | status: CR
+Adelie Penguin | size: 46–71 cm tall | weight: 3.6–6 kg | home: coasts of Antarctica | food: krill and small fish | enemies: leopard seals, orcas, skuas (eat eggs and chicks) | status: LC | speed: swims up to about 8 km/h
+African Buffalo | size: 1.4–1.7 m tall at the shoulder | weight: 500–900 kg | home: savannas and forests south of the Sahara | food: grass | enemies: lions, crocodiles | status: NT | life: about 20 years
+African Elephant | size: up to about 4 m tall at the shoulder | weight: up to 6–7 tonnes | home: savannas south of the Sahara | food: grass, leaves, bark and fruit – up to 150 kg a day | enemies: humans (poaching); lions sometimes attack calves | population: about 415,000 (savanna and forest elephants together) | status: EN | life: 60–70 years
+African Grey Parrot | size: about 33 cm long | weight: 400–500 g | home: rainforests of West and Central Africa | food: seeds, nuts, fruit | enemies: birds of prey, humans (pet trade) | status: EN | life: 40–60 years
+African Penguin | size: 60–70 cm tall | weight: 2.2–3.5 kg | home: coasts of South Africa and Namibia | food: sardines and anchovies | enemies: sharks, seals, gulls (eggs) | population: fewer than 10,000 breeding pairs | status: CR
+African Wild Dog | size: 60–75 cm tall at the shoulder | weight: 18–36 kg | home: savannas of southern and eastern Africa | food: antelopes | enemies: lions, hyenas | population: about 6,600 | status: EN | speed: up to about 65 km/h
+Agouti | size: 40–60 cm long | weight: 1.3–4 kg | home: forests of Central and South America | food: fruit, nuts and seeds | enemies: jaguars, ocelots, snakes, eagles | status: LC
+Albatross | size: wings up to 3.5 m wide | weight: 2–12 kg (depending on species) | home: southern oceans and the North Pacific | food: squid and fish | enemies: humans (fishing lines), introduced mice and rats on islands | life: some live over 60 years
+Alligator | size: males up to 4.5 m long | weight: up to about 450 kg | home: swamps and rivers of the south-eastern USA | food: fish, turtles, birds, mammals | population: about 5 million | status: LC | life: 35–50 years
+Alpaca | size: about 90 cm tall at the shoulder | weight: 48–90 kg | home: Andes of South America (domestic animal) | food: grass and hay | status: domestic | life: 15–20 years
+Alpine Chough | size: about 38 cm long | weight: about 200 g | home: high mountains from Spain to the Himalayas | food: insects in summer, berries in winter | enemies: eagles, falcons | status: LC
+Alpine Ibex | size: males about 1 m tall at the shoulder | weight: males 65–100 kg | home: Alps | food: grasses and herbs | enemies: golden eagles (kids), wolves, lynx | population: about 50,000 (only about 100 were left around 1820) | status: LC
+Alpine Marmot | size: 45–55 cm long (body) | weight: 3–7 kg | home: alpine meadows in the Alps and other European mountains | food: grasses and herbs | enemies: golden eagles, foxes | status: LC | life: about 15 years
+Amazon River Dolphin | size: up to about 2.5 m long | weight: up to about 185 kg | home: Amazon and Orinoco rivers | food: fish, crabs, turtles | enemies: humans (fishing nets, pollution) | status: EN
+American Bison | size: up to 1.9 m tall at the shoulder | weight: males up to about 900 kg | home: grasslands of North America | food: grass | enemies: wolves, grizzly bears | population: about 20,000 in conservation herds and over 400,000 on ranches | status: NT | speed: up to about 55 km/h
+American Crocodile | size: up to 6 m long, usually 3–4 m | weight: up to about 450 kg | home: coasts and rivers from Florida to northern South America | food: fish, birds, mammals | status: VU
+American Robin | size: about 25 cm long | weight: about 75 g | home: North America | food: earthworms, insects, berries | enemies: hawks, cats, snakes | status: LC
+Amur Leopard | size: 1–1.4 m long (body) | weight: 25–48 kg | home: forests in the far east of Russia and north-east China | food: deer and wild boar | enemies: humans (poaching), tigers | population: about 100–130 | status: CR
+Amur Tiger | size: up to about 3.3 m long with tail | weight: males up to about 300 kg | home: forests of the Russian Far East and north-east China | food: deer and wild boar | enemies: humans | population: about 500–750 | status: EN
+Anaconda | size: green anaconda up to about 5–6 m long | weight: up to about 100 kg or more | home: rivers and swamps of South America | food: capybaras, caimans, fish, birds | status: LC
+Andean Bear | size: 1.2–2 m long | weight: 60–175 kg | home: cloud forests of the Andes | food: bromeliads, fruit, sometimes meat | status: VU
+Andean Condor | size: wings up to 3.3 m wide | weight: 8–15 kg | home: Andes mountains and Pacific coast of South America | food: dead animals (carrion) | status: VU | life: over 50 years
+Angelfish | size: about 15 cm long, up to 25 cm tall | home: Amazon river system | food: small fish and insects | status: not evaluated
+Anglerfish | size: 20 cm to 1 m, depending on species | home: deep sea, down to 2,000 m and more | food: fish and other animals attracted by its light | status: various species
+Angora Rabbit | weight: 2.5–5 kg | home: domestic breed, originally from Turkey (Ankara) | food: hay, grass, vegetables | status: domestic | life: 7–12 years
+Ant | size: 1 mm to about 4 cm, depending on species | home: everywhere except Antarctica | food: almost anything – seeds, insects, sugar | population: about 20 quadrillion (20,000,000,000,000,000) | life: queens can live over 20 years
+Antarctic Krill | size: about 6 cm long | weight: about 2 g | home: Southern Ocean around Antarctica | food: plankton | enemies: whales, seals, penguins, fish | population: about 300–500 million tonnes in total | status: LC | life: about 6 years
+Anteater | size: giant anteater up to 2 m long with tail | weight: 25–40 kg | home: grasslands and forests of Central and South America | food: ants and termites – up to 30,000 a day | enemies: jaguars, pumas | status: VU (giant anteater)
+Antelope | size: from about 25 cm (royal antelope) to 1.8 m (eland) tall | home: mostly Africa, also Asia | food: grass and leaves | enemies: lions, leopards, cheetahs, hyenas, wild dogs
+Arabian Oryx | size: about 1 m tall at the shoulder | weight: about 70 kg | home: deserts of the Arabian Peninsula | food: grasses and desert plants | population: about 1,200 in the wild | status: VU (was EW in 1972)
+Arctic Char | size: up to about 1 m long, usually much smaller | weight: usually 1–5 kg | home: cold lakes and seas of the Arctic and Alpine lakes | food: insects, plankton, small fish | status: LC
+Arctic Fox | size: 46–68 cm long (body) | weight: 3–8 kg | home: Arctic tundra | food: lemmings, birds, eggs, carrion | enemies: polar bears, wolves, golden eagles | status: LC | life: 3–6 years in the wild
+Arctic Hare | size: 43–70 cm long | weight: 2.5–6.5 kg | home: Arctic tundra of Canada and Greenland | food: woody plants, mosses, lichens | enemies: Arctic wolves, Arctic foxes, snowy owls | status: LC | speed: up to about 60 km/h
+Arctic Tern | size: 33–36 cm long | weight: about 100 g | home: breeds in the Arctic, winters in the Antarctic | food: small fish and krill | enemies: gulls, foxes (eggs, chicks) | status: LC | life: over 30 years
+Arctic Wolf | size: 90 cm–1.8 m long | weight: 45–70 kg | home: Arctic islands of Canada and Greenland | food: musk oxen, Arctic hares | status: LC
+Armadillo | size: nine-banded armadillo about 38–58 cm long (body) | weight: 2.5–6.5 kg | home: Americas, from the southern USA to Argentina | food: insects, worms | enemies: coyotes, pumas, dogs | status: LC (nine-banded)
+Asian Black Bear | size: 1.2–1.9 m long | weight: 50–200 kg | home: forests from Iran to Japan | food: nuts, fruit, insects, small animals | enemies: tigers, humans | status: VU
+Asian Elephant | size: up to about 3 m tall at the shoulder | weight: up to 5 tonnes | home: forests and grasslands of South and South-East Asia | food: grasses, leaves, bark, fruit | population: about 40,000–50,000 in the wild | status: EN | life: about 60 years
+Atlantic Puffin | size: 26–29 cm long | weight: about 500 g | home: North Atlantic coasts, e.g. Iceland, Norway, Britain | food: small fish like sand eels | enemies: gulls, skuas, foxes | status: VU | speed: flies up to about 80 km/h
+Atlantic Salmon | size: up to 1.5 m, usually 70–80 cm | weight: usually 3–6 kg | home: North Atlantic and rivers in Europe and North America | food: insects (young), fish and shrimps (adults) | enemies: seals, bears, otters, birds | status: NT
+Australian Pelican | size: 1.6–1.9 m long, wings up to 2.6 m wide | weight: 4–13 kg | home: Australia and New Guinea | food: fish | status: LC
+Avocet | size: 42–45 cm long | weight: about 300 g | home: coasts and salt lakes of Europe, Asia and Africa | food: small water animals | enemies: gulls, foxes | status: LC
+Axolotl | size: usually 15–30 cm long | weight: 60–230 g | home: canals of Xochimilco near Mexico City | food: worms, insect larvae, small fish | enemies: introduced carp and tilapia, herons | population: very few in the wild – surveys found less than 36 per km² in 2014 | status: CR | life: 10–15 years
+Aye-Aye | size: 30–37 cm long (body) plus a long tail | weight: about 2.5 kg | home: rainforests of Madagascar | food: insect larvae, nuts, fruit | enemies: fossas, humans | status: EN
+Baboon | size: 50–115 cm long (body) | weight: 14–40 kg | home: savannas and mountains of Africa and Arabia | food: grass, fruit, roots, insects, small animals | enemies: leopards, lions | status: LC (most species)
+Bactrian Camel | size: about 2 m tall at the hump | weight: 300–1,000 kg | home: domestic in Central Asia; wild Bactrian camels live in the Gobi desert | food: desert plants | population: fewer than 1,000 wild ones (wild species) | status: CR (wild Bactrian camel)
+Badger | size: 60–90 cm long | weight: 7–17 kg | home: forests and fields across Europe | food: earthworms, insects, fruit, small animals | enemies: wolves, lynx, cars | status: LC
+Bald Eagle | size: wings up to about 2.3 m wide | weight: 3–6.3 kg | home: North America, near lakes and coasts | food: fish, birds, carrion | population: about 300,000 (only 417 nesting pairs in 1963) | status: LC
+Banded Mongoose | size: 30–45 cm long (body) | weight: 1.5–2 kg | home: savannas of central and eastern Africa | food: insects, millipedes, eggs | enemies: birds of prey, leopards | status: LC
+Bandicoot | size: about 30–80 cm with tail | weight: 0.2–2 kg | home: Australia and New Guinea | food: insects, worms, plants | enemies: foxes, cats, dingoes | life: 2–3 years
+Bank Vole | size: 8–12 cm long (body) | weight: 15–40 g | home: forests across Europe | food: seeds, leaves, fungi | enemies: owls, weasels, foxes | status: LC | life: about 1 year in the wild
+Barbary Macaque | size: about 55–75 cm long | weight: 10–16 kg | home: mountains of Morocco, Algeria and Gibraltar | food: leaves, seeds, fruit | population: about 6,500–9,000 | status: EN
+Barn Owl | size: 33–39 cm long, wings 80–95 cm | weight: about 300 g | home: almost worldwide – farmland and open country | food: mice, voles, shrews | enemies: eagle owls, goshawks, cars | status: LC
+Barn Swallow | size: 17–19 cm long | weight: 16–22 g | home: breeds in Europe, Asia and North America; winters in the south | food: flying insects | enemies: hobbies (falcons), cats | status: LC
+Barracuda | size: great barracuda up to about 1.7 m long | weight: up to about 50 kg | home: warm seas worldwide | food: fish | enemies: sharks, dolphins | status: LC
+Basilisk | size: up to about 80 cm with tail | weight: about 200 g | home: rainforests of Central America | food: insects, small animals, flowers | enemies: snakes, birds of prey | status: LC
+Basking Shark | size: up to 10–12 m long | weight: up to about 5 tonnes | home: cool seas worldwide | food: plankton | enemies: orcas, humans | status: EN
+Bat | size: from 3 cm (bumblebee bat) to 1.7 m wingspan (flying foxes) | home: everywhere except the polar regions | food: insects, fruit, nectar – a few species blood | enemies: owls, hawks, snakes, cats | life: some species over 40 years
+Bat-Eared Fox | size: 46–66 cm long (body), ears up to 13 cm | weight: 3–5 kg | home: dry savannas of eastern and southern Africa | food: termites and beetles | enemies: jackals, hyenas, eagles | status: LC
+Bearded Dragon | size: up to 60 cm long with tail | weight: 300–500 g | home: deserts and dry forests of Australia | food: insects and plants | enemies: birds of prey, snakes, dingoes | status: LC
+Bearded Vulture | size: wings 2.5–2.8 m wide | weight: 4.5–7 kg | home: high mountains of Europe, Africa and Asia | food: bones | status: NT
+Beaver | size: 80 cm–1.2 m long with tail | weight: 11–30 kg | home: rivers and lakes of Europe, Asia (Eurasian beaver) and North America | food: bark, twigs, water plants | enemies: wolves, lynx, bears | status: LC
+Bee | size: honeybee worker about 1.2 cm | weight: about 0.1 g | home: honeybees worldwide (kept by people) | food: nectar and pollen | enemies: bee-eaters, hornets, varroa mites | life: workers 6 weeks in summer, queens several years
+Beech Marten | size: 40–55 cm long (body) | weight: 1.1–2.3 kg | home: Europe and Central Asia, often near people | food: mice, birds, eggs, fruit | enemies: eagle owls, foxes | status: LC
+Beetle | size: from 0.3 mm to about 17 cm | home: everywhere except the ocean and Antarctica | food: almost everything – plants, wood, dung, other insects | population: about 400,000 known species
+Beluga | size: 4–5.5 m long | weight: 1–1.5 tonnes | home: Arctic and sub-Arctic seas | food: fish, squid, crabs | enemies: orcas, polar bears | status: LC | life: up to about 60 years
+Bengal Cat | weight: 3.5–7 kg | home: domestic breed (USA, 1970s) | food: cat food, meat | status: domestic | life: 12–16 years
+Bengal Tiger | size: up to about 3 m long with tail | weight: males 180–260 kg | home: India, Bangladesh, Nepal, Bhutan | food: deer, wild pigs, buffalo | population: India alone about 3,600 (2022) | status: EN
+Bichon | size: 23–30 cm tall | weight: 5–10 kg | home: domestic dog breed from the Mediterranean | status: domestic | life: 14–15 years
+Bighorn Sheep | size: up to 1 m tall at the shoulder | weight: males 70–140 kg | home: Rocky Mountains of North America | food: grasses, shrubs | enemies: pumas, wolves, coyotes, eagles (lambs) | status: LC
+Binturong | size: 60–97 cm long (body) plus a tail of the same length | weight: 9–20 kg | home: rainforests of South-East Asia | food: fruit (especially figs), small animals | enemies: tigers, leopards, pythons | status: VU
+Bison | size: European bison up to 1.9 m tall at the shoulder | weight: up to 900 kg | home: forests of Poland, Belarus and other European countries | food: grass, leaves, bark | population: about 7,000 free-living European bison | status: NT
+Black Bear | size: 1.2–2 m long | weight: 40–250 kg | home: forests of North America | food: berries, nuts, insects, fish, meat | population: about 800,000 | status: LC
+Black Grouse | size: males about 55 cm long | weight: males 1–1.4 kg | home: moors and forest edges across northern Europe and Asia | food: buds, berries, insects | enemies: foxes, goshawks | status: LC (very rare in Germany)
+Black Kite | size: wings 1.3–1.5 m wide | weight: 0.6–1.1 kg | home: Europe, Asia, Africa and Australia | food: fish, small animals, carrion, rubbish | status: LC
+Black Mamba | size: usually 2–3 m long, up to 4.3 m | weight: about 1.6 kg | home: savannas of eastern and southern Africa | food: rodents, birds | enemies: mongooses, secretary birds, snake eagles | status: LC | speed: up to about 16 km/h
+Black Panther | size: like a leopard or jaguar, 1–1.9 m long (body) | home: leopards in Asia and Africa, jaguars in South America | food: deer, monkeys, wild pigs | status: depends on species (leopard VU, jaguar NT)
+Black Rhino | size: 1.4–1.8 m tall at the shoulder | weight: 800–1,400 kg | home: eastern and southern Africa | food: leaves, branches, bushes | enemies: humans (poaching) | population: about 6,400 (only about 2,400 in 1995) | status: CR
+Black Stork | size: 95–100 cm long | weight: about 3 kg | home: old forests of Europe and Asia; winters in Africa | food: fish, frogs | status: LC
+Black Swan | size: 1.1–1.4 m long | weight: 4–9 kg | home: Australia (introduced to New Zealand) | food: water plants | enemies: foxes (eggs and young) | status: LC
+Blackbird | size: 24–25 cm long | weight: 80–100 g | home: Europe, Asia, North Africa | food: earthworms, insects, berries | enemies: cats, sparrowhawks, magpies (eggs) | status: LC
+Blackcap | size: about 13 cm long | weight: 16–25 g | home: Europe; winters in the Mediterranean and Africa | food: insects, berries | status: LC
+Blobfish | size: up to about 30 cm long | home: deep sea off Australia and New Zealand, 600–1,200 m deep | food: crabs, sea urchins, molluscs | enemies: deep-sea trawling nets
+Blue Crab | size: shell up to about 23 cm wide | weight: up to about 450 g | home: western Atlantic, from Canada to Argentina | food: clams, fish, plants | enemies: fish, birds, humans | status: not evaluated | life: about 3 years
+Blue Jay | size: 22–30 cm long | weight: 70–100 g | home: eastern and central North America | food: acorns, seeds, insects | enemies: hawks, owls, cats | status: LC
+Blue Morpho | size: wings 12–20 cm wide | home: rainforests of Central and South America | food: juice of rotting fruit | enemies: birds, jacamars | life: 2–3 weeks as an adult
+Blue Tang | size: up to about 30 cm long | home: coral reefs of the Indian and Pacific Ocean | food: algae, plankton | enemies: tuna, groupers | status: LC
+Blue Whale | size: up to about 30 m long | weight: up to about 150–190 tonnes | home: all oceans | food: krill – up to about 4 tonnes a day | enemies: orcas (young) | population: about 5,000–15,000 adults | status: EN | life: 80–90 years
+Blue-Ringed Octopus | size: 12–20 cm with arms | weight: 10–100 g | home: rock pools and reefs of the Pacific and Indian Ocean | food: crabs, shrimps | enemies: eels, birds | life: about 1.5–2 years
+Bluefin Tuna | size: up to about 3 m long | weight: up to about 680 kg | home: Atlantic Ocean and Mediterranean | food: fish, squid | enemies: orcas, sharks, humans | status: LC (Atlantic bluefin, recovering after overfishing) | speed: up to about 70 km/h
+Boa | size: boa constrictor 2–4 m long | weight: 10–15 kg, sometimes more | home: Central and South America | food: rodents, birds, lizards | enemies: jaguars, caimans, birds of prey (young) | status: LC
+Bobcat | size: 65 cm–1.05 m long (body) | weight: 6–14 kg | home: North America | food: rabbits, hares, rodents | enemies: pumas, wolves, coyotes | status: LC
+Bobolink | size: 16–18 cm long | weight: 30–56 g | home: breeds in North America, winters in South America | food: seeds, insects | status: LC
+Bonefish | size: up to about 1 m long | weight: up to about 8 kg | home: warm coastal waters, e.g. Caribbean | food: crabs, shrimps, worms | enemies: sharks, barracudas | status: NT
+Bongo | size: 1.1–1.3 m tall at the shoulder | weight: 150–400 kg | home: rainforests of Central and West Africa; a rare kind in Kenya | food: leaves, bushes, roots | enemies: leopards, lions, hyenas | population: mountain bongo in Kenya fewer than 100 in the wild | status: NT
+Bonobo | size: 70–83 cm long (body) | weight: 30–40 kg | home: rainforests south of the Congo river (only in the DR Congo) | food: fruit, leaves, sometimes small animals | population: probably 15,000–20,000 | status: EN | life: about 40 years
+Border Collie | size: 46–56 cm tall | weight: 12–20 kg | home: dog breed from the border of England and Scotland | status: domestic | life: 12–15 years
+Bornean Orangutan | size: males up to 1.4 m tall | weight: males 50–100 kg | home: rainforests of Borneo | food: fruit, leaves, bark, insects | enemies: humans (forest loss) | population: about 104,000 | status: CR
+Bottlenose Dolphin | size: 2–4 m long | weight: 150–650 kg | home: warm and temperate seas worldwide | food: fish, squid | enemies: sharks, orcas | status: LC | life: 40–60 years | speed: up to about 30 km/h
+Box Jellyfish | size: bell up to 30 cm, tentacles up to 3 m long | home: warm coastal waters, e.g. northern Australia | food: small fish, shrimps | enemies: sea turtles
+Brown Bear | size: 1.5–2.8 m long | weight: 80–600 kg | home: forests and mountains of Europe, Asia and North America | food: plants, berries, fish, meat | population: about 200,000 | status: LC | speed: up to about 50 km/h
+Brown Hare | size: 50–70 cm long (body) | weight: 3–5 kg | home: fields and meadows of Europe and western Asia | food: grasses and herbs | enemies: foxes, birds of prey, cars | status: LC (but declining in Germany) | speed: up to about 70 km/h
+Brown Pelican | size: 1–1.5 m long, wings about 2 m wide | weight: 2–5 kg | home: coasts of the Americas | food: fish | status: LC (was endangered because of the pesticide DDT)
+Brown Trout | size: usually 20–60 cm long | weight: usually under 2 kg | home: cool, clean rivers and lakes of Europe | food: insects, small fish | enemies: herons, otters, cormorants, pike | status: LC
+Budgerigar | size: about 18 cm long | weight: 30–40 g | home: dry inland Australia | food: grass seeds | enemies: birds of prey, snakes | status: LC | life: 5–10 years
+Buffalo | size: water buffalo up to 1.9 m tall at the shoulder | weight: 300–1,200 kg | home: South and South-East Asia (mostly domestic) | food: grass, water plants | population: about 200 million domestic; wild water buffalo fewer than 4,000 | status: EN (wild water buffalo)
+Bullfinch | size: about 16 cm long | weight: 21–27 g | home: forests and gardens of Europe and northern Asia | food: seeds, buds | enemies: sparrowhawks, cats | status: LC
+Bullfrog | size: up to about 20 cm long (body) | weight: up to about 750 g | home: eastern North America (introduced in many countries) | food: insects, fish, frogs, even small birds | enemies: herons, snakes, raccoons | status: LC
+Bumblebee | size: 1–2.5 cm long | home: Europe, Asia, the Americas | food: nectar and pollen | enemies: birds, badgers (nests) | population: about 250 species, about 40 in Germany
+Burrowing Owl | size: 19–28 cm long | weight: 140–240 g | home: open grasslands and deserts of the Americas | food: insects, small rodents | enemies: hawks, badgers, snakes | status: LC
+Bush Baby | size: 10–40 cm long (body), depending on species | weight: 100 g–1.5 kg | home: forests and savannas south of the Sahara | food: insects, tree sap, fruit | enemies: owls, snakes | status: mostly LC
+Bush Dog | size: 57–75 cm long (body) | weight: 5–8 kg | home: forests and wet savannas of Central and South America | food: pacas, agoutis, armadillos | enemies: jaguars, pumas | status: NT
+Butterfly | size: 0.3 cm to about 30 cm wingspan | home: every continent except Antarctica | food: nectar (adults), leaves (caterpillars) | enemies: birds, spiders, bats | population: about 19,000 known species
+Buzzard | size: 50–57 cm long, wings 1.1–1.3 m wide | weight: 0.5–1.2 kg | home: Europe and western Asia | food: voles, mice, earthworms | enemies: eagle owls, goshawks | population: about 80,000–135,000 pairs in Germany | status: LC
+Caiman | size: spectacled caiman 1.2–2.5 m long | weight: 7–40 kg | home: rivers and swamps of Central and South America | food: fish, frogs, birds | enemies: jaguars, anacondas | status: LC
+California Condor | size: wings about 3 m wide | weight: 8–14 kg | home: California, Arizona, Utah and Baja California | food: carrion | enemies: lead poisoning from bullets in carcasses | population: about 560 (about 340 flying free) | status: CR | life: up to 60 years
+California Sea Lion | size: males up to 2.4 m long | weight: males up to 390 kg | home: Pacific coast of North America | food: fish, squid | enemies: orcas, great white sharks | population: about 250,000 | status: LC | speed: swims up to about 40 km/h
+Camel | size: about 2 m tall at the hump | weight: 300–700 kg | home: deserts of North Africa, Arabia, Asia; wild in Australia | food: desert plants, thorny bushes | status: domestic | life: 40–50 years
+Camel Spider | size: up to about 15 cm with legs | home: deserts of the Middle East, Africa and the Americas | food: insects, small lizards, rodents | enemies: birds, lizards, bats
+Canada Goose | size: 75–110 cm long, wings up to 1.8 m wide | weight: 2.5–6.5 kg | home: North America; introduced to Europe | food: grass, seeds, water plants | enemies: foxes, coyotes, eagles | status: LC
+Canada Lynx | size: 80 cm–1.1 m long | weight: 8–14 kg | home: forests of Canada and Alaska | food: snowshoe hares | enemies: wolves, pumas | status: LC
+Cape Buffalo | size: about 1.5 m tall at the shoulder | weight: 500–900 kg | home: savannas of eastern and southern Africa | food: grass | enemies: lions, crocodiles | status: NT
+Capercaillie | size: males 74–90 cm long | weight: males 4–6.5 kg | home: old pine forests of northern Europe and the Alps | food: pine needles, berries, buds | enemies: foxes, martens, goshawks | status: LC (only about 1,000–1,500 left in Germany)
+Capybara | size: 1–1.35 m long | weight: 35–66 kg | home: rivers, lakes and swamps of South America | food: grasses, water plants | enemies: jaguars, anacondas, caimans | status: LC | life: 8–10 years
+Caracal | size: 60–90 cm long (body) | weight: 8–19 kg | home: Africa, Middle East, Central Asia, India | food: birds, rodents, small antelopes | enemies: lions, leopards | status: LC
+Cardinal | size: 21–23 cm long | weight: 42–48 g | home: eastern North America and Mexico | food: seeds, fruit, insects | enemies: hawks, cats | status: LC
+Caribou | size: 1–1.4 m tall at the shoulder | weight: 80–180 kg (males) | home: Arctic and sub-Arctic tundra and forests | food: lichens, grasses | enemies: wolves, bears, golden eagles | status: VU
+Carp | size: usually 40–80 cm long | weight: usually 2–14 kg | home: rivers and lakes of Europe and Asia (introduced worldwide) | food: insect larvae, snails, plants | enemies: pike, herons, otters | status: VU (wild common carp)
+Cassowary | size: 1.5–1.8 m tall | weight: up to 60 kg | home: rainforests of New Guinea and north-east Australia | food: fruit, fungi, small animals | population: about 4,000 southern cassowaries in Australia | status: LC
+Catfish | size: from 2.5 cm to over 3 m (wels catfish) | home: rivers and lakes worldwide | food: fish, worms, snails, carrion | population: about 3,000 species
+Cave Salamander | size: 7–20 cm long | home: caves and dark forests in Europe and the Americas | food: insects, worms | enemies: snakes, other salamanders
+Centipede | size: from 4 mm to about 30 cm | home: soil, leaf litter and caves worldwide | food: insects, spiders, worms | enemies: birds, shrews, toads | population: about 3,000 species
+Chaffinch | size: about 15 cm long | weight: about 25 g | home: Europe, North Africa, western Asia | food: seeds, insects | enemies: sparrowhawks, cats | population: Germany's most common bird with about 7–9 million pairs | status: LC
+Chameleon | size: from 1.5 cm to about 70 cm, depending on species | home: Madagascar, Africa, southern Europe, Asia | food: insects | enemies: birds, snakes | population: over 200 species
+Chamois | size: 70–80 cm tall at the shoulder | weight: 25–50 kg | home: mountains of Europe (Alps, Pyrenees, Carpathians) | food: grasses, herbs, needles | enemies: golden eagles, lynx, wolves | status: LC | speed: up to about 50 km/h
+Cheetah | size: 1.1–1.5 m long (body) | weight: 21–72 kg | home: savannas of Africa; a few in Iran | food: gazelles, impalas | enemies: lions, hyenas (steal food and kill cubs) | population: about 6,500–7,100 adults | status: VU | speed: up to about 110 km/h
+Chickadee | size: 12–15 cm long | weight: 9–14 g | home: North America | food: insects, seeds | enemies: hawks, owls, cats | status: LC
+Chicken | size: hens about 40 cm tall | weight: 1.5–4 kg | home: worldwide (domestic, from the red junglefowl of South-East Asia) | food: grains, seeds, insects | enemies: foxes, martens, birds of prey | population: about 25–35 billion | status: domestic
+Chiffchaff | size: 10–12 cm long | weight: 7–8 g | home: Europe and Asia; winters in the Mediterranean and Africa | food: small insects | status: LC
+Chimpanzee | size: 63–94 cm long (body) | weight: 25–70 kg | home: forests and savannas of West and Central Africa | food: fruit, leaves, insects, sometimes meat | enemies: leopards, humans | population: about 170,000–300,000 | status: EN | life: about 50 years
+Chinchilla | size: 22–38 cm long (body) | weight: 400–800 g | home: Andes of Chile | food: grasses, seeds | enemies: foxes, owls, snakes | population: very small wild populations | status: EN | life: 10–20 years
+Chinstrap Penguin | size: 68–77 cm tall | weight: 3–5 kg | home: Antarctic Peninsula and nearby islands | food: krill | enemies: leopard seals, skuas | population: about 3.4 million breeding pairs | status: LC
+Chipmunk | size: 13–19 cm long (body) | weight: 50–150 g | home: North America (one species in Asia) | food: nuts, seeds, berries | enemies: hawks, foxes, snakes | status: LC
+Chital | size: about 90 cm tall at the shoulder | weight: 30–75 kg | home: forests and grasslands of India, Nepal, Sri Lanka | food: grasses, leaves, fruit | enemies: tigers, leopards, dholes | status: LC
+Cicada | size: 2–5 cm long | home: warm regions worldwide | food: plant sap | enemies: birds, wasps, spiders | life: 2–17 years, mostly underground
+Cichlid | size: from 2.5 cm to about 1 m | home: rivers and lakes of Africa and South America | food: algae, insects, fish – depending on species | population: about 1,700 species, many in Lake Malawi and Lake Victoria
+Clouded Leopard | size: 70 cm–1.1 m long (body) | weight: 11–23 kg | home: rainforests from the Himalayas to South-East Asia | food: monkeys, deer, birds | status: VU
+Clownfish | size: 7–15 cm long | home: coral reefs of the Indian and Pacific Ocean | food: algae, plankton | enemies: larger fish (but anemones protect it) | status: LC | life: 6–10 years
+Coati | size: 41–67 cm long (body) | weight: 2–7 kg | home: Central and South America, southern USA | food: insects, fruit, small animals | enemies: jaguars, pumas, eagles | status: LC
+Cobra | size: Indian cobra 1–1.5 m; king cobra up to 5.5 m | home: Africa and Asia | food: rodents, frogs, other snakes | enemies: mongooses, birds of prey | status: depends on species
+Cockatoo | size: 30–60 cm long | weight: 300 g–1.2 kg | home: Australia, Indonesia, New Guinea | food: seeds, nuts, roots | enemies: birds of prey | life: often 40–60 years, some over 80
+Coconut Crab | size: up to 1 m across with legs | weight: up to 4 kg | home: islands of the Indian and Pacific Ocean | food: coconuts, fruit, carrion | enemies: humans | status: VU | life: up to 60 years
+Coho Salmon | size: 45–60 cm long | weight: 3–6 kg | home: North Pacific and rivers of North America and Asia | food: insects (young), fish (adults) | enemies: bears, eagles, seals | status: LC
+Collared Dove | size: 31–33 cm long | weight: 150–200 g | home: Europe and Asia | food: seeds, grains | enemies: sparrowhawks, cats, crows | status: LC
+Comet Moth | size: wings about 20 cm wide, tails 15 cm long | home: rainforests of Madagascar | food: none as an adult | life: 4–5 days as an adult
+Common Frog | size: 6–9 cm long | weight: about 20–40 g | home: Europe | food: insects, snails, worms | enemies: herons, storks, grass snakes, otters | status: LC
+Common Loon | size: 66–91 cm long | weight: 2.2–7.6 kg | home: North America, Greenland, Iceland | food: fish | enemies: eagles, otters (chicks) | status: LC
+Common Toad | size: 8–15 cm long | weight: up to about 80 g | home: Europe and parts of Asia | food: insects, worms, slugs | enemies: grass snakes, herons | status: LC
+Condor | size: wings up to 3.3 m wide | weight: 8–15 kg | home: Andes (Andean condor) and California (California condor) | food: carrion | life: over 50 years
+Coral Snake | size: 50 cm–1 m long | home: south-eastern USA to South America | food: other snakes, lizards | enemies: birds of prey | status: LC (eastern coral snake)
+Corgi | size: 25–30 cm tall | weight: 10–14 kg | home: dog breed from Wales | status: domestic | life: 12–15 years
+Cormorant | size: 80 cm–1 m long | weight: 2–3 kg | home: coasts, lakes and rivers worldwide | food: fish | enemies: humans (often seen as competition by fishers) | status: LC
+Corn Snake | size: 1–1.8 m long | home: south-eastern USA | food: rodents | enemies: birds of prey, larger snakes | status: LC | life: 15–20 years
+Cottontail | size: 36–48 cm long | weight: 0.8–1.5 kg | home: North and Central America | food: grasses, clover | enemies: foxes, coyotes, hawks, owls | status: LC
+Cougar | size: 1–1.6 m long (body) | weight: 29–90 kg | home: the Americas, from Canada to Chile | food: deer | enemies: wolves, bears (fights over food) | status: LC | speed: up to about 70 km/h
+Cow | size: 1.2–1.5 m tall at the shoulder | weight: 500–900 kg | home: worldwide (domestic) | food: grass, hay | population: about 1 billion cattle | status: domestic | life: about 20 years naturally
+Coyote | size: 75 cm–1 m long (body) | weight: 7–21 kg | home: North and Central America | food: rodents, rabbits, fruit, almost anything | enemies: wolves, pumas | status: LC | speed: up to about 65 km/h
+Coypu | size: 40–60 cm long (body) | weight: 5–9 kg | home: South America; invasive in Europe | food: water plants, roots | enemies: foxes, birds of prey (young), cold winters | status: LC
+Crab | size: from a few millimetres to 4 m leg span (Japanese spider crab) | home: oceans, coasts, rivers worldwide | food: algae, molluscs, carrion | population: about 7,000 species
+Crane | size: common crane 1–1.3 m tall, wings up to 2.4 m | weight: 4–7 kg | home: breeds in northern Europe and Asia | food: plants, seeds, insects, frogs | population: Germany about 10,000 breeding pairs | status: LC
+Crested Gecko | size: 15–25 cm with tail | weight: 35–55 g | home: rainforests of New Caledonia | food: fruit, nectar, insects | status: VU
+Crested Newt | size: 12–18 cm long | home: ponds and woodlands across Europe | food: insects, worms, tadpoles | enemies: fish, herons, grass snakes | status: LC (strictly protected in the EU)
+Cricket | size: 1.5–5 cm long | home: worldwide | food: plants, small insects | enemies: birds, frogs, spiders | population: about 2,400 species
+Crocodile | size: saltwater crocodile up to about 6–7 m long | weight: up to about 1 tonne | home: tropical rivers, lakes and coasts of Africa, Asia, Australia and the Americas | food: fish, birds, mammals | life: 70 years and more | population: about 26 species of true crocodiles, alligators and gharials together
+Crossbill | size: 15–17 cm long | weight: 35–45 g | home: conifer forests of Europe, Asia and North America | food: seeds from pine and spruce cones | status: LC
+Crow | size: carrion crow 45–50 cm long | weight: 400–600 g | home: Europe and Asia | food: almost anything – seeds, insects, carrion, eggs | enemies: eagle owls, goshawks | status: LC | life: up to about 20 years
+Crowned Crane | size: about 1 m tall | weight: 3–4 kg | home: wet grasslands of eastern and southern Africa | food: seeds, insects, frogs | population: grey crowned crane about 26,000–33,000 | status: EN
+Cuckoo | size: 32–34 cm long | weight: 100–130 g | home: breeds in Europe and Asia, winters in Africa | food: hairy caterpillars | status: LC
+Curlew | size: 50–60 cm long | weight: 0.6–1 kg | home: Europe and Asia; winters on coasts | food: worms, crabs, insects | enemies: foxes (eggs, chicks) | status: NT
+Cuttlefish | size: 15–50 cm long | weight: up to about 4 kg | home: shallow seas of Europe, Africa, Asia and Australia | food: crabs, shrimps, fish | enemies: dolphins, sharks, seals | life: 1–2 years
+Dachshund | size: 20–27 cm tall | weight: 7–15 kg (standard) | home: dog breed from Germany | status: domestic | life: 12–16 years
+Dall Sheep | size: about 1 m tall at the shoulder | weight: 45–110 kg | home: mountains of Alaska and north-west Canada | food: grasses, mosses, lichens | enemies: wolves, lynx, golden eagles | status: LC
+Dalmatian | size: 54–61 cm tall | weight: 24–32 kg | home: dog breed from Dalmatia (Croatia) | status: domestic | life: 11–13 years
+Damselfly | size: 2–19 cm wingspan | home: near water worldwide | food: small flying insects | enemies: birds, frogs, dragonflies | population: about 3,000 species
+Darwin's Frog | size: about 2.5–3 cm long | home: cold forests of Chile and Argentina | food: insects | enemies: chytrid fungus | status: EN
+Death's-Head Hawkmoth | size: wings 9–13 cm wide | home: Africa and southern Europe; flies north in summer | food: honey and tree sap | enemies: bats, birds | status: not evaluated
+Desert Tortoise | size: shell 25–38 cm long | weight: 4–7 kg | home: Mojave and Sonoran deserts (USA, Mexico) | food: grasses, flowers, cactus | enemies: ravens, coyotes (young) | status: CR | life: 50–80 years
+Dhole | size: 90 cm–1.1 m long (body) | weight: 10–20 kg | home: forests of South and South-East Asia | food: deer, wild pigs | enemies: tigers, leopards | population: about 949–2,215 adults | status: EN
+Diamondback Terrapin | size: shell 10–23 cm long | home: salt marshes of the east coast of the USA | food: snails, crabs, clams | enemies: raccoons, birds, crab traps | status: VU
+Dingo | size: 1–1.25 m long (body) | weight: 13–20 kg | home: Australia | food: kangaroos, rabbits, rodents | status: VU
+Dipper | size: 17–20 cm long | weight: about 60 g | home: fast streams of Europe, Asia, North Africa | food: insect larvae from the stream bed | enemies: birds of prey, stoats | status: LC
+Discus | size: 12–20 cm across | home: Amazon river system | food: small invertebrates, plants | status: not evaluated | life: about 10 years
+Dolphin | size: 1.2–4 m long (most species) | weight: 40–650 kg | home: all oceans, some rivers | food: fish, squid | enemies: sharks, orcas | population: about 40 species of dolphins | life: 20–60 years
+Dolphin Fish | size: up to about 2 m long | weight: usually 7–13 kg, up to 40 kg | home: warm seas worldwide | food: flying fish, squid | enemies: tuna, marlins, sharks | status: LC | life: about 5 years
+Donkey | size: 0.9–1.6 m tall at the shoulder | weight: 80–480 kg | home: worldwide (domestic, from the African wild ass) | food: grass, hay, straw | population: about 50 million | status: domestic | life: 25–40 years
+Dormouse | size: edible dormouse 13–18 cm long (body) | weight: 70–200 g | home: forests of Europe | food: nuts, seeds, fruit, insects | enemies: owls, martens | status: LC
+Dotterel | size: 20–24 cm long | weight: 100–140 g | home: Arctic tundra and high mountains; winters in North Africa | food: insects, spiders | status: LC
+Dove | size: 25–35 cm long (most species) | home: worldwide | food: seeds, fruit | enemies: hawks, falcons, cats | population: about 350 species of pigeons and doves
+Dragonfly | size: wings 2–19 cm wide | home: near water worldwide | food: mosquitoes, flies, other insects | enemies: birds, frogs, fish (larvae) | population: about 3,000 species | speed: up to about 50 km/h
+Dromedary | size: 1.8–2 m tall at the hump | weight: 400–600 kg | home: North Africa, Middle East; wild in Australia | food: desert plants | population: about 35 million | status: domestic | life: about 40 years
+Duck | size: 30–70 cm long (most species) | home: worldwide | food: water plants, seeds, insects, snails | enemies: foxes, birds of prey, pike (ducklings)
+Dugong | size: 2.4–3 m long | weight: 250–420 kg | home: warm coastal waters of the Indian and Pacific Ocean | food: sea grass | enemies: sharks, orcas, humans | status: VU | life: about 70 years
+Dung Beetle | size: 1 mm–6 cm long | home: every continent except Antarctica | food: dung | enemies: birds, mammals | population: about 6,000 species
+Dunnock | size: about 14 cm long | weight: 19–24 g | home: Europe | food: insects, seeds | enemies: sparrowhawks, cats | status: LC
+Dusky Dolphin | size: 1.6–2.1 m long | weight: 70–85 kg | home: cool coastal waters of the southern hemisphere | food: anchovies, squid | enemies: orcas, sharks | status: LC
+Dwarf Mongoose | size: 18–28 cm long (body) | weight: 200–400 g | home: savannas of eastern and southern Africa | food: insects, small animals | enemies: birds of prey, snakes | status: LC
+Eagle Owl | size: 60–75 cm long, wings up to 1.9 m wide | weight: 1.5–4.2 kg | home: Europe, Asia, North Africa | food: rats, hedgehogs, birds, rabbits | status: LC | life: about 20 years in the wild
+Eagle Ray | size: spotted eagle ray up to 3 m wide | weight: up to about 230 kg | home: warm seas worldwide | food: clams, snails, crabs | enemies: sharks | status: EN (spotted eagle ray)
+Earthworm | size: usually 9–30 cm long | home: soil worldwide | food: dead leaves, soil | enemies: moles, birds, hedgehogs, badgers | population: up to several million per hectare of soil
+Eastern Bluebird | size: 16–21 cm long | weight: 27–34 g | home: eastern North America | food: insects, berries | enemies: hawks, cats, snakes | status: LC
+Echidna | size: 30–45 cm long | weight: 2–7 kg | home: Australia and New Guinea | food: ants and termites | enemies: dingoes, foxes, cats | status: LC (short-beaked) | life: up to 45 years in zoos
+Eel | size: females up to about 1.3 m, males up to 50 cm | weight: up to about 6 kg | home: rivers of Europe; spawns in the Sargasso Sea | food: insect larvae, worms, small fish | enemies: cormorants, herons, otters | status: CR (European eel)
+Egret | size: great egret 80 cm–1 m long | weight: about 1 kg | home: wetlands worldwide | food: fish, frogs, insects | status: LC
+Eider | size: 50–70 cm long | weight: 1.2–2.8 kg | home: northern coasts of Europe, Asia and North America | food: mussels, crabs | enemies: gulls, foxes, eagles | status: NT
+Eland | size: up to 1.8 m tall at the shoulder | weight: up to 940 kg | home: savannas of eastern and southern Africa | food: leaves, grass | enemies: lions, hyenas, wild dogs | status: LC | speed: up to about 40 km/h
+Electric Eel | size: up to about 2.5 m long | weight: up to about 20 kg | home: Amazon and Orinoco rivers | food: fish, crabs, small mammals | status: LC
+Elephant Seal | size: males up to 5–6 m long | weight: males up to about 4 tonnes | home: coasts of the North Pacific and the Southern Ocean | food: squid, fish | enemies: orcas, great white sharks | status: LC | dives: more than 1,500 m deep
+Elephant Shrew | size: 10–30 cm long (body) | weight: 50–500 g | home: Africa | food: ants, termites, beetles | enemies: snakes, birds of prey | speed: up to about 28 km/h
+Elk | size: about 1.5 m tall at the shoulder | weight: males 300–500 kg | home: North America and eastern Asia | food: grass, leaves, bark | enemies: wolves, pumas, bears | status: LC
+Emerald Tree Boa | size: 1.5–2 m long | weight: 1–1.5 kg | home: rainforests of the Amazon | food: rodents, birds, lizards | status: LC
+Emperor Moth | size: wings 5.5–8.5 cm wide | home: heaths and moors of Europe | food: none as an adult | enemies: birds, bats | life: a few days as an adult
+Emperor Penguin | size: about 1.1–1.3 m tall | weight: 22–45 kg | home: Antarctica | food: fish, krill, squid | enemies: leopard seals, orcas, giant petrels (chicks) | population: about 250,000–280,000 breeding pairs | status: NT | dives: more than 500 m deep
+Emperor Tamarin | size: 23–26 cm long (body) | weight: about 500 g | home: rainforests of Peru, Bolivia and Brazil | food: fruit, nectar, insects | enemies: birds of prey, snakes | status: LC
+Emu | size: 1.5–1.9 m tall | weight: 18–60 kg | home: Australia | food: plants, seeds, insects | enemies: dingoes, eagles (chicks) | status: LC | speed: up to about 50 km/h
+Ermine | size: 17–33 cm long (body) | weight: 25–360 g | home: northern Europe, Asia and North America | food: voles, rabbits | enemies: foxes, owls, birds of prey | status: LC
+Eurasian Lynx | size: 80 cm–1.3 m long (body) | weight: 15–30 kg | home: forests of Europe and Asia | food: roe deer, chamois, hares | population: about 130–150 adults in Germany | status: LC
+European Bee-Eater | size: 25–29 cm long | weight: 45–70 g | home: southern Europe (now also in Germany), winters in Africa | food: bees, wasps, dragonflies | status: LC
+European Bison | size: up to 1.9 m tall at the shoulder | weight: up to about 900 kg | home: forests of Poland, Belarus, Romania and other countries | food: grass, leaves, bark | population: about 7,000 free-living | status: NT
+European Hedgehog | size: 20–30 cm long | weight: 0.6–1.2 kg | home: Europe | food: beetles, caterpillars, worms | enemies: badgers, eagle owls, cars | status: NT (since 2024) | life: 2–5 years in the wild
+European Otter | size: 60–90 cm long (body) plus 30–45 cm tail | weight: 5–12 kg | home: rivers and lakes of Europe, Asia and North Africa | food: fish, crabs, frogs | status: NT
+European Robin | size: 13–14 cm long | weight: 16–22 g | home: Europe, western Asia, North Africa | food: insects, worms, berries | enemies: sparrowhawks, cats | status: LC
+Fairy Penguin | size: about 30–33 cm tall | weight: about 1–1.5 kg | home: coasts of southern Australia and New Zealand | food: small fish, squid | enemies: foxes, dogs, cats, seals | status: LC
+Falcon | size: 20–60 cm long, depending on species | home: every continent except Antarctica | food: birds, rodents, insects | population: about 40 species
+Fallow Deer | size: 85 cm–1 m tall at the shoulder | weight: males 60–100 kg | home: Europe (originally Turkey and the Middle East) | food: grass, leaves, acorns | enemies: wolves, lynx | status: LC
+Fennec Fox | size: 24–41 cm long (body), ears up to 15 cm | weight: 0.7–1.6 kg | home: Sahara and other North African deserts | food: insects, rodents, eggs, plants | enemies: eagle owls, jackals | status: LC
+Ferret | size: 35–50 cm long with tail | weight: 0.7–2 kg | home: domestic (from the European polecat) | food: meat | status: domestic | life: 6–10 years
+Fiddler Crab | size: shell up to 5 cm wide | home: beaches and mangroves of warm coasts | food: algae, tiny particles in mud | enemies: birds, raccoons, fish | population: about 100 species
+Fieldfare | size: 22–27 cm long | weight: 80–140 g | home: northern Europe and Asia | food: insects, worms, berries | enemies: crows, magpies (eggs) | status: LC
+Fin Whale | size: up to 24–27 m long | weight: up to about 70 tonnes | home: all oceans | food: krill, small fish | enemies: orcas | population: about 100,000 | status: VU | speed: up to about 40 km/h
+Fire Salamander | size: 15–25 cm long | weight: about 40 g | home: forests of central and southern Europe | food: slugs, worms, insects | enemies: hardly any – but the "Bsal" fungus is killing many | status: VU | life: over 20 years
+Firecrest | size: 9–10 cm long | weight: 4–7 g | home: forests of Europe and North Africa | food: tiny insects and spiders | enemies: sparrowhawks, cold winters | status: LC
+Firefly | size: 5–25 mm long | home: warm and temperate regions worldwide | food: snails and slugs (larvae), little or nothing as adults | enemies: birds, spiders, frogs | population: about 2,000 species
+Fishing Cat | size: 57–78 cm long (body) | weight: 5–16 kg | home: wetlands of South and South-East Asia | food: fish, frogs, birds | status: VU
+Flamingo | size: greater flamingo 1.1–1.5 m tall | weight: 2–4 kg | home: salt lakes and lagoons of Africa, Europe, Asia and the Americas | food: small shrimps, algae | enemies: eagles, jackals, foxes (chicks) | status: LC | life: 40 years and more
+Flounder | size: usually 25–30 cm, up to 60 cm | home: coasts of Europe, including the Baltic Sea | food: worms, mussels, small crabs | enemies: cod, seals, cormorants | status: LC
+Flying Fish | size: 15–45 cm long | home: warm oceans worldwide | food: plankton | enemies: tuna, dolphins, mahi-mahi, birds | speed: up to about 70 km/h when leaving the water
+Flying Fox | size: wings up to 1.7 m wide (largest species) | weight: up to 1.5 kg | home: tropical Asia, Australia, Africa | food: fruit, nectar, pollen | enemies: eagles, pythons, humans | population: about 60 species
+Flying Squirrel | size: 8–60 cm long (body), depending on species | home: forests of Asia, Europe and North America | food: seeds, nuts, fungi | enemies: owls, martens | population: about 50 species
+Fossa | size: 70–80 cm long (body) plus a tail just as long | weight: 6–10 kg | home: forests of Madagascar | food: lemurs, rodents, birds | enemies: humans | population: about 2,500 adults | status: VU
+Fox Terrier | size: 36–40 cm tall | weight: 7–9 kg | home: dog breed from England | status: domestic | life: 12–15 years
+Frigatebird | size: wings up to 2.3 m wide | weight: 0.75–1.6 kg | home: tropical oceans | food: fish, squid; also steals food from other birds | status: LC (most species)
+Frilled Lizard | size: up to 90 cm with tail | weight: about 500 g | home: northern Australia and New Guinea | food: insects, small lizards | enemies: birds of prey, snakes, dingoes | status: LC
+Fruit Bat | size: 5 cm to 40 cm long (body) | home: tropical Africa, Asia, Australia | food: fruit, nectar | enemies: snakes, birds of prey | population: about 200 species
+Fur Seal | size: males up to 2–2.5 m long | weight: males up to 300 kg | home: North Pacific and southern oceans | food: fish, squid, krill | enemies: orcas, sharks, leopard seals | status: mostly LC
+Galapagos Penguin | size: about 49 cm tall | weight: about 2.5 kg | home: Galapagos Islands | food: small fish | enemies: sharks, sea lions, hawks, cats | population: about 1,200–2,000 | status: EN
+Galapagos Tortoise | size: shell up to 1.5 m long | weight: up to about 400 kg | home: Galapagos Islands | food: grasses, leaves, cactus | population: about 20,000–25,000 (all species) | status: VU to CR, depending on species | life: over 100 years
+Gannet | size: 87–100 cm long, wings up to 1.8 m wide | weight: 2.5–3.5 kg | home: North Atlantic coasts; Germany only on Heligoland | food: fish | status: LC | speed: dives at about 90 km/h
+Gaur | size: up to 2.2 m tall at the shoulder | weight: 650–1,500 kg | home: forests of South and South-East Asia | food: grasses, leaves, bamboo | enemies: tigers | status: VU
+Gazelle | size: 50 cm–1.1 m tall at the shoulder, depending on species | weight: 12–75 kg | home: Africa and Asia | food: grasses, leaves | enemies: cheetahs, lions, leopards, hyenas, wild dogs
+Gecko | size: from 1.6 cm to about 35 cm | home: warm regions worldwide | food: insects | enemies: snakes, birds, spiders | population: about 1,500 species
+Gemsbok | size: about 1.2 m tall at the shoulder | weight: 180–240 kg | home: deserts of southern Africa (Kalahari, Namib) | food: grasses, roots, melons | enemies: lions, hyenas | status: LC
+Gentoo Penguin | size: 51–90 cm tall | weight: 4.5–8.5 kg | home: Antarctic Peninsula and sub-Antarctic islands | food: krill, fish, squid | enemies: leopard seals, sea lions, orcas | population: about 387,000 breeding pairs | status: LC | speed: up to about 36 km/h
+Gerbil | size: 10–15 cm long (body) | weight: 50–100 g | home: deserts of Mongolia and northern China (Mongolian gerbil) | food: seeds, plants | enemies: snakes, owls, foxes | status: LC
+Gerenuk | size: 80 cm–1.05 m tall at the shoulder | weight: 28–52 kg | home: dry bush of East Africa | food: leaves and shoots | enemies: lions, leopards, cheetahs | status: NT
+Gharial | size: up to about 6 m long | weight: up to about 250 kg | home: rivers of northern India and Nepal | food: fish | population: about 650 adults | status: CR
+Ghost Crab | size: shell up to 5 cm wide | home: sandy beaches of warm coasts | food: clams, turtle eggs, carrion | enemies: birds, raccoons
+Giant Anteater | size: up to 2.2 m long with tail | weight: 18–40 kg | home: grasslands and forests of Central and South America | food: ants and termites – up to 30,000 a day | enemies: jaguars, pumas | status: VU
+Giant Clam | size: up to 1.4 m wide | weight: up to about 250 kg | home: coral reefs of the Indian and Pacific Ocean | food: sugars from algae living in it, plankton | status: VU | life: over 100 years
+Giant Otter | size: 1.5–1.8 m long with tail | weight: 22–35 kg | home: rivers and lakes of the Amazon and Pantanal | food: fish | enemies: jaguars, caimans (young) | population: probably 1,000–5,000 | status: EN
+Giant Panda | size: 1.2–1.9 m long | weight: 70–125 kg | home: mountain forests in China (Sichuan, Shaanxi, Gansu) | food: bamboo (99 %) | enemies: snow leopards and martens (cubs) | population: about 1,860 in the wild | status: VU (was EN until 2016)
+Giant Squid | size: up to 12–13 m long with tentacles | weight: up to about 275 kg | home: deep sea worldwide | food: fish, other squid | enemies: sperm whales
+Giant Tortoise | size: shell up to 1.2 m long (Aldabra) | weight: up to 250 kg | home: Aldabra (Seychelles) and Galapagos | food: grasses, leaves | population: Aldabra about 100,000 | status: VU | life: over 150 years
+Gibbon | size: 40–90 cm long (body) | weight: 5–14 kg | home: rainforests of South-East Asia | food: fruit, leaves, insects | enemies: leopards, eagles, pythons | population: about 20 species, almost all endangered | speed: swings at up to about 55 km/h
+Gila Monster | size: up to about 55 cm long | weight: 0.4–0.7 kg | home: deserts of the south-western USA and Mexico | food: eggs, baby birds and mammals | enemies: coyotes, birds of prey | status: NT | life: about 20 years
+Gila Woodpecker | size: 20–25 cm long | weight: 50–80 g | home: deserts of the south-western USA and Mexico | food: insects, cactus fruit | status: LC
+Giraffe | size: up to 5.5–6 m tall | weight: 800–1,900 kg | home: savannas of Africa | food: leaves, especially acacia – up to 34 kg a day | enemies: lions, hyenas (calves) | population: about 117,000 | status: VU | speed: up to about 60 km/h
+Glass Frog | size: 2–7.5 cm long | home: rainforests of Central and South America | food: insects, spiders | enemies: wasps (eggs), snakes, birds | population: about 160 species
+Glow-Worm | size: 1–2 cm long | home: meadows and forest edges of Europe and Asia | food: snails (larvae); adults do not eat | enemies: birds, frogs, hedgehogs
+Gnu | size: 1.2–1.5 m tall at the shoulder | weight: 150–290 kg | home: savannas of eastern and southern Africa | food: short grasses | enemies: lions, hyenas, crocodiles, wild dogs | population: about 1.5 million in the Serengeti-Mara alone | status: LC | speed: up to about 80 km/h
+Goat | size: 60 cm–1 m tall at the shoulder | weight: 20–140 kg | home: worldwide (domestic, from the wild bezoar goat) | food: grasses, leaves, bushes | population: about 1.1 billion | status: domestic | life: 15–18 years
+Goby | size: from 1 cm to about 50 cm | home: seas, coasts and rivers worldwide | food: small invertebrates | enemies: larger fish | population: about 2,000 species – one of the largest fish families
+Goldcrest | size: 8.5–9.5 cm long | weight: 5–6 g | home: conifer forests of Europe and Asia | food: tiny insects, spiders | enemies: sparrowhawks, owls, cold winters | status: LC
+Golden Eagle | size: 66–100 cm long, wings 1.8–2.3 m wide | weight: 3–6.5 kg | home: mountains of Europe, Asia, North Africa and North America | food: marmots, hares, foxes, birds | population: about 50 pairs in the German Alps | status: LC | speed: dives at over 200 km/h
+Golden Jackal | size: 70–85 cm long (body) | weight: 6–14 kg | home: south-east Europe, Middle East, South Asia; spreading into Germany | food: rodents, birds, fruit, carrion | enemies: wolves, leopards | status: LC
+Golden Lion Tamarin | size: 20–34 cm long (body) | weight: about 600 g | home: Atlantic coastal forest of Brazil | food: fruit, insects, small lizards | enemies: hawks, snakes, wild cats | population: about 4,800 | status: EN
+Golden Pheasant | size: males about 1 m long with tail | weight: 500–700 g | home: mountain forests of central China | food: seeds, leaves, insects | enemies: foxes, birds of prey | status: LC
+Golden Retriever | size: 51–61 cm tall | weight: 25–34 kg | home: dog breed from Scotland | status: domestic | life: 10–12 years
+Goldfinch | size: 12–13 cm long | weight: 14–19 g | home: Europe, North Africa, western Asia | food: seeds, especially thistles | enemies: sparrowhawks, cats | status: LC
+Goldfish | size: usually 10–20 cm, up to about 40 cm in the wild | home: domestic, from the Prussian carp of East Asia | food: plants, insects, fish food | status: domestic | life: 10–20 years, record over 40
+Goose | size: greylag goose 75–90 cm long | weight: 2–4.5 kg | home: Europe and Asia | food: grass, roots, grain | enemies: foxes, eagles | status: LC
+Gopher | size: pocket gophers 13–36 cm long | weight: 60 g–1 kg | home: North and Central America | food: roots and tubers | enemies: owls, snakes, badgers, coyotes | population: about 40 species
+Gopher Tortoise | size: shell 23–38 cm long | weight: 4–7 kg | home: south-eastern USA | food: grasses, leaves, fruit | enemies: raccoons, foxes (eggs) | status: VU | life: 40–60 years
+Gorilla | size: males up to 1.8 m standing | weight: males 140–200 kg | home: rainforests of Central Africa | food: leaves, stems, fruit | enemies: leopards, humans | population: about 300,000 western gorillas; about 1,000 mountain gorillas | status: CR (western), EN (eastern)
+Goshawk | size: 48–62 cm long, wings up to 1.2 m wide | weight: 0.6–1.4 kg | home: forests of Europe, Asia and North America | food: pigeons, crows, squirrels | enemies: eagle owls | status: LC
+Grass Snake | size: usually 70 cm–1.2 m, up to 2 m long | home: near water across Europe | food: frogs, toads, fish | enemies: herons, storks, birds of prey, hedgehogs | status: LC (harmless to people)
+Grasshopper | size: 1–7 cm long | home: grasslands worldwide | food: grasses and leaves | enemies: birds, frogs, spiders, lizards | population: about 11,000 species
+Great Crested Grebe | size: 46–51 cm long | weight: 0.6–1.5 kg | home: lakes of Europe, Asia, Africa, Australia | food: fish | enemies: pike, foxes, crows (eggs) | status: LC
+Great Hornbill | size: 95 cm–1.3 m long | weight: 2–4 kg | home: forests of India and South-East Asia | food: fruit, especially figs, small animals | status: VU | life: up to about 50 years
+Great White Shark | size: usually 4–5 m, up to about 6 m long | weight: up to about 2 tonnes | home: cool and temperate coastal seas worldwide | food: seals, fish, dolphins | enemies: orcas | status: VU | life: about 70 years | speed: up to about 40 km/h
+Greater Kudu | size: up to 1.6 m tall at the shoulder | weight: males 190–315 kg | home: bush and savanna of eastern and southern Africa | food: leaves, shoots | enemies: lions, leopards, wild dogs | status: LC
+Green Anole | size: 12–20 cm with tail | weight: 3–7 g | home: south-eastern USA | food: insects, spiders | enemies: snakes, birds, cats | status: LC
+Green Sea Turtle | size: shell up to 1.5 m long | weight: 65–300 kg | home: tropical and subtropical seas worldwide | food: sea grass, algae | enemies: sharks; crabs and birds (hatchlings) | status: EN | life: 60–80 years
+Green Woodpecker | size: 30–36 cm long | weight: 150–250 g | home: Europe and western Asia | food: ants | enemies: goshawks, sparrowhawks | status: LC
+Grey Heron | size: 84–102 cm long, wings up to 1.95 m wide | weight: 1–2 kg | home: Europe, Asia, Africa | food: fish, frogs, mice | status: LC
+Grey Seal | size: males up to 2.5 m long | weight: males up to 300 kg | home: North Atlantic and Baltic Sea | food: fish | enemies: orcas, sharks | status: LC
+Grey Squirrel | size: 23–30 cm long (body) | weight: 400–720 g | home: eastern North America; introduced to Britain, Ireland and Italy | food: nuts, seeds, buds | enemies: pine martens, hawks, foxes | status: LC
+Grey Wolf | size: 1–1.6 m long (body) | weight: 25–60 kg | home: North America, Europe, Asia | food: deer, elk, wild boar | population: about 200,000–250,000 worldwide; about 209 packs in Germany (2023/24) | status: LC | speed: up to about 60 km/h
+Grizzly Bear | size: up to 2.5 m long, 1 m tall at the shoulder | weight: 180–360 kg (males) | home: western Canada, Alaska, parts of the USA | food: berries, roots, salmon, meat | population: about 55,000 in North America | status: LC (as brown bear)
+Groundhog | size: 40–65 cm long | weight: 2–6 kg | home: North America | food: grasses, plants, fruit | enemies: coyotes, foxes, hawks | status: LC
+Grouse | size: red grouse 37–42 cm long | weight: 0.6–0.7 kg | home: moors of Britain and Ireland | food: heather | enemies: foxes, hen harriers, golden eagles | status: LC (as willow ptarmigan)
+Guanaco | size: 1–1.2 m tall at the shoulder | weight: 90–140 kg | home: Andes and Patagonia | food: grasses, shrubs | enemies: pumas, foxes | population: about 1.5–2.2 million | status: LC
+Guillemot | size: 38–46 cm long | weight: 0.8–1.1 kg | home: North Atlantic and North Pacific coasts | food: fish | enemies: gulls, ravens (eggs) | status: LC | dives: up to 180 m deep
+Guinea Fowl | size: 53–58 cm long | weight: 1–1.6 kg | home: Africa south of the Sahara (also domestic) | food: seeds, insects, ticks | enemies: leopards, eagles, jackals | status: LC
+Guinea Pig | size: 20–25 cm long | weight: 0.7–1.2 kg | home: domestic; wild relatives in the Andes | food: hay, vegetables, needs vitamin C | status: domestic | life: 5–8 years
+Gull | size: 25–80 cm long, depending on species | home: coasts, lakes and cities worldwide | food: fish, crabs, rubbish | enemies: foxes, birds of prey | population: about 50 species
+Guppy | size: males 2–3 cm, females up to 6 cm | home: northern South America; introduced worldwide | food: algae, insect larvae | enemies: larger fish, birds | status: LC
+Haddock | size: usually 35–70 cm long | weight: up to about 15 kg | home: North Atlantic | food: worms, starfish, small fish | enemies: cod, seals, humans | status: VU
+Hairy Frog | size: 8–13 cm long | weight: up to about 80 g | home: rainforests of Central Africa (Cameroon) | food: insects, slugs, spiders | enemies: snakes, humans (eaten in Cameroon) | status: LC
+Halibut | size: usually up to 2 m long, record 2.5 m+ | weight: up to over 200 kg | home: North Atlantic and North Pacific | food: fish, crabs, squid | enemies: seals, sharks, humans
+Hammerhead Shark | size: great hammerhead up to about 6 m long | weight: up to about 450 kg | home: warm coastal waters worldwide | food: stingrays, fish, squid | status: CR (great and scalloped hammerhead)
+Hamster | size: Syrian hamster 13–18 cm long | weight: 100–200 g | home: Syria and Turkey; wild relatives in Europe | food: seeds, grain, vegetables, insects | enemies: owls, foxes, snakes | status: VU (wild Syrian hamster), CR (European hamster)
+Harbor Seal | size: 1.2–1.9 m long | weight: 55–170 kg | home: coasts of the North Atlantic and North Pacific, e.g. the Wadden Sea | food: fish, squid, crabs | enemies: orcas, great white sharks | population: about 30,000 in the Wadden Sea | status: LC | life: 25–30 years
+Harbour Porpoise | size: 1.4–1.9 m long | weight: 45–70 kg | home: coastal waters of the North Atlantic, North Pacific and Black Sea | food: herring, cod, sand eels | enemies: orcas, sharks, fishing nets | population: Baltic Sea about 500 left | status: LC (Baltic population CR)
+Hare | size: 40–70 cm long | weight: 2–5 kg | home: fields and grasslands worldwide | food: grasses, herbs, bark | enemies: foxes, lynx, birds of prey | population: about 30 species | speed: up to about 70 km/h
+Harlequin Duck | size: 33–54 cm long | weight: 0.5–0.7 kg | home: rivers and coasts of North America, Greenland, Iceland and East Asia | food: insect larvae, crabs, snails | status: LC
+Harpy Eagle | size: 89–105 cm long, wings up to 2 m wide | weight: 4–9 kg (females bigger) | home: rainforests from Mexico to Argentina | food: sloths, monkeys | status: VU
+Harrier | size: 40–60 cm long, wings 1–1.4 m wide | home: open land worldwide | food: voles, birds, frogs | population: about 16 species
+Harvest Mouse | size: 5–7.5 cm long (body) | weight: 4–11 g | home: meadows and reeds of Europe and Asia | food: seeds, insects | enemies: owls, weasels, cats | status: LC
+Hawk | size: 25–65 cm long, depending on species | home: worldwide | food: small mammals, birds, reptiles | enemies: eagles, owls, larger hawks
+Hawksbill Turtle | size: shell 60 cm–1 m long | weight: 45–70 kg | home: tropical coral reefs worldwide | food: sea sponges | enemies: sharks, humans (shell used for "tortoiseshell") | status: CR
+Hazel Dormouse | size: 6–9 cm long (body) | weight: 15–40 g | home: forests and hedges of Europe | food: hazelnuts, berries, flowers, insects | enemies: owls, weasels, cats | status: LC | life: up to 5 years
+Hedgehog | size: 15–30 cm long | weight: 0.4–1.2 kg | home: Europe, Asia, Africa | food: insects, worms, snails | enemies: badgers, owls, foxes | population: about 17 species
+Hercules Beetle | size: males up to 17 cm long with horn | home: rainforests of Central and South America | food: rotting fruit (adults), rotting wood (larvae) | enemies: birds, mammals | life: 1–2 years as an adult, 2 years as a larva
+Hermit Crab | size: from 1 cm to about 12 cm (land hermit crabs) | home: coasts and shallow seas worldwide | food: algae, carrion, plants | enemies: fish, birds, octopuses | population: about 1,100 species
+Heron | size: 30 cm–1.5 m tall, depending on species | home: wetlands worldwide | food: fish, frogs, insects | population: about 70 species
+Herring | size: usually 20–30 cm long | weight: up to 0.7 kg | home: North Atlantic, North Sea, Baltic Sea | food: plankton | enemies: cod, seabirds, seals, whales | status: LC | life: up to about 20 years
+Highland Cow | size: 90 cm–1.06 m tall | weight: 400–800 kg | home: Scottish Highlands (cattle breed) | food: grass, heather | status: domestic | life: about 20 years
+Hippopotamus | size: 3.3–5.2 m long, about 1.5 m tall | weight: 1.3–3.2 tonnes | home: rivers and lakes of Africa south of the Sahara | food: grass – about 40 kg every night | enemies: lions, crocodiles (young) | population: about 115,000–130,000 | status: VU | speed: up to about 30 km/h on land
+Hoatzin | size: 61–66 cm long | weight: about 800 g | home: swamps and rivers of the Amazon and Orinoco | food: leaves | enemies: hawks, monkeys (eggs) | status: LC
+Honey Badger | size: 55–77 cm long (body) | weight: 6–14 kg | home: Africa, Middle East, India | food: insects, snakes, rodents, honey | enemies: lions, leopards | status: LC
+Hoopoe | size: 25–32 cm long | weight: 50–90 g | home: Europe, Asia, Africa | food: insects and larvae | enemies: birds of prey | population: only a few hundred pairs in Germany | status: LC
+Hornbill | size: 30 cm–1.7 m long | home: tropical Africa and Asia | food: fruit, insects, small animals | population: about 60 species
+Horned Lizard | size: 6–13 cm long | home: deserts of North and Central America | food: ants | enemies: coyotes, hawks, snakes | population: about 20 species
+Horned Owl | size: great horned owl 46–63 cm long | weight: 0.9–2.5 kg | home: the Americas | food: rabbits, rodents, birds, skunks | status: LC
+Horse | size: 1.4–1.8 m tall at the shoulder (most breeds) | weight: 380–1,000 kg | home: worldwide (domestic) | food: grass, hay | population: about 58 million | status: domestic | life: 25–30 years | speed: up to about 70 km/h
+Horseshoe Crab | size: up to 60 cm long | weight: up to about 5 kg | home: Atlantic coast of North America and coasts of Asia | food: worms, clams | enemies: sea turtles, sharks, birds (eggs) | status: VU (Atlantic) | life: 20 years and more
+House Martin | size: about 13 cm long | weight: 15–23 g | home: breeds in Europe and Asia, winters in Africa | food: flying insects | enemies: hobbies, sparrows (take over nests) | status: LC
+House Sparrow | size: 14–16 cm long | weight: 24–38 g | home: worldwide near people | food: seeds, insects, scraps | enemies: cats, sparrowhawks | status: LC
+Howler Monkey | size: 56–92 cm long (body) | weight: 4–10 kg | home: rainforests of Central and South America | food: leaves, fruit | enemies: harpy eagles, jaguars | population: about 15 species
+Humboldt Penguin | size: 56–70 cm tall | weight: 3.6–5.9 kg | home: coasts of Peru and Chile | food: anchovies, sardines | enemies: sea lions, sharks | population: about 32,000 adults | status: VU
+Hummingbird | size: 5–22 cm long | weight: 2–20 g | home: the Americas | food: nectar, small insects | enemies: hawks, cats, praying mantises | population: about 360 species | speed: up to about 50 km/h
+Humpback Whale | size: 12–16 m long | weight: 25–35 tonnes | home: all oceans | food: krill, small fish | enemies: orcas (calves) | population: about 80,000 | status: LC (was endangered) | life: 45–100 years
+Husky | size: 50–60 cm tall | weight: 16–27 kg | home: dog breed from Siberia | status: domestic | life: 12–15 years
+Hyacinth Macaw | size: about 1 m long | weight: 1.2–1.7 kg | home: Pantanal and other parts of Brazil, Bolivia, Paraguay | food: palm nuts | population: about 6,500 | status: VU
+Hyena | size: spotted hyena 95 cm–1.65 m long (body) | weight: 40–86 kg | home: Africa, Middle East, India | food: antelopes, zebras, carrion | enemies: lions | population: 4 species | status: LC (spotted hyena)
+Iberian Lynx | size: 85 cm–1.1 m long (body) | weight: 9–15 kg | home: Spain and Portugal | food: rabbits | enemies: humans, cars | population: about 2,000 (only 94 in 2002) | status: VU (since 2024, was CR)
+Ibis | size: 45 cm–1.05 m long | home: wetlands worldwide | food: insects, worms, crabs, frogs | population: about 28 species
+Icefish | size: up to about 75 cm long | home: Southern Ocean around Antarctica | food: krill, fish | enemies: seals, penguins
+Iguana | size: green iguana up to 2 m long with tail | weight: up to about 8 kg | home: Central and South America, Caribbean | food: leaves, flowers, fruit | enemies: hawks, snakes | status: LC
+Impala | size: 75–92 cm tall at the shoulder | weight: 40–76 kg | home: savannas of eastern and southern Africa | food: grasses, leaves | enemies: lions, leopards, cheetahs, wild dogs | population: about 2 million | status: LC | speed: up to about 80 km/h
+Indian Rhino | size: 1.7–2 m tall at the shoulder | weight: 1.8–2.7 tonnes | home: grasslands of India and Nepal | food: grasses, water plants | population: about 4,000 (only about 200 around 1900) | status: VU
+Indri | size: 64–72 cm long (body) | weight: 6–9.5 kg | home: rainforests of eastern Madagascar | food: leaves, seeds, fruit | enemies: fossas, humans | status: CR
+Irish Wolfhound | size: at least 79 cm tall (males) | weight: 48–70 kg | home: dog breed from Ireland | status: domestic | life: 6–10 years
+Jacana | size: 15–40 cm long | home: tropical wetlands worldwide | food: insects, snails, seeds | enemies: birds of prey, crocodiles | population: 8 species
+Jackal | size: 70–85 cm long (body) | weight: 6–14 kg | home: Africa and Asia | food: rodents, birds, fruit, carrion | enemies: leopards, hyenas, eagles (pups)
+Jackdaw | size: 33–34 cm long | weight: 180–260 g | home: Europe, western Asia, North Africa | food: insects, seeds, scraps | enemies: goshawks, eagle owls, martens | status: LC
+Jaguar | size: 1.1–1.85 m long (body) | weight: 56–96 kg (males) | home: rainforests and wetlands of Central and South America | food: capybaras, peccaries, caimans, turtles | population: about 170,000 | status: NT
+Jaguarundi | size: 55–77 cm long (body) | weight: 3.5–9 kg | home: Central and South America | food: rodents, birds | enemies: pumas, jaguars | status: LC
+Japanese Macaque | size: 47–60 cm long (body) | weight: 8–14 kg | home: Japan | food: fruit, leaves, bark, insects | enemies: dogs, humans | status: LC | life: up to about 30 years
+Javan Rhino | size: 1.4–1.7 m tall at the shoulder | weight: 0.9–2.3 tonnes | home: Ujung Kulon National Park, Java (Indonesia) | food: leaves, shoots, fruit | population: about 76 (2022), maybe fewer | status: CR
+Jay | size: 32–35 cm long | weight: 140–190 g | home: Europe, Asia, North Africa | food: acorns, nuts, insects, eggs | enemies: goshawks, martens | status: LC
+Jellyfish | size: from 1 cm to 2 m bell (lion's mane: tentacles over 30 m) | home: all oceans | food: plankton, fish | enemies: sea turtles, sunfish | population: about 200 species of "true" jellyfish
+Jerboa | size: 5–15 cm long (body) plus a long tail | weight: 25–150 g | home: deserts of North Africa and Asia | food: seeds, insects | enemies: owls, foxes, snakes | speed: up to about 24 km/h
+Jumping Spider | size: 1–25 mm long | home: worldwide | food: insects, other spiders | enemies: birds, wasps | population: about 6,000 species – the biggest spider family
+Kakapo | size: up to 64 cm long | weight: 1–4 kg | home: protected islands of New Zealand | food: plants, seeds, fruit, especially rimu fruit | enemies: introduced stoats, cats, rats | population: about 250 (51 in 1995) | status: CR | life: up to about 90 years
+Kakariki | size: 25–28 cm long | weight: 50–110 g | home: New Zealand | food: seeds, fruit, insects | enemies: stoats, cats, rats | status: NT (red-crowned)
+Kangaroo | size: red kangaroo up to 1.6 m long (body), standing up to 1.8 m | weight: up to 85 kg (red kangaroo) | home: Australia | food: grasses | enemies: dingoes, eagles (young) | population: about 40–50 million (all large kangaroos) | status: LC | speed: up to about 60 km/h
+Katydid | size: 1–15 cm long | home: worldwide, mostly tropical | food: leaves, flowers, insects | enemies: birds, bats, lizards | population: about 8,000 species
+Kea | size: about 48 cm long | weight: 0.7–1 kg | home: mountains of New Zealand's South Island | food: roots, berries, insects, carrion | enemies: stoats, cats, humans (lead poisoning) | population: about 3,000–7,000 | status: EN
+Keel-Billed Toucan | size: 42–55 cm long, beak 12–15 cm | weight: about 400 g | home: rainforests from Mexico to Colombia | food: fruit, insects, eggs | enemies: hawks, snakes, wild cats | status: LC
+Kelp Gull | size: 54–65 cm long | weight: 0.9–1.3 kg | home: coasts of the southern hemisphere | food: fish, molluscs, carrion | status: LC
+Kestrel | size: 31–37 cm long | weight: 150–300 g | home: Europe, Asia, Africa | food: voles, mice, insects | enemies: goshawks, peregrines | status: LC
+Kiang | size: 1.3–1.4 m tall at the shoulder | weight: 250–400 kg | home: Tibetan Plateau | food: grasses | enemies: wolves | population: about 60,000–70,000 | status: LC
+Killer Whale | size: males up to 9 m long | weight: males up to 6–10 tonnes | home: all oceans | food: fish, seals, penguins, other whales | enemies: none | status: DD (not enough data) | life: up to 90 years (females) | speed: up to about 55 km/h
+King Cobra | size: 3–4 m, up to 5.5 m long | weight: 6–9 kg | home: forests of India and South-East Asia | food: other snakes | enemies: mongooses, humans | status: VU | life: about 20 years
+King Penguin | size: 70–100 cm tall | weight: 9.3–18 kg | home: sub-Antarctic islands | food: lanternfish, squid | enemies: leopard seals, orcas, giant petrels | population: about 1.6 million breeding pairs | status: LC
+Kingfisher | size: 16–17 cm long | weight: 34–46 g | home: rivers and lakes of Europe, Asia, North Africa | food: small fish | enemies: cats, rats, cold winters | status: LC
+Kingsnake | size: 90 cm–2 m long | home: North America to Ecuador | food: snakes, rodents, lizards | enemies: hawks, raccoons | status: LC
+Kinkajou | size: 40–60 cm long (body) plus a tail of the same length | weight: 1.4–4.6 kg | home: rainforests of Central and South America | food: fruit, nectar, honey | enemies: jaguars, ocelots, harpy eagles | status: LC
+Kittiwake | size: 37–42 cm long | weight: 300–500 g | home: North Atlantic and North Pacific | food: fish, plankton | enemies: gulls, skuas, ravens | status: VU
+Kiwi | size: 35–55 cm long | weight: 1–3.3 kg | home: New Zealand | food: worms, insects, berries | enemies: stoats, cats, dogs | population: about 68,000 (all kiwi species) | status: VU (brown kiwi)
+Klipspringer | size: 45–60 cm tall at the shoulder | weight: 8–18 kg | home: rocky hills of eastern and southern Africa | food: leaves, flowers, fruit | enemies: leopards, eagles, jackals | status: LC
+Koala | size: 60–85 cm long | weight: 4–15 kg | home: eucalyptus forests of eastern Australia | food: eucalyptus leaves – about 500 g a day | enemies: dogs, cars, bushfires | population: perhaps 100,000–500,000 | status: VU (EN in some states)
+Koi | size: usually 60–90 cm long | weight: up to about 15 kg | home: ornamental carp, bred in Japan | food: plants, insects, fish food | status: domestic | life: 25–35 years, some much longer
+Komodo Dragon | size: up to 3 m long | weight: 70–90 kg | home: Komodo and a few other islands of Indonesia | food: deer, pigs, water buffalo, carrion | population: about 3,000–3,500 | status: EN | speed: up to about 20 km/h
+Kookaburra | size: 39–47 cm long | weight: 300–450 g | home: eastern Australia | food: insects, lizards, snakes, mice | enemies: birds of prey, cats (chicks) | status: LC
+Kowari | size: 14–18 cm long (body) | weight: 70–140 g | home: deserts of central Australia | food: insects, spiders, small animals | enemies: owls, foxes, cats | status: VU
+Krill | size: 1–6 cm long | home: all oceans | food: plankton | enemies: whales, seals, penguins, fish, seabirds | population: about 85 species
+Kudu | size: greater kudu up to 1.6 m tall | weight: up to 315 kg | home: eastern and southern Africa | food: leaves, herbs, fruit | enemies: lions, leopards, wild dogs | status: LC
+Ladybird | size: 1–10 mm long | home: worldwide | food: aphids | enemies: birds, spiders, parasitic wasps | population: about 6,000 species; about 70 in Germany
+Lammergeier | size: wings 2.5–2.8 m wide | weight: 4.5–7 kg | home: Alps, Pyrenees, Africa, Asia | food: bones | status: NT
+Lapwing | size: 28–33 cm long | weight: 130–330 g | home: farmland and meadows of Europe and Asia | food: insects, worms | enemies: foxes, crows (eggs) | status: NT
+Leaf-Cutter Ant | size: workers 1–20 mm, depending on job | home: Central and South America, southern USA | food: fungus grown on leaves | enemies: army ants, birds, armadillos | life: queens up to 10–20 years
+Leafy Seadragon | size: up to 35 cm long | home: southern and western coast of Australia | food: tiny shrimps | status: LC
+Leatherback Turtle | size: shell 1.3–1.8 m long | weight: 250–700 kg | home: all oceans, even cold northern seas | food: jellyfish | enemies: sharks, orcas; birds and crabs (hatchlings) | status: VU | dives: over 1,000 m deep
+Lemming | size: 7–15 cm long | weight: 30–110 g | home: Arctic tundra | food: grasses, mosses | enemies: Arctic foxes, snowy owls, stoats, skuas | status: LC
+Lemon Shark | size: 2.4–3.4 m long | weight: up to about 180 kg | home: warm coastal waters of the Atlantic and eastern Pacific | food: fish, rays | status: VU
+Lemur | size: from 9 cm (mouse lemur) to 72 cm (indri) long (body) | home: Madagascar only | food: fruit, leaves, insects | enemies: fossas, hawks, snakes | population: over 100 species – about 95 % endangered
+Leopard | size: 90 cm–1.9 m long (body) | weight: 30–90 kg | home: Africa and Asia | food: antelopes, monkeys, deer, almost anything | enemies: lions, tigers, hyenas | status: VU | speed: up to about 58 km/h
+Leopard Gecko | size: 18–25 cm long | weight: 45–80 g | home: dry grasslands of Pakistan, India, Afghanistan, Iran | food: insects | enemies: snakes, foxes | status: LC | life: 15–20 years
+Leopard Seal | size: 2.4–3.5 m long | weight: 200–600 kg | home: pack ice around Antarctica | food: krill, penguins, seals | enemies: orcas | status: LC
+Lesser Kudu | size: 90 cm–1.05 m tall at the shoulder | weight: 56–108 kg | home: dry bush of East Africa | food: leaves, shoots | enemies: lions, leopards, wild dogs | status: NT
+Lion | size: 1.4–2.5 m long (body) | weight: males 150–250 kg | home: savannas of Africa; a few in Gir Forest, India | food: zebras, gnus, buffalo, antelopes | enemies: hyenas (cubs), humans | population: about 20,000–25,000 | status: VU | speed: up to about 80 km/h
+Lionfish | size: up to about 47 cm long | weight: up to about 1.4 kg | home: Indian and Pacific Ocean; invasive in the Atlantic and Caribbean | food: small fish, shrimps | enemies: groupers, sharks, humans | status: LC
+Little Owl | size: 21–23 cm long | weight: 150–200 g | home: Europe, Asia, North Africa | food: insects, worms, mice | enemies: tawny owls, martens, cats | status: LC
+Llama | size: 1.7–1.8 m tall at the head | weight: 130–200 kg | home: Andes (domestic) | food: grasses | population: about 8 million | status: domestic | life: 15–25 years
+Lobster | size: European lobster usually 23–60 cm long | weight: up to about 6 kg | home: rocky sea floor of the North Atlantic, Mediterranean, North Sea | food: crabs, mussels, worms | enemies: cod, octopuses, seals | status: LC
+Long-Eared Owl | size: 31–37 cm long | weight: 220–435 g | home: Europe, Asia, North America | food: voles, mice | enemies: eagle owls, goshawks | status: LC
+Loris | size: 18–38 cm long | weight: 0.25–2 kg | home: rainforests of South and South-East Asia | food: insects, tree gum, nectar | enemies: snakes, eagles, humans (pet trade) | population: about 10 species – all endangered
+Lovebird | size: 13–17 cm long | weight: 40–60 g | home: Africa and Madagascar | food: seeds, fruit | enemies: birds of prey | population: 9 species
+Lowland Gorilla | size: males up to 1.8 m standing | weight: males about 140–180 kg | home: rainforests of Central Africa | food: leaves, stems, fruit | enemies: leopards, Ebola virus, humans | population: about 300,000–360,000 (western) | status: CR | life: 35–40 years
+Lungfish | size: up to 2 m long (African marbled lungfish) | home: Africa, South America, Australia | food: fish, snails, frogs | population: 6 species | life: Australian lungfish over 80 years
+Lynx | size: 80 cm–1.3 m long (body) | weight: 8–30 kg | home: northern forests of Europe, Asia and North America | food: hares, deer | population: 4 species
+Lyrebird | size: males 80–100 cm long with tail | weight: about 1 kg | home: forests of south-eastern Australia | food: insects, worms, spiders | enemies: foxes, cats | status: LC
+Macaw | size: 30 cm–1 m long | weight: 0.1–1.7 kg | home: rainforests of Central and South America | food: nuts, seeds, fruit, clay | enemies: harpy eagles, humans (pet trade) | population: about 17 species
+Mackerel | size: usually 30–40 cm long | weight: up to about 1 kg | home: North Atlantic, Mediterranean | food: plankton, small fish | enemies: tuna, sharks, dolphins | status: LC
+Magellanic Penguin | size: 61–76 cm tall | weight: 2.7–6.5 kg | home: coasts of Argentina, Chile and the Falklands | food: anchovies, sardines, squid | enemies: sea lions, leopard seals, orcas | population: about 1.3 million breeding pairs | status: LC
+Magpie | size: 40–51 cm long (half of it tail) | weight: 200–250 g | home: Europe and Asia | food: insects, seeds, eggs, carrion | enemies: goshawks, eagle owls | status: LC
+Malayan Tapir | size: 1.8–2.5 m long | weight: 250–540 kg | home: rainforests of Malaysia, Thailand, Myanmar, Sumatra | food: leaves, shoots, fruit | enemies: tigers | population: fewer than 2,500 adults | status: EN
+Mallard | size: 50–65 cm long | weight: 0.8–1.6 kg | home: northern hemisphere, introduced elsewhere | food: seeds, water plants, insects | enemies: foxes, birds of prey, pike (ducklings) | population: about 19 million | status: LC
+Manatee | size: 2.7–3.5 m long | weight: 400–550 kg | home: rivers and coasts of the Caribbean, Florida, Amazon and West Africa | food: sea grass, water plants | enemies: boats, cold water | status: VU
+Mandarin Duck | size: 41–49 cm long | weight: 430–690 g | home: East Asia; introduced to Europe | food: seeds, acorns, insects | enemies: raccoon dogs, otters, minks | status: LC
+Mandrill | size: 55–95 cm long (body) | weight: males up to 37 kg | home: rainforests of Cameroon, Gabon, Equatorial Guinea, Congo | food: fruit, seeds, insects, small animals | enemies: leopards, humans | status: VU
+Maned Wolf | size: about 90 cm tall at the shoulder | weight: 20–30 kg | home: grasslands of Brazil, Bolivia, Paraguay, Argentina | food: fruit (especially "wolf apple"), rodents, birds | population: about 17,000–24,000 | status: NT
+Manta Ray | size: giant manta ray up to 7 m wide | weight: up to about 2 tonnes | home: tropical and subtropical oceans | food: plankton | enemies: large sharks, orcas | status: EN
+Mantis Shrimp | size: 10–38 cm long | home: tropical and subtropical seas | food: snails, crabs, fish | enemies: octopuses, larger fish | population: about 450 species
+Mara | size: 69–75 cm long | weight: 8–16 kg | home: grasslands of Argentina | food: grasses, herbs | enemies: pumas, foxes, eagles | status: NT
+Marabou Stork | size: up to 1.5 m tall, wings up to 3 m wide | weight: 4–9 kg | home: Africa south of the Sahara | food: carrion, fish, rubbish | status: LC
+Marbled Polecat | size: 29–35 cm long (body) | weight: 300–700 g | home: south-eastern Europe to China | food: rodents, birds, lizards | enemies: eagles, owls | status: VU
+Margay | size: 48–79 cm long (body) | weight: 2.6–4 kg | home: rainforests from Mexico to Argentina | food: rodents, birds, monkeys | status: NT
+Markhor | size: up to 1.15 m tall at the shoulder | weight: 32–110 kg | home: mountains of Pakistan, Afghanistan, Tajikistan | food: grasses, leaves | enemies: snow leopards, wolves | population: about 5,700 adults | status: NT
+Marmot | size: 30–60 cm long (body) | weight: 3–8 kg | home: mountains and grasslands of Europe, Asia and North America | food: grasses, herbs | enemies: eagles, foxes, wolves | population: about 15 species
+Marsh Harrier | size: 48–56 cm long | weight: 400–800 g | home: reedbeds of Europe and Asia | food: frogs, birds, rodents | status: LC
+Marten | size: 40–55 cm long (body) | weight: 1–2.3 kg | home: forests of Europe and Asia | food: rodents, birds, eggs, berries | enemies: eagle owls, foxes, eagles | population: about 8 species
+Masked Owl | size: 35–51 cm long | weight: 420 g–1.2 kg | home: Australia and New Guinea | food: rats, possums, birds | status: LC
+Meadowlark | size: 16–26 cm long | weight: 90–115 g | home: grasslands of North America | food: insects, seeds | enemies: hawks, coyotes, skunks | status: LC (western), NT (eastern)
+Meerkat | size: 24–35 cm long (body) | weight: 0.6–1 kg | home: Kalahari and Namib deserts of southern Africa | food: insects, scorpions, lizards | enemies: eagles, jackals, snakes | status: LC
+Merlin | size: 24–33 cm long | weight: 150–240 g | home: northern Europe, Asia, North America | food: small birds | enemies: goshawks, peregrines | status: LC
+Mexican Wolf | size: 1.3–1.7 m long with tail | weight: 23–41 kg | home: Arizona and New Mexico (USA), northern Mexico | food: elk, deer | population: about 250 in the wild (2023); only 7 left in 1980 | status: endangered in the USA
+Midge | size: 1–3 mm long | home: worldwide near water | food: nectar; some females bite for blood | enemies: bats, birds, dragonflies | population: thousands of species
+Milk Snake | size: 50 cm–1.5 m long | home: Canada to Ecuador | food: rodents, lizards, snakes | enemies: hawks, raccoons | status: LC
+Mink | size: American mink 30–50 cm long (body) | weight: 0.6–1.6 kg | home: North America; invasive in Europe | food: fish, frogs, birds, rodents | enemies: foxes, owls | status: LC (European mink: CR)
+Minke Whale | size: 7–10 m long | weight: 5–10 tonnes | home: all oceans | food: krill, small fish | enemies: orcas | population: about 500,000 or more | status: LC
+Mockingbird | size: 21–26 cm long | weight: 45–58 g | home: North America, Caribbean | food: insects, berries | enemies: cats, hawks, snakes | status: LC
+Mole | size: 11–16 cm long | weight: 70–130 g | home: Europe | food: earthworms, insect larvae | enemies: owls, foxes, buzzards | status: LC
+Monarch Butterfly | size: wings 9–10 cm wide | home: North America (migrates to Mexico), also Australia and Europe | food: milkweed (caterpillars), nectar (adults) | enemies: birds (but it is poisonous) | status: VU (migratory monarch)
+Mongoose | size: 18 cm–1.2 m long, depending on species | weight: 0.3–5 kg | home: Africa, Asia, southern Europe | food: insects, snakes, rodents, eggs | enemies: birds of prey, large cats | population: about 34 species
+Monitor Lizard | size: 20 cm to 3 m long | home: Africa, Asia, Australia | food: insects, eggs, small mammals | population: about 80 species
+Moon Jellyfish | size: bell up to 40 cm wide | home: coastal seas worldwide, including North Sea and Baltic Sea | food: plankton | enemies: sea turtles, sunfish | life: about 1 year as a medusa
+Moorhen | size: 30–38 cm long | weight: 200–500 g | home: wetlands worldwide | food: water plants, seeds, insects | enemies: pike, foxes, herons | status: LC
+Moose | size: up to 2.1 m tall at the shoulder | weight: males 380–700 kg | home: northern forests of Europe, Asia and North America | food: leaves, bark, water plants | enemies: wolves, bears | population: about 1.5 million | status: LC | speed: up to about 55 km/h
+Moray Eel | size: from 11 cm to 4 m long, depending on species | home: tropical and subtropical seas | food: fish, octopuses, crabs | enemies: groupers, sharks | population: about 200 species
+Mosquito | size: 3–6 mm long | home: worldwide except Antarctica | food: nectar; females also blood | enemies: bats, birds, dragonflies, fish (larvae) | population: about 3,500 species
+Mountain Goat | size: about 1 m tall at the shoulder | weight: 45–140 kg | home: Rocky Mountains of North America | food: grasses, mosses, shrubs | enemies: pumas, wolves, golden eagles | status: LC
+Mountain Gorilla | size: males up to 1.8 m standing | weight: males up to about 200 kg | home: Virunga Mountains (Rwanda, Uganda, DR Congo) and Bwindi (Uganda) | food: leaves, stems, roots | population: about 1,060 | status: EN (was CR until 2018)
+Mountain Lion | size: 1–1.6 m long (body) | weight: 29–90 kg | home: the Americas | food: deer | status: LC (same species as puma and cougar)
+Mountain Zebra | size: 1.2–1.5 m tall at the shoulder | weight: 240–380 kg | home: mountains of South Africa, Namibia, Angola | food: grasses | enemies: lions, leopards | population: about 35,000 | status: VU
+Mouse Deer | size: 40–75 cm long | weight: 0.7–8 kg | home: forests of South-East Asia, India, Africa | food: leaves, fruit | enemies: leopards, snakes, eagles | population: about 10 species
+Mudskipper | size: 5–30 cm long | home: mangroves of Africa, Asia, Australia | food: insects, crabs, worms | enemies: birds, snakes
+Mule Deer | size: 80 cm–1.1 m tall at the shoulder | weight: 45–150 kg | home: western North America | food: shrubs, grasses | enemies: pumas, wolves, coyotes | status: LC
+Muntjac | size: 40–65 cm tall at the shoulder | weight: 10–35 kg | home: South and South-East Asia; introduced to Britain | food: leaves, shoots, fruit | enemies: leopards, dholes, foxes (young) | population: about 12 species
+Musk Deer | size: 50–70 cm tall at the shoulder | weight: 7–17 kg | home: mountain forests of Asia | food: leaves, mosses, lichens | enemies: humans (hunted for musk), wolves, lynx | status: EN (Siberian musk deer VU)
+Musk Ox | size: 1.1–1.5 m tall at the shoulder | weight: 180–410 kg | home: Arctic Canada, Greenland; reintroduced in Alaska, Norway, Siberia | food: grasses, mosses, lichens | enemies: wolves, polar bears | population: about 170,000 | status: LC
+Muskrat | size: 40–70 cm long with tail | weight: 0.7–1.8 kg | home: North America; invasive in Europe | food: water plants, mussels | enemies: minks, foxes, owls | status: LC
+Mute Swan | size: 1.25–1.7 m long, wings up to 2.4 m wide | weight: 9–14 kg | home: Europe and Asia; introduced to North America | food: water plants | enemies: foxes (eggs, cygnets) | status: LC | life: up to about 20 years
+Naked Mole-Rat | size: 8–10 cm long | weight: 30–80 g | home: underground in dry parts of East Africa | food: roots and tubers | enemies: snakes | status: LC | life: over 30 years
+Narwhal | size: 4–5.5 m long, tusk up to 3 m | weight: 0.8–1.6 tonnes | home: Arctic waters of Canada, Greenland, Russia | food: halibut, cod, squid | enemies: orcas, polar bears | population: about 170,000 | status: LC
+Nautilus | size: shell up to about 25 cm | home: deep coral reef slopes of the Indian and Pacific Ocean | food: shrimps, crabs, carrion | enemies: octopuses, sharks | life: about 20 years
+Nene | size: about 41 cm long | weight: 1.5–3 kg | home: Hawaii | food: grasses, berries | enemies: mongooses, cats, dogs | population: about 3,800 (about 30 in 1952) | status: NT
+Newt | size: 7–20 cm long | home: Europe, Asia, North America | food: insects, worms, tadpoles | enemies: fish, herons, snakes | population: about 100 species
+Nightingale | size: 15–16.5 cm long | weight: 18–27 g | home: Europe and western Asia; winters in Africa | food: insects, berries | enemies: cats, martens | status: LC
+Nightjar | size: 24–28 cm long | weight: 50–100 g | home: heaths of Europe and Asia; winters in Africa | food: moths, beetles | enemies: foxes, crows (eggs) | status: LC
+Nile Crocodile | size: 3.5–5 m, up to about 6 m long | weight: up to about 750 kg | home: rivers and lakes of Africa | food: fish, zebras, antelopes | enemies: hippos (fights), lions (young) | status: LC | life: about 70 years
+Nile Monitor | size: 1.2–2.4 m long | weight: up to about 15 kg | home: rivers of Africa | food: fish, frogs, eggs, crocodile eggs | enemies: crocodiles, pythons | status: LC
+Northern Cardinal | size: 21–23 cm long | weight: 42–48 g | home: eastern North America to Mexico | food: seeds, fruit, insects | enemies: hawks, cats, snakes | population: about 120 million | status: LC
+Northern Gannet | size: 87–100 cm long | weight: 2.5–3.5 kg | home: North Atlantic | food: mackerel, herring | status: LC
+Nubian Ibex | size: 65–75 cm tall at the shoulder | weight: 25–70 kg | home: deserts and mountains of north-east Africa and the Middle East | food: grasses, leaves | enemies: leopards, wolves, eagles | status: VU
+Numbat | size: 35–45 cm long with tail | weight: 300–750 g | home: Western Australia | food: termites | enemies: foxes, cats, birds of prey | population: fewer than 1,000 adults | status: EN
+Nuthatch | size: 14 cm long | weight: 20–25 g | home: forests of Europe and Asia | food: insects, nuts, seeds | enemies: sparrowhawks, martens | status: LC
+Nutria | size: 40–60 cm long (body) | weight: 5–9 kg | home: South America; invasive in Europe | food: water plants, roots | status: LC
+Nyala | size: males up to 1.1 m tall at the shoulder | weight: males 98–125 kg | home: forests and bush of south-east Africa | food: leaves, fruit, grasses | enemies: lions, leopards, wild dogs | status: LC
+Oarfish | size: usually 3–8 m, reports up to 11 m long | weight: up to about 270 kg | home: deep tropical and temperate seas | food: krill, small fish | status: LC
+Ocelot | size: 55–100 cm long (body) | weight: 7–16 kg | home: forests from the southern USA to Argentina | food: rodents, rabbits, birds, fish | enemies: jaguars, pumas, harpy eagles | status: LC
+Octopus | size: common octopus up to 1.3 m with arms | weight: 3–10 kg | home: all oceans | food: crabs, clams, fish | enemies: moray eels, sharks, dolphins, seals | population: about 300 species | life: 1–2 years
+Okapi | size: 1.5–1.7 m tall at the shoulder | weight: 200–350 kg | home: Ituri rainforest, DR Congo | food: leaves, fruit, fungi | enemies: leopards | status: EN
+Olive Baboon | size: 70–80 cm long (body) | weight: 14–25 kg | home: savannas from West to East Africa | food: grass, fruit, insects, small animals | enemies: lions, leopards | status: LC
+Olm | size: 20–30 cm long | weight: 15–20 g | home: caves of Slovenia, Croatia and Bosnia | food: small crustaceans, snails | status: VU | life: up to about 100 years
+Opossum | size: Virginia opossum 35–94 cm long with tail | weight: 2–6 kg | home: North and Central America | food: insects, fruit, carrion, ticks | enemies: owls, coyotes, dogs, cars | status: LC | life: 2–4 years
+Orangutan | size: males up to 1.4 m tall | weight: males 50–100 kg | home: rainforests of Borneo and Sumatra | food: fruit, leaves, bark | enemies: humans (forest loss), tigers (Sumatra) | population: about 120,000 (3 species) | status: CR | life: 35–45 years
+Orca | size: males up to 9 m long | weight: up to 10 tonnes | home: all oceans | food: fish, seals, penguins, whales | enemies: none | population: about 50,000 | status: DD (not enough data)
+Oriole | size: golden oriole 22–25 cm long | weight: 50–80 g | home: Europe and Asia; winters in Africa | food: insects, fruit | status: LC
+Oryx | size: about 1.2 m tall at the shoulder | weight: 100–210 kg | home: deserts and dry grasslands of Africa and Arabia | food: grasses, roots | enemies: lions, hyenas | population: 4 species
+Osprey | size: 50–66 cm long, wings up to 1.8 m wide | weight: 1.2–2 kg | home: worldwide near water | food: fish | enemies: eagles, owls, raccoons (eggs) | population: about 700 pairs in Germany | status: LC
+Ostrich | size: 2.1–2.8 m tall | weight: 63–145 kg | home: savannas and deserts of Africa | food: plants, seeds, insects | enemies: lions, cheetahs, hyenas | status: LC | speed: up to about 70 km/h
+Otter | size: 60–120 cm long (body) | weight: 3–45 kg | home: rivers, lakes and coasts worldwide (not Australia, Antarctica) | food: fish, crabs, frogs | population: 13 species
+Ovenbird | size: rufous hornero about 20 cm long | weight: about 55 g | home: South America | food: insects, spiders | enemies: snakes, hawks | status: LC | nest: about 5 kg of mud
+Owl | size: from 13 cm (elf owl) to about 75 cm | home: every continent except Antarctica | food: rodents, insects, birds, fish | population: about 250 species
+Owl Monkey | size: 24–48 cm long (body) | weight: 0.7–1.3 kg | home: rainforests of Central and South America | food: fruit, leaves, insects | enemies: owls, snakes | population: about 11 species
+Oxpecker | size: about 20 cm long | weight: 50–60 g | home: savannas south of the Sahara | food: ticks, blood, insects on large mammals | status: LC
+Oyster | size: 5–30 cm long | home: coasts of temperate and warm seas | food: plankton, filtered from water | enemies: starfish, crabs, birds, humans | life: up to about 20 years
+Pacific Salmon | size: 50 cm–1.5 m long (king salmon largest) | weight: 2–50 kg | home: North Pacific and its rivers | food: insects, plankton, small fish | enemies: bears, eagles, seals, orcas | population: 6–7 species
+Painted Lady | size: wings 5–7.5 cm wide | home: every continent except Antarctica and South America | food: nectar; caterpillars eat thistles | enemies: birds, spiders, wasps | status: LC
+Painted Stork | size: 93–102 cm long | weight: 2–3.5 kg | home: wetlands of India and South-East Asia | food: fish | status: LC
+Palm Cockatoo | size: 55–60 cm long | weight: 0.5–1.2 kg | home: rainforests of New Guinea and northern Australia | food: seeds, nuts, fruit | status: LC | life: up to about 90 years in zoos
+Pangolin | size: 30–100 cm long (body) | weight: 1.6–33 kg | home: Africa and Asia | food: ants and termites – up to 70 million a year | enemies: lions, leopards, humans (poaching) | population: 8 species, all threatened | status: VU to CR
+Panther Chameleon | size: males up to 50 cm long | weight: 60–180 g | home: Madagascar | food: insects | enemies: birds, snakes | status: LC
+Paradise Tanager | size: 13.5–15 cm long | weight: about 20 g | home: Amazon rainforest | food: fruit, insects | status: LC
+Parrot | size: from 8 cm to 1 m long | home: tropical and subtropical regions | food: seeds, fruit, nuts, nectar | population: about 400 species – about one third threatened
+Parrotfish | size: 30 cm–1.3 m long | home: coral reefs of tropical seas | food: algae on coral | enemies: moray eels, sharks | population: about 90 species | produces: up to hundreds of kg of sand per fish each year
+Partridge | size: grey partridge 28–32 cm long | weight: 300–450 g | home: farmland of Europe and Asia | food: seeds, leaves, insects | enemies: foxes, birds of prey | status: LC (declined by over 90 % in Germany)
+Peacock | size: males up to 2.25 m with train | weight: 4–6 kg | home: India and Sri Lanka (Indian peafowl) | food: seeds, insects, small reptiles | enemies: tigers, leopards, mongooses | status: LC
+Peacock Spider | size: 2.5–5 mm long | home: Australia | food: small insects | enemies: other spiders, birds
+Pelican | size: 1–1.8 m long, wings up to 3.6 m wide | weight: 2.7–15 kg | home: lakes, rivers and coasts worldwide (not Antarctica) | food: fish | population: 8 species
+Penguin | size: from 30 cm (little penguin) to 1.2 m (emperor) | home: southern hemisphere | food: fish, krill, squid | enemies: leopard seals, orcas, sea lions, sharks | population: 18 species
+Peregrine Falcon | size: 34–58 cm long | weight: 0.5–1.5 kg | home: every continent except Antarctica | food: birds, especially pigeons | enemies: eagle owls | population: about 1,300 pairs in Germany | status: LC | speed: dives at over 300 km/h
+Pheasant | size: males 70–90 cm long with tail | weight: 0.9–1.5 kg | home: Asia; introduced to Europe and North America | food: seeds, grain, insects | enemies: foxes, goshawks | status: LC
+Pied Flycatcher | size: about 13 cm long | weight: 12–15 g | home: Europe and western Asia; winters in West Africa | food: flying insects, caterpillars | status: LC
+Pigeon | size: 29–37 cm long | weight: 240–380 g | home: worldwide in towns (from the wild rock dove) | food: seeds, grain, scraps | enemies: peregrine falcons, goshawks, cats | status: LC
+Pika | size: 15–23 cm long | weight: 80–300 g | home: mountains of Asia and North America | food: grasses, flowers | enemies: weasels, foxes, birds of prey | population: about 30 species
+Pilot Whale | size: 4–7 m long | weight: 1–3 tonnes | home: all oceans except the polar seas | food: squid, fish | enemies: orcas, sharks | status: LC
+Pine Marten | size: 45–58 cm long (body) | weight: 0.9–2.2 kg | home: forests of Europe and western Asia | food: rodents, squirrels, birds, berries | enemies: eagles, foxes, eagle owls | status: LC
+Pink Fairy Armadillo | size: 9–11.5 cm long | weight: about 120 g | home: sandy plains of central Argentina | food: ants, larvae, roots | enemies: dogs, cats | status: DD (not enough data)
+Pipistrelle | size: 3.5–5 cm long (body), wings about 20 cm wide | weight: 3.5–8 g | home: Europe, North Africa, western Asia | food: small flying insects | enemies: owls, cats | status: LC
+Piranha | size: red-bellied piranha up to about 33 cm long | weight: up to about 3.5 kg | home: rivers of South America | food: fish, insects, seeds, carrion | enemies: river dolphins, caimans, otters, herons | status: not evaluated
+Plains Zebra | size: 1.1–1.45 m tall at the shoulder | weight: 175–385 kg | home: savannas of eastern and southern Africa | food: grasses | enemies: lions, hyenas, crocodiles | population: about 500,000 | status: NT | speed: up to about 65 km/h
+Platypus | size: 40–60 cm long | weight: 0.7–2.4 kg | home: rivers of eastern Australia and Tasmania | food: insect larvae, shrimps, worms | enemies: foxes, eagles, eels, cats | status: NT
+Plover | size: 14–30 cm long | home: beaches, mudflats and tundra worldwide | food: worms, insects, crabs | enemies: foxes, gulls (eggs, chicks) | population: about 40 species
+Pochard | size: 42–49 cm long | weight: 0.7–1.1 kg | home: lakes of Europe and Asia | food: water plants, seeds, insects | status: VU
+Poison Dart Frog | size: 1.5–6 cm long | home: rainforests of Central and South America | food: ants, mites, small insects | enemies: the fire-bellied snake (resistant to the poison) | population: about 170 species
+Polar Bear | size: 2–3 m long | weight: males 350–700 kg | home: Arctic sea ice | food: seals | enemies: humans, climate change (melting ice) | population: about 22,000–31,000 | status: VU | speed: up to about 40 km/h
+Polecat | size: 35–51 cm long (body) | weight: 0.5–1.7 kg | home: Europe | food: frogs, rodents, rabbits | enemies: foxes, birds of prey | status: LC
+Pomeranian | size: 18–24 cm tall | weight: 1.9–3.5 kg | home: dog breed from Pomerania (Germany/Poland) | status: domestic | life: 12–16 years
+Pond Skater | size: 1–2 cm long | home: ponds and lakes worldwide | food: insects that fall on the water | enemies: fish, birds, frogs
+Poodle | size: standard poodle 45–60 cm tall | weight: 20–32 kg (standard) | home: dog breed from Germany and France | status: domestic | life: 12–15 years
+Porcupine | size: 60–90 cm long (crested porcupine) | weight: 10–25 kg | home: Africa, Asia, southern Europe (Old World); the Americas (New World) | food: roots, bark, fruit | enemies: leopards, lions, fishers | population: about 30 species | quills: about 30,000 on a North American porcupine
+Porpoise | size: 1.4–2.5 m long | weight: 45–200 kg | home: coasts of oceans worldwide | food: fish, squid | enemies: orcas, sharks, fishing nets | population: 7 species
+Potoroo | size: 24–40 cm long (body) | weight: 0.6–1.8 kg | home: Australia | food: fungi, roots, insects | enemies: foxes, cats, dingoes | population: 3 living species
+Prairie Dog | size: 30–40 cm long | weight: 0.5–1.5 kg | home: grasslands of North America | food: grasses, seeds | enemies: badgers, hawks, coyotes, black-footed ferrets | status: LC (black-tailed)
+Praying Mantis | size: 1–15 cm long | home: warm and temperate regions worldwide; one species in Germany | food: insects | enemies: birds, bats, lizards | population: about 2,400 species
+Proboscis Monkey | size: 55–75 cm long (body) | weight: males 16–22 kg | home: mangroves and rivers of Borneo | food: leaves, seeds, unripe fruit | enemies: crocodiles, clouded leopards | status: EN
+Przewalski's Horse | size: 1.2–1.4 m tall at the shoulder | weight: 200–350 kg | home: Mongolia, China, Kazakhstan (reintroduced) | food: grasses | enemies: wolves | population: about 2,000 (all from 12–15 animals) | status: EN (was EW)
+Pudu | size: 32–44 cm tall at the shoulder | weight: 6–13 kg | home: rainforests of Chile and Argentina | food: leaves, ferns, fruit | enemies: pumas, foxes, owls, dogs | status: NT
+Puffer Fish | size: 2.5 cm–60 cm, depending on species | home: tropical and temperate seas | food: shellfish, coral, algae | enemies: sharks (almost the only ones) | population: about 120 species
+Puffin | size: 26–29 cm long | weight: about 500 g | home: North Atlantic | food: small fish | enemies: gulls, skuas | status: VU
+Puma | size: 1–1.6 m long (body) | weight: 29–90 kg | home: Canada to southern Chile | food: deer, rodents | enemies: wolves, jaguars, bears | status: LC | speed: up to about 70 km/h
+Pygmy Goat | size: 40–50 cm tall | weight: 24–39 kg | home: domestic, from West Africa | food: grasses, leaves | status: domestic | life: 10–15 years
+Pygmy Hippo | size: 1.5–1.8 m long, 75–100 cm tall | weight: 180–275 kg | home: forests of Liberia, Ivory Coast, Sierra Leone, Guinea | food: ferns, leaves, fruit | enemies: leopards, pythons | population: fewer than 2,500 adults | status: EN
+Pygmy Marmoset | size: 12–15 cm long (body) | weight: about 100 g | home: rainforests of the western Amazon | food: tree sap and gum, insects | enemies: birds of prey, wild cats, snakes | status: VU
+Pygmy Seahorse | size: under 2.7 cm long | home: coral reefs of South-East Asia | food: tiny crustaceans | status: DD (not enough data)
+Python | size: reticulated python up to about 7–8 m long | weight: up to about 75 kg (reticulated), heavier for Burmese | home: Africa, Asia, Australia | food: mammals, birds | enemies: crocodiles, big cats (young) | population: about 40 species
+Quail | size: common quail 16–18 cm long | weight: 70–140 g | home: Europe, Asia, Africa | food: seeds, insects | enemies: foxes, birds of prey | status: LC
+Quetzal | size: 36–40 cm long, males' tail up to 65 cm more | weight: about 210 g | home: cloud forests from Mexico to Panama | food: wild avocados, fruit, insects | enemies: hawks, owls, squirrels (eggs) | status: NT
+Quokka | size: 40–54 cm long (body) | weight: 2.5–5 kg | home: Rottnest Island and south-west Western Australia | food: grasses, leaves | enemies: foxes, cats, dingoes | population: about 7,500–15,000 | status: VU
+Quoll | size: 25–75 cm long (body) | weight: 0.3–7 kg | home: Australia and New Guinea | food: insects, small animals, carrion | enemies: dingoes, foxes, cats, cane toads | population: 6 species
+Rabbit | size: 34–50 cm long | weight: 1.2–2.5 kg | home: Europe; introduced worldwide | food: grasses, herbs | enemies: foxes, birds of prey, stoats | status: EN (European rabbit in its home in Spain and Portugal)
+Raccoon | size: 40–70 cm long (body) | weight: 4–9 kg | home: North America; invasive in Germany | food: fruit, nuts, insects, frogs, rubbish | enemies: coyotes, bobcats, owls | population: about 1.6–2 million in Germany | status: LC
+Rainbow Lorikeet | size: 25–30 cm long | weight: 75–157 g | home: eastern Australia | food: nectar, pollen, fruit | enemies: falcons, owls | status: LC
+Rainbow Trout | size: 50–76 cm long | weight: 2–8 kg | home: North America; introduced worldwide | food: insects, small fish | enemies: herons, otters, larger fish | status: not evaluated
+Rattlesnake | size: 50 cm–2.4 m long (eastern diamondback the longest) | home: the Americas | food: rodents, lizards | enemies: kingsnakes, hawks, roadrunners | population: about 36 species
+Raven | size: 54–67 cm long, wings up to 1.3 m wide | weight: 0.7–2 kg | home: northern hemisphere | food: carrion, small animals, eggs, fruit | enemies: eagles, eagle owls | status: LC | life: up to about 20 years
+Red Deer | size: 1–1.5 m tall at the shoulder | weight: males 150–250 kg | home: Europe, North Africa, western Asia | food: grasses, leaves, bark | enemies: wolves, lynx (calves) | status: LC
+Red Fox | size: 45–90 cm long (body) | weight: 3–14 kg | home: northern hemisphere and Australia | food: mice, rabbits, birds, fruit | enemies: wolves, eagles, lynx | status: LC | speed: up to about 50 km/h
+Red Kangaroo | size: males up to 1.6 m long (body), 1.8 m standing | weight: males up to 85 kg | home: dry inland Australia | food: grasses | enemies: dingoes | status: LC | speed: up to about 60 km/h
+Red Kite | size: 60–72 cm long, wings up to 1.8 m wide | weight: 0.8–1.3 kg | home: Europe | food: mice, carrion, worms | enemies: eagle owls, poisoning, wind turbines | population: about 32,000–37,000 pairs worldwide, about half in Germany | status: LC
+Red Panda | size: 50–64 cm long (body) plus a 28–59 cm tail | weight: 3–6 kg | home: mountain forests of the Himalayas and south-west China | food: bamboo, fruit, eggs | enemies: snow leopards, martens | population: fewer than 10,000 | status: EN
+Red Squirrel | size: 19–23 cm long (body) | weight: 250–340 g | home: forests of Europe and northern Asia | food: seeds, nuts, fungi | enemies: pine martens, goshawks, cats | status: LC
+Red-Eyed Tree Frog | size: 5–7.5 cm long | weight: 6–15 g | home: rainforests from Mexico to Colombia | food: insects | enemies: snakes, bats, birds | status: LC
+Redstart | size: about 14 cm long | weight: 12–20 g | home: Europe and Asia; winters in Africa | food: insects, spiders, berries | enemies: sparrowhawks, cats | status: LC
+Reed Warbler | size: 12.5–14 cm long | weight: 10–15 g | home: reedbeds of Europe and Asia; winters in Africa | food: insects | enemies: cuckoos (take their nests), marsh harriers | status: LC
+Reindeer | size: 85 cm–1.5 m tall at the shoulder | weight: 80–180 kg (males) | home: Arctic and sub-Arctic of Europe, Asia and North America | food: lichens, grasses | enemies: wolves, wolverines, bears | status: VU
+Rhinoceros | size: 1.4–2 m tall at the shoulder | weight: 0.6–3.6 tonnes | home: Africa and South Asia | food: grasses, leaves | enemies: humans (poaching) | population: about 27,000 (all five species)
+Ribbon Seal | size: 1.5–1.75 m long | weight: 70–150 kg | home: Bering Sea and Sea of Okhotsk | food: fish, squid | enemies: polar bears, orcas | status: LC
+Right Whale | size: 13–18 m long | weight: up to about 100 tonnes | home: North Atlantic, North Pacific, southern oceans | food: plankton | enemies: ships, fishing gear | population: North Atlantic right whale about 370 | status: CR (North Atlantic)
+Ring-Tailed Lemur | size: 39–46 cm long (body) plus a 56–63 cm tail | weight: 2.2–3.5 kg | home: southern Madagascar | food: fruit, leaves, flowers | enemies: fossas, hawks | population: perhaps 2,000–2,400 in the wild | status: EN
+Ringed Seal | size: 1.1–1.6 m long | weight: 50–70 kg | home: Arctic Ocean, Baltic Sea, some lakes | food: fish, crustaceans | enemies: polar bears, Arctic foxes | status: LC
+Ringtail | size: 30–42 cm long (body) plus a long tail | weight: 0.8–1.1 kg | home: deserts and mountains of the south-western USA and Mexico | food: insects, rodents, fruit | enemies: owls, coyotes, bobcats | status: LC
+River Otter | size: North American river otter 66–107 cm long (body) | weight: 5–14 kg | home: rivers and lakes of North America | food: fish, crayfish, frogs | enemies: bobcats, alligators, coyotes | status: LC
+Roadrunner | size: 52–62 cm long | weight: 220–540 g | home: deserts of the south-western USA and Mexico | food: insects, lizards, snakes, mice | enemies: hawks, coyotes | status: LC | speed: up to about 30 km/h
+Robin | size: 13–14 cm long | weight: 16–22 g | home: Europe | food: insects, worms, berries | enemies: sparrowhawks, cats | status: LC
+Rockhopper Penguin | size: 45–58 cm tall | weight: 2–4.5 kg | home: islands of the southern oceans | food: krill, fish, squid | enemies: fur seals, sea lions, skuas | status: VU (southern), EN (northern)
+Roe Deer | size: 65–75 cm tall at the shoulder | weight: 15–30 kg | home: Europe and Asia Minor | food: herbs, buds, leaves | enemies: lynx, wolves, foxes (fawns) | status: LC
+Rook | size: 44–46 cm long | weight: 280–340 g | home: farmland of Europe and Asia | food: worms, insect larvae, grain | enemies: goshawks, martens | status: LC
+Roseate Spoonbill | size: 71–86 cm long | weight: 1.2–1.8 kg | home: coasts and wetlands of the Americas | food: shrimps, small fish | enemies: alligators, raccoons | status: LC
+Rosy Boa | size: 60 cm–1.1 m long | home: deserts of the south-western USA and Mexico | food: rodents, birds | enemies: hawks, coyotes | status: LC
+Royal Python | size: 1–1.5 m long | weight: 1.5–3 kg | home: grasslands of West and Central Africa | food: rodents | enemies: birds of prey, larger snakes | status: NT | life: 20–30 years, record nearly 50
+Ruby-Throated Hummingbird | size: 7–9 cm long | weight: about 3 g | home: eastern North America; winters in Central America | food: nectar, small insects | enemies: praying mantises, hawks, cats | status: LC
+Sable | size: 32–46 cm long (body) | weight: 0.7–1.8 kg | home: forests of Russia, Mongolia, China | food: rodents, birds, nuts, berries | enemies: wolves, foxes, owls | status: LC
+Sable Antelope | size: 1.2–1.4 m tall at the shoulder | weight: 190–270 kg | home: savannas of eastern and southern Africa | food: grasses | enemies: lions, leopards, hyenas | status: LC
+Saiga | size: 60–80 cm tall at the shoulder | weight: 26–69 kg | home: steppes of Kazakhstan, Mongolia, Russia | food: grasses, herbs | enemies: wolves, humans | population: about 1.9–2.8 million in Kazakhstan (2023), after a dramatic crash in the early 2000s | status: NT (since 2023, was CR)
+Sailfish | size: up to about 3 m long | weight: up to about 90 kg | home: warm oceans worldwide | food: sardines, mackerel, squid | enemies: sharks, orcas | status: LC | speed: maybe up to about 70 km/h – nobody is sure
+Saker Falcon | size: 47–55 cm long | weight: 0.7–1.3 kg | home: steppes of Eastern Europe and Central Asia | food: ground squirrels, birds | status: EN
+Salamander | size: from 2.7 cm to 1.8 m (Chinese giant salamander) | home: northern hemisphere and parts of South America | food: insects, worms, snails | population: about 800 species
+Sand Cat | size: 39–52 cm long (body) | weight: 1.5–3.5 kg | home: deserts of North Africa, Arabia, Central Asia | food: rodents, birds, lizards | enemies: snakes, jackals, eagle owls | status: LC
+Sand Lizard | size: up to 20–25 cm long with tail | home: Europe and Asia | food: insects, spiders | enemies: kestrels, smooth snakes, cats | status: LC
+Sand Martin | size: 12 cm long | weight: 11–20 g | home: Europe, Asia, North America; winters in Africa and South America | food: flying insects | enemies: hobbies, foxes | status: LC
+Sandpiper | size: 13–60 cm long | home: coasts and wetlands worldwide | food: worms, insects, small crabs | enemies: falcons, foxes | population: about 90 species
+Saola | size: about 85 cm tall at the shoulder | weight: 80–100 kg | home: Annamite mountains of Vietnam and Laos | food: leaves | enemies: snares set by hunters | population: unknown – possibly fewer than 100 | status: CR
+Sardine | size: European pilchard up to about 27 cm long | home: North-East Atlantic and Mediterranean | food: plankton | enemies: dolphins, tuna, seabirds, sharks | status: LC
+Sawfish | size: up to about 7 m long | weight: up to about 600 kg | home: warm coastal waters and rivers | food: fish, crabs | enemies: crocodiles, sharks | status: CR (all five species threatened)
+Scarlet Ibis | size: 55–63 cm long | weight: 650–1,400 g | home: coasts and swamps of northern South America and Trinidad | food: shrimps, crabs, insects | status: LC
+Scarlet Macaw | size: about 81 cm long | weight: about 1 kg | home: rainforests from Mexico to the Amazon | food: seeds, nuts, fruit | enemies: harpy eagles, humans (pet trade) | status: LC | life: 40–50 years
+Scorpion | size: from 1 cm to about 20 cm | home: deserts, forests and caves on every continent except Antarctica | food: insects, spiders | enemies: owls, meerkats, centipedes | population: about 2,500 species
+Sea Anemone | size: 1.5 cm to 1.8 m across | home: all oceans | food: small fish, shrimps, plankton | enemies: sea slugs, starfish | population: about 1,000 species | life: some live over 60 years
+Sea Cucumber | size: from under 1 cm to 3 m long | home: sea floor of all oceans | food: plankton and bits in the sand | enemies: crabs, fish, humans | population: about 1,700 species
+Sea Dragon | size: 35–45 cm long | home: coasts of southern Australia | food: tiny shrimps | status: LC
+Sea Lion | size: 1.5–3 m long, depending on species | weight: 50–1,000 kg | home: Pacific coasts and southern oceans | food: fish, squid | enemies: orcas, sharks | population: 6 species
+Sea Otter | size: 1–1.5 m long | weight: 14–45 kg | home: North Pacific coasts | food: sea urchins, crabs, clams | enemies: orcas, sharks, eagles (pups) | population: about 125,000 (only about 2,000 in 1911) | status: EN
+Sea Turtle | size: 55 cm–1.8 m shell, depending on species | home: all warm and temperate oceans | food: sea grass, jellyfish, sponges, crabs | enemies: sharks; crabs and birds (hatchlings) | population: 7 species, 6 threatened
+Sea Urchin | size: 3–10 cm across (most species) | home: all oceans | food: algae | enemies: sea otters, starfish, fish, humans | population: about 950 species
+Seahorse | size: 1.5–35 cm long | home: shallow tropical and temperate seas | food: tiny shrimps, plankton | enemies: crabs, rays, humans (traditional medicine) | population: about 46 species
+Secretary Bird | size: 1.2–1.5 m tall | weight: 2.3–4.3 kg | home: grasslands south of the Sahara | food: snakes, lizards, rodents, insects | status: EN
+Sei Whale | size: 14–20 m long | weight: up to about 30 tonnes | home: all oceans | food: krill, copepods, small fish | enemies: orcas | status: EN | speed: up to about 50 km/h
+Serval | size: 67–100 cm long (body) | weight: 9–18 kg | home: savannas and wetlands south of the Sahara | food: rodents, birds, frogs | enemies: leopards, hyenas, wild dogs | status: LC
+Shetland Pony | size: up to 1.07 m tall | weight: 180–200 kg | home: pony breed from the Shetland Islands (Scotland) | food: grass, hay | status: domestic | life: 30 years and more
+Shoebill | size: 1.1–1.4 m tall | weight: 4–7 kg | home: swamps of East and Central Africa | food: lungfish, catfish, frogs | population: about 5,000–8,000 | status: VU
+Shrew | size: 3.5–18 cm long | weight: 2–100 g | home: almost worldwide | food: insects, worms | enemies: owls, cats, foxes | population: about 400 species
+Siamang | size: 75–90 cm long | weight: 9–13 kg | home: rainforests of Sumatra and the Malay Peninsula | food: leaves, fruit | enemies: tigers, leopards, eagles | status: EN
+Siamese Cat | weight: 3.5–5 kg | home: cat breed from Thailand | status: domestic | life: 15–20 years
+Siberian Husky | size: 50–60 cm tall | weight: 16–27 kg | home: dog breed from Siberia | status: domestic | life: 12–15 years
+Sidewinder | size: 43–80 cm long | home: deserts of the south-western USA and Mexico | food: lizards, rodents | enemies: hawks, roadrunners, kingsnakes | status: LC
+Silver Fox | size: like a red fox, 45–90 cm long (body) | weight: 3–14 kg | home: a colour form of the red fox; mostly in North America | food: rodents, rabbits, birds | status: LC (as red fox)
+Skunk | size: 20–50 cm long (body) | weight: 0.5–6 kg | home: the Americas | food: insects, grubs, small animals, fruit | enemies: great horned owls, coyotes | population: about 12 species
+Skylark | size: 16–18 cm long | weight: 33–45 g | home: fields and meadows of Europe and Asia | food: seeds, insects | enemies: foxes, birds of prey, crows | status: LC (declining in Germany)
+Sloth | size: 45–80 cm long | weight: 3.5–9 kg | home: rainforests of Central and South America | food: leaves | enemies: harpy eagles, jaguars | population: 6 species | speed: about 0.3 km/h on the ground
+Sloth Bear | size: 1.4–1.9 m long | weight: 55–145 kg | home: forests and grasslands of India, Sri Lanka, Nepal | food: termites, ants, fruit, honey | enemies: tigers, leopards | status: VU
+Slow Loris | size: 26–38 cm long | weight: 0.3–2 kg | home: rainforests of South-East Asia | food: insects, tree gum, nectar | enemies: orangutans, snakes, eagles, humans (pet trade) | status: VU to EN, depending on species
+Slow Worm | size: 30–50 cm long | home: Europe and western Asia | food: slugs, worms | enemies: hedgehogs, birds of prey, cats | status: LC | life: up to over 50 years in captivity
+Snapping Turtle | size: shell 20–47 cm long | weight: 4–16 kg (common), up to 80 kg (alligator snapping turtle) | home: lakes and rivers of North America | food: fish, frogs, plants, carrion | enemies: raccoons, herons (eggs, young) | status: LC (common)
+Snow Goose | size: 64–79 cm long | weight: 2–3 kg | home: breeds in the Arctic, winters in the USA and Mexico | food: grasses, roots | enemies: Arctic foxes, gulls | population: about 15 million | status: LC
+Snow Leopard | size: 75 cm–1.3 m long (body) plus a 80–105 cm tail | weight: 22–55 kg | home: mountains of Central Asia and the Himalayas | food: blue sheep, ibex | enemies: humans | population: about 4,000–6,500 | status: VU
+Snow Monkey | size: 47–60 cm long (body) | weight: 8–14 kg | home: Japan | food: fruit, leaves, bark | status: LC
+Snowshoe Hare | size: 41–52 cm long | weight: 1–2 kg | home: forests of Canada and northern USA | food: grasses, twigs, bark | enemies: Canada lynx, foxes, owls | status: LC
+Snowy Owl | size: 52–71 cm long | weight: 1.6–3 kg | home: Arctic tundra | food: lemmings | enemies: Arctic foxes, wolves (eggs, chicks) | status: VU
+Sockeye Salmon | size: 60–84 cm long | weight: 2–7 kg | home: North Pacific and its rivers | food: plankton, insects | enemies: bears, eagles, seals | status: LC
+Song Thrush | size: 20–22 cm long | weight: 65–100 g | home: Europe and western Asia | food: snails, worms, berries | enemies: sparrowhawks, cats | status: LC
+Southern Cassowary | size: 1.5–1.8 m tall | weight: females up to 60 kg | home: rainforests of New Guinea and north-east Australia | food: fruit, fungi | enemies: dogs, cars | status: LC
+Spadefoot Toad | size: 4–8 cm long | home: sandy places in Europe, Asia and North America | food: insects, worms | enemies: snakes, birds | status: LC (common spadefoot)
+Sparrow | size: 14–16 cm long | weight: 24–38 g | home: worldwide | food: seeds, insects | enemies: cats, sparrowhawks | status: LC
+Sparrowhawk | size: 28–40 cm long | weight: males about 150 g, females about 300 g | home: Europe and Asia | food: small birds | enemies: goshawks, eagle owls | status: LC
+Spectacled Bear | size: 1.2–2 m long | weight: 60–175 kg | home: Andes of South America | food: bromeliads, fruit, cactus | status: VU
+Spider Monkey | size: 35–66 cm long (body) plus a longer tail | weight: 6–11 kg | home: rainforests of Central and South America | food: fruit, leaves | enemies: harpy eagles, jaguars | population: 7 species, most endangered
+Spiny Lobster | size: 30–60 cm long | weight: up to about 8 kg | home: warm seas worldwide | food: snails, clams, sea urchins | enemies: octopuses, sharks, humans | population: about 60 species
+Spoonbill | size: 80–93 cm long | weight: 1.1–2 kg | home: Europe, Asia, Africa | food: fish, shrimps, insects | status: LC
+Spotted Hyena | size: 95 cm–1.65 m long (body) | weight: 40–86 kg | home: Africa south of the Sahara | food: antelopes, zebras, gnus, carrion | enemies: lions | population: about 27,000–47,000 | status: LC | speed: up to about 60 km/h
+Springbok | size: 70–90 cm tall at the shoulder | weight: 27–48 kg | home: dry south-west Africa | food: grasses, shrubs | enemies: cheetahs, lions, leopards, jackals | status: LC | speed: up to about 88 km/h
+Springtail | size: 0.25–10 mm long | home: soil worldwide, even Antarctica | food: fungi, rotting plants | enemies: spiders, mites, beetles | population: about 9,000 species; up to 100,000 in one square metre of soil
+Squid | size: from 1.5 cm to over 12 m | home: all oceans | food: fish, shrimps, other squid | enemies: sperm whales, sharks, seabirds | population: about 300 species
+Squirrel | size: 10–40 cm long (body) | home: every continent except Australia and Antarctica | food: nuts, seeds, fungi | enemies: martens, hawks, owls | population: about 280 species (including chipmunks and marmots)
+Stag Beetle | size: males up to 8 cm long | weight: up to about 6 g | home: old oak forests of Europe | food: tree sap (adults), rotting wood (larvae) | enemies: birds, badgers, martens | status: NT (Europe) | life: 3–8 years as a larva, a few weeks as an adult
+Starfish | size: 1 cm–1 m across | home: all oceans | food: clams, mussels, snails | enemies: sea otters, gulls, some fish | population: about 1,900 species
+Starling | size: 19–22 cm long | weight: 60–100 g | home: Europe and Asia; introduced worldwide | food: insects, fruit | enemies: falcons, sparrowhawks | status: LC
+Steenbok | size: 45–60 cm tall at the shoulder | weight: 7–16 kg | home: savannas of eastern and southern Africa | food: leaves, herbs, fruit | enemies: jackals, eagles, leopards | status: LC
+Stick Insect | size: 2–36 cm long (longest insect in the world) | home: tropical and warm regions | food: leaves | enemies: birds, monkeys, lizards | population: about 3,000 species
+Stingray | size: 30 cm–2 m wide | home: warm coastal seas and some rivers | food: crabs, clams, worms | enemies: sharks, orcas | population: about 220 species
+Stoat | size: 17–33 cm long (body) | weight: 25–360 g | home: northern Europe, Asia and North America | food: rabbits, voles | enemies: foxes, owls, birds of prey | status: LC
+Stonechat | size: 12–13 cm long | weight: 13–17 g | home: Europe | food: insects, spiders | enemies: sparrowhawks, cats | status: LC
+Stork | size: white stork 1–1.15 m tall, wings up to 2.2 m wide | weight: 2.3–4.5 kg | home: Europe; winters in Africa | food: frogs, mice, insects, worms | population: about 11,000 pairs in Germany | status: LC
+Striped Hyena | size: 85 cm–1.3 m long (body) | weight: 22–55 kg | home: North and East Africa, Middle East, India | food: carrion, fruit, insects | enemies: lions, leopards | status: NT
+Sugar Glider | size: 16–21 cm long (body) | weight: 90–160 g | home: forests of Australia and New Guinea | food: tree sap, nectar, insects | enemies: owls, snakes, cats | status: LC
+Sumatran Rhino | size: 1–1.5 m tall at the shoulder | weight: 500–1,000 kg | home: rainforests of Sumatra and Borneo | food: leaves, twigs, fruit | population: fewer than 50 | status: CR
+Sumatran Tiger | size: 2–2.5 m long with tail | weight: males 100–140 kg | home: rainforests of Sumatra | food: deer, wild pigs | enemies: humans | population: fewer than 600 | status: CR
+Sun Bear | size: 1–1.5 m long | weight: 25–65 kg | home: rainforests of South-East Asia | food: termites, honey, fruit | enemies: tigers, leopards | status: VU
+Sun Conure | size: about 30 cm long | weight: 100–130 g | home: north-eastern South America | food: fruit, seeds, flowers | enemies: birds of prey, humans (pet trade) | status: EN
+Sunbird | size: 9–30 cm long | home: Africa, Asia, Australia | food: nectar, insects | enemies: snakes, birds of prey | population: about 145 species
+Swallow | size: 17–19 cm long | weight: 16–22 g | home: worldwide | food: flying insects | enemies: hobbies, cats | population: about 90 species
+Swan | size: 1–1.8 m long | weight: 4–14 kg | home: worldwide except Antarctica | food: water plants | enemies: foxes, wolves (cygnets) | population: 6–7 species
+Swift | size: 16–18 cm long | weight: 35–50 g | home: breeds in Europe and Asia, winters in Africa | food: flying insects | enemies: hobbies | status: LC
+Swift Fox | size: 38–53 cm long (body) | weight: 1.6–2.5 kg | home: prairies of North America | food: rabbits, rodents, insects | enemies: coyotes, golden eagles | status: LC
+Swordfish | size: usually 3 m, up to about 4.5 m long | weight: up to about 650 kg | home: tropical and temperate oceans | food: fish, squid | enemies: orcas, sharks | status: LC
+Takin | size: 1–1.4 m tall at the shoulder | weight: 250–400 kg | home: mountains of the eastern Himalayas and China | food: leaves, grasses, bamboo | enemies: bears, wolves, snow leopards | status: VU
+Tamandua | size: 47–77 cm long (body) | weight: 2–7 kg | home: forests of Central and South America | food: ants, termites | enemies: jaguars, harpy eagles | status: LC
+Tamarin | size: 13–30 cm long (body) | weight: 0.2–0.9 kg | home: rainforests of Central and South America | food: fruit, insects, tree sap | enemies: birds of prey, snakes, wild cats | population: about 20 species
+Tapir | size: 1.8–2.5 m long | weight: 150–540 kg | home: South and Central America, South-East Asia | food: leaves, fruit | enemies: jaguars, tigers | population: 4–5 species, all threatened
+Tarantula | size: up to about 30 cm leg span (Goliath birdeater) | home: warm regions of the Americas, Africa, Asia | food: insects, frogs, small mammals | enemies: tarantula hawk wasps, birds | population: about 1,000 species | life: females up to 30 years
+Tarsier | size: 9–16 cm long (body) | weight: 80–165 g | home: islands of South-East Asia | food: insects, lizards | enemies: owls, snakes, cats | population: about 14 species
+Tasmanian Devil | size: 52–80 cm long (body) | weight: 4–14 kg | home: Tasmania | food: carrion, wallabies, possums | enemies: facial tumour disease, cars | population: about 16,000–25,000 | status: EN
+Tasmanian Tiger Snake | size: about 1–1.5 m long | home: Tasmania and southern Australia | food: frogs, mice, lizards | enemies: birds of prey | status: LC
+Tawny Owl | size: 37–43 cm long | weight: 330–590 g | home: forests of Europe and western Asia | food: mice, voles, birds | enemies: eagle owls, goshawks | status: LC
+Tench | size: usually 20–40 cm long | weight: usually 0.5–2 kg | home: lakes and slow rivers of Europe | food: insect larvae, snails | enemies: pike, herons, otters | status: LC
+Termite | size: 4–15 mm (queens up to 10 cm) | home: tropical and warm regions worldwide | food: wood, grass, dead leaves | enemies: aardvarks, anteaters, ants, pangolins | population: about 3,000 species | life: queens up to 20 years or more
+Thomson's Gazelle | size: 55–82 cm tall at the shoulder | weight: 15–35 kg | home: savannas of Kenya and Tanzania | food: grasses | enemies: cheetahs, lions, wild dogs, hyenas | status: NT | speed: up to about 80 km/h
+Thorny Devil | size: up to 20 cm long | weight: 30–90 g | home: deserts of Australia | food: ants – thousands a day | enemies: birds of prey, goannas | status: LC
+Tiger Beetle | size: 1–2 cm long (most species) | home: worldwide, often on sand | food: insects | enemies: birds, robber flies | population: about 2,600 species | speed: about 9 km/h – very fast for its size
+Tiger Salamander | size: 15–35 cm long | home: North America | food: worms, insects, frogs | enemies: snakes, badgers, owls | status: LC
+Tiger Shark | size: 3–4.5 m, up to 5.5 m long | weight: up to about 900 kg | home: tropical and warm seas worldwide | food: fish, turtles, seals, birds, almost anything | status: NT
+Timber Wolf | size: 1–1.6 m long (body) | weight: 25–60 kg | home: North America (another name for the grey wolf) | food: deer, elk, moose | status: LC
+Topi | size: 1–1.3 m tall at the shoulder | weight: 100–160 kg | home: savannas of Africa | food: grasses | enemies: lions, hyenas, wild dogs | status: LC | speed: up to about 70 km/h
+Tortoise | size: from 10 cm to 1.5 m shell, depending on species | home: Africa, Asia, Europe, the Americas | food: grasses, leaves, fruit | enemies: birds, foxes, rats (young) | population: about 50 species, many threatened | life: often over 50 years
+Toucan | size: 29–63 cm long | home: rainforests of Central and South America | food: fruit, insects, eggs | enemies: hawks, snakes, wild cats | population: about 40 species
+Tree Frog | size: 1–14 cm long | home: worldwide except Antarctica | food: insects | enemies: snakes, birds | population: about 1,000 species; the European tree frog is the only one in Germany
+Tree Kangaroo | size: 48–77 cm long (body) | weight: 7–15 kg | home: rainforests of New Guinea and north-east Australia | food: leaves, fruit | enemies: pythons, humans | population: about 14 species, most threatened
+Tree Pangolin | size: 33–43 cm long (body) plus a long tail | weight: 1.6–3 kg | home: rainforests of West and Central Africa | food: ants, termites | enemies: leopards, humans (poaching) | status: EN
+Trumpeter Swan | size: 1.4–1.65 m long, wings up to 3 m wide | weight: 7–14 kg | home: North America | food: water plants | population: about 63,000 (only about 70 in the USA outside Alaska in 1935) | status: LC
+Tuatara | size: up to 80 cm long | weight: up to 1.3 kg | home: small islands of New Zealand | food: insects, eggs, small lizards | enemies: rats (introduced) | status: LC | life: over 100 years
+Tufted Puffin | size: 36–41 cm long | weight: 0.6–0.9 kg | home: North Pacific | food: fish, squid | enemies: bald eagles, foxes | status: LC
+Tuna | size: 50 cm–3 m long, depending on species | weight: up to about 680 kg | home: oceans worldwide | food: fish, squid | enemies: orcas, sharks, humans | population: 15 species
+Turaco | size: 40–75 cm long | home: forests and savannas of Africa | food: fruit, leaves | enemies: birds of prey, snakes | population: about 23 species
+Turkey Vulture | size: 62–81 cm long, wings up to 1.8 m wide | weight: 0.8–2.3 kg | home: the Americas | food: carrion | status: LC
+Turtle Dove | size: 25–28 cm long | weight: 100–180 g | home: Europe and Asia; winters in Africa | food: seeds | enemies: falcons, hunters | status: VU
+Uakari | size: 36–57 cm long (body) | weight: 2.3–3.5 kg | home: flooded forests of the Amazon | food: seeds, fruit | enemies: harpy eagles, humans | status: VU (bald uakari)
+Urial | size: 80–90 cm tall at the shoulder | weight: 36–87 kg | home: mountains of Central and South Asia | food: grasses | enemies: wolves, leopards, snow leopards | status: VU
+Vampire Bat | size: 7–9 cm long | weight: 20–40 g | home: Mexico to Argentina | food: blood of mammals and birds – about 20 ml a night | enemies: owls, hawks, snakes | status: LC
+Vervet Monkey | size: 40–55 cm long (body) | weight: 3–8 kg | home: savannas of eastern and southern Africa | food: fruit, leaves, insects | enemies: leopards, eagles, pythons | status: LC
+Vicuna | size: 75–85 cm tall at the shoulder | weight: 35–65 kg | home: high Andes of Peru, Bolivia, Argentina, Chile | food: grasses | enemies: pumas, foxes | population: about 450,000 (only about 6,000 in 1960s) | status: LC
+Vinegaroon | size: 4–8 cm long (body) | home: south of the USA, Mexico | food: insects, worms, slugs | enemies: birds, mammals
+Viper | size: adder 50–80 cm long | home: Europe and northern Asia | food: mice, lizards, frogs | enemies: birds of prey, hedgehogs, badgers | status: LC
+Vulture | size: 60 cm–1.2 m long, wings up to 3 m wide | home: every continent except Australia and Antarctica | food: carrion | enemies: poison (illegal baits, the drug diclofenac) | population: 23 species, many endangered
+Wagtail | size: white wagtail 16.5–19 cm long | weight: about 25 g | home: Europe, Asia, North Africa | food: insects | enemies: sparrowhawks, cats | status: LC
+Wallaby | size: 45–105 cm long (body) | weight: 2–24 kg | home: Australia and New Guinea | food: grasses, leaves | enemies: dingoes, foxes, eagles | population: about 30 species
+Walleye | size: usually 40–80 cm long | weight: up to about 9 kg | home: lakes and rivers of Canada and the northern USA | food: fish | enemies: pike, birds, humans | status: LC
+Walrus | size: 2.2–3.6 m long | weight: males 800–1,700 kg | home: Arctic Ocean | food: clams, worms, snails – thousands per meal | enemies: polar bears, orcas | population: about 225,000 | status: VU
+Wandering Albatross | size: 1.07–1.35 m long, wings 2.5–3.5 m wide | weight: 6–12 kg | home: Southern Ocean | food: squid, fish | enemies: fishing lines, mice on islands (chicks) | population: about 20,000 adults | status: VU | life: over 50 years
+Warthog | size: 0.9–1.5 m long (body) | weight: 50–150 kg | home: savannas south of the Sahara | food: grasses, roots | enemies: lions, leopards, cheetahs, hyenas | status: LC | speed: up to about 48 km/h
+Water Buffalo | size: 1.5–1.9 m tall at the shoulder | weight: 300–1,200 kg | home: South and South-East Asia | food: grasses, water plants | enemies: tigers, crocodiles | population: about 200 million domestic | status: EN (wild water buffalo)
+Water Vole | size: 14–22 cm long (body) | weight: 150–300 g | home: rivers and ditches of Europe and Asia | food: grasses, water plants | enemies: American minks, otters, herons, owls | status: LC
+Waxwing | size: 18–21 cm long | weight: 50–70 g | home: northern forests of Europe, Asia and North America | food: berries, insects | enemies: hawks, falcons | status: LC
+Weasel | size: 11–26 cm long (body) | weight: 25–250 g | home: Europe, Asia, North America, North Africa | food: voles, mice | enemies: foxes, owls, birds of prey | status: LC
+Weaver Bird | size: 8–26 cm long | home: Africa and Asia | food: seeds, insects | enemies: snakes, birds of prey | population: about 115 species
+Weddell Seal | size: 2.5–3.5 m long | weight: 400–600 kg | home: Antarctic sea ice | food: fish, squid | enemies: orcas, leopard seals (pups) | population: about 800,000 | status: LC | dives: up to about 600 m deep
+Whale Shark | size: usually 12 m, up to about 18 m long | weight: up to about 20 tonnes or more | home: tropical and warm oceans | food: plankton, small fish | enemies: orcas, humans | status: EN | life: maybe 80–130 years
+Wheatear | size: 14.5–15.5 cm long | weight: 17–30 g | home: breeds from Alaska and Canada to Europe and Asia; winters in Africa | food: insects, spiders | status: LC
+Whinchat | size: 12–14 cm long | weight: 16–24 g | home: meadows of Europe and western Asia; winters in Africa | food: insects | status: LC (strongly declining in Germany)
+White Rhino | size: 1.5–1.8 m tall at the shoulder | weight: 1.6–3.6 tonnes | home: savannas of southern Africa | food: grasses | enemies: humans (poaching) | population: about 15,700 (southern white rhino); only 2 northern white rhinos left | status: NT
+White Stork | size: 1–1.15 m tall | weight: 2.3–4.5 kg | home: Europe; winters in Africa | food: frogs, mice, insects | population: about 11,000 breeding pairs in Germany | status: LC
+White-Tailed Eagle | size: 70–92 cm long, wings 1.9–2.4 m wide | weight: 3–7 kg | home: northern Europe and Asia | food: fish, water birds, carrion | population: about 1,000 pairs in Germany | status: LC
+Whooper Swan | size: 1.4–1.65 m long | weight: 8–12 kg | home: breeds in Iceland, Scandinavia and Siberia | food: water plants, grain | enemies: foxes (cygnets) | status: LC
+Wild Boar | size: 90 cm–1.8 m long | weight: 50–200 kg | home: Europe, Asia, North Africa; introduced elsewhere | food: roots, acorns, worms, almost anything | enemies: wolves, lynx (piglets) | status: LC | speed: up to about 40 km/h
+Wild Horse | size: 1.3–1.6 m tall at the shoulder | weight: 300–500 kg | home: wild-living horses on every continent except Antarctica | food: grasses | enemies: wolves, pumas | population: mustangs in the USA about 80,000
+Wildcat | size: 45–80 cm long (body) | weight: 2–8 kg | home: forests of Europe, Asia, Africa | food: mice, voles, rabbits | enemies: lynx, foxes, eagle owls | population: about 6,000–8,000 in Germany | status: LC
+Wildebeest | size: 1.2–1.5 m tall at the shoulder | weight: 150–290 kg | home: savannas of eastern and southern Africa | food: short grasses | enemies: lions, hyenas, crocodiles | population: about 1.5 million | status: LC | speed: up to about 80 km/h
+Willow Warbler | size: 11–12.5 cm long | weight: 7–15 g | home: Europe and northern Asia; winters in Africa | food: small insects | status: LC
+Wolf | size: 1–1.6 m long (body) | weight: 25–60 kg | home: North America, Europe, Asia | food: deer, wild boar, elk | population: about 200,000–250,000 | status: LC | speed: up to about 60 km/h
+Wolf Spider | size: 1 mm to 3.5 cm long | home: worldwide | food: insects | enemies: birds, wasps | population: about 2,400 species
+Wolverine | size: 65–105 cm long (body) | weight: 9–25 kg | home: northern forests and tundra of Europe, Asia and North America | food: carrion, rodents, reindeer | enemies: wolves, bears | status: LC
+Wombat | size: 70 cm–1.3 m long | weight: 20–35 kg | home: Australia | food: grasses, roots | enemies: dingoes, Tasmanian devils | population: 3 species | speed: up to about 40 km/h
+Wood Duck | size: 47–54 cm long | weight: 450–880 g | home: North America | food: seeds, fruit, insects | enemies: raccoons, snakes, hawks | status: LC
+Wood Frog | size: 3.5–7 cm long | home: forests of North America, up to Alaska | food: insects, worms | enemies: snakes, birds, raccoons | status: LC
+Wood Mouse | size: 8–11 cm long (body) | weight: 13–27 g | home: Europe and North Africa | food: seeds, nuts, insects | enemies: owls, weasels, foxes, cats | status: LC
+Woodlouse | size: up to 2 cm long | home: damp places worldwide | food: rotting plants | enemies: spiders, centipedes, toads, shrews | population: about 3,700 species of land woodlice
+Woodpecker | size: 7–50 cm long | home: worldwide except Australia, New Zealand, Madagascar and the poles | food: insects, larvae, seeds, tree sap | enemies: hawks, martens, snakes | population: about 240 species; 9 in Germany
+Wren | size: 9–10.5 cm long | weight: 8–13 g | home: Europe, Asia, North Africa | food: insects, spiders | enemies: cats, sparrowhawks, cold winters | status: LC
+Wrybill | size: about 20 cm long | weight: 50–60 g | home: braided rivers of New Zealand's South Island | food: insect larvae | enemies: stoats, cats, gulls | population: about 4,500–5,000 | status: VU
+Yak | size: up to 2 m tall at the shoulder (wild yak) | weight: wild males up to 1 tonne | home: Tibetan Plateau and Himalayas | food: grasses, mosses, lichens | enemies: wolves, snow leopards | population: about 10,000 wild yaks; about 14 million domestic | status: VU (wild yak)
+Yellow Tang | size: up to about 20 cm long | home: reefs around Hawaii and the Pacific | food: algae | enemies: larger fish, octopuses | status: LC | life: over 40 years
+Yellowhammer | size: 16–17 cm long | weight: 24–33 g | home: Europe and western Asia | food: seeds, insects | enemies: sparrowhawks, cats, magpies | status: LC
+Zebra | size: 1.1–1.6 m tall at the shoulder | weight: 175–450 kg | home: eastern and southern Africa | food: grasses | enemies: lions, hyenas, crocodiles | population: 3 species | speed: up to about 65 km/h
+Zebra Finch | size: about 10 cm long | weight: 12 g | home: dry inland Australia | food: grass seeds | enemies: snakes, birds of prey | status: LC
+Zebu | size: about 1.2–1.5 m tall at the shoulder | weight: 250–600 kg | home: India, Africa, South America (domestic) | food: grasses, hay | status: domestic | life: 20 years and more
+Zorilla | size: 28–38 cm long (body) | weight: 0.4–1.4 kg | home: dry savannas of Africa south of the Sahara | food: insects, rodents, eggs | enemies: eagle owls, larger predators | status: LC
+Aurochs | size: bulls up to about 1.8 m tall at the shoulder | weight: up to about 1,000 kg | home: forests and grasslands of Europe, Asia and North Africa | food: grass, leaves, acorns | enemies: wolves, humans | population: 0 – extinct since 1627 | status: EX
+Broad-billed Parrot | size: about 55–65 cm long | home: Mauritius | food: probably hard nuts and seeds | enemies: humans, introduced rats and monkeys | population: 0 – extinct since about 1680 | status: EX
+Dodo | size: about 1 m tall | weight: probably 10–18 kg | home: Mauritius (Indian Ocean) | food: fruit, seeds, nuts | enemies: sailors, introduced rats, pigs, monkeys, dogs | population: 0 – extinct since about 1681 | status: EX
+Red Rail | size: about 35–40 cm long | home: Mauritius | food: probably insects, snails, eggs | enemies: humans, cats, rats | population: 0 – extinct since about 1693 | status: EX
+Reunion Ibis | size: about 65 cm long | home: Réunion (Indian Ocean) | food: probably worms, insects, small animals | enemies: humans, cats | population: 0 – extinct since the early 1700s | status: EX
+Steller's Sea Cow | size: up to 8–9 m long | weight: about 8–10 tonnes | home: Commander Islands in the Bering Sea | food: kelp (seaweed) | enemies: fur hunters | population: 0 – extinct since 1768 | status: EX
+Sardinian Pika | size: about 20 cm long | home: Sardinia, Corsica and nearby islands | food: grasses | enemies: introduced rats, foxes, dogs | population: 0 – extinct since about 1774 | status: EX
+Rodrigues Solitaire | size: males up to about 90 cm tall | weight: males up to about 28 kg | home: Rodrigues island (Indian Ocean) | food: fruit, seeds | enemies: humans, cats | population: 0 – extinct since about 1778 | status: EX
+Bluebuck | size: about 1–1.2 m tall at the shoulder | weight: about 160 kg | home: south-west Cape region of South Africa | food: grasses | enemies: European settlers | population: 0 – extinct since about 1800 | status: EX
+King Island Emu | size: about 87 cm tall | home: King Island (between Australia and Tasmania) | food: berries, grass, seaweed | enemies: seal hunters, dogs, fire | population: 0 – extinct since about 1805 | status: EX
+Kangaroo Island Emu | size: smaller than the mainland emu | home: Kangaroo Island, South Australia | food: plants, fruit, insects | enemies: hunters, fires | population: 0 – extinct since about 1827 | status: EX
+Mascarene Parrot | size: about 35 cm long | home: Réunion (and maybe Mauritius) | food: probably seeds, fruit | enemies: humans, forest loss | population: 0 – extinct since about 1834 | status: EX
+Lord Howe Swamphen | size: about 55 cm long | home: Lord Howe Island (Australia) | food: probably plants, small animals | enemies: sailors (hunting) | population: 0 – extinct since the 1830s | status: EX
+Oahu Oo | size: about 30 cm long | home: forests of Oahu, Hawaii | food: nectar, insects | enemies: forest loss, mosquitoes with bird malaria | population: 0 – extinct since the 1830s | status: EX
+Great Auk | size: about 75–85 cm tall | weight: about 5 kg | home: North Atlantic: Canada, Greenland, Iceland, Scotland, Norway | food: fish | enemies: humans (feathers, meat, eggs, collectors) | population: 0 – extinct since 1844 | status: EX
+Norfolk Kaka | size: about 38 cm long | home: Norfolk Island and Phillip Island (Australia) | food: probably fruit, nectar, sap | enemies: humans (food and pet trade) | population: 0 – extinct since about 1851 | status: EX
+Spectacled Cormorant | size: about 1 m long | weight: about 6 kg | home: Commander Islands (Bering Sea) | food: fish | enemies: hunters and fur traders | population: 0 – extinct since about 1852 | status: EX
+Cape Lion | size: like other lions, males about 2.5–3 m with tail | home: South Africa (Cape region) | food: antelopes, zebras, quaggas | enemies: settlers and hunters | population: 0 – gone since about 1858 (a population of the lion) | status: no longer exists
+Kioea | size: about 33 cm long | home: Hawaii (Big Island) | food: nectar, insects | enemies: forest loss | population: 0 – extinct since about 1859 | status: EX
+Cuban Macaw | size: about 45–50 cm long | home: Cuba and the Isla de la Juventud | food: fruit, seeds, nuts | enemies: hunters, pet trade, forest loss, hurricanes | population: 0 – extinct since the 1860s | status: EX
+Atlas Bear | size: probably a bit smaller than a European brown bear | home: Atlas Mountains of North Africa | food: roots, nuts, acorns, carrion | enemies: Roman arenas, hunters | population: 0 – gone since the late 1800s (a population of the brown bear) | status: no longer exists
+Broad-faced Potoroo | size: about 25 cm long (body) | home: south-western Australia | food: probably fungi, roots, insects | enemies: foxes, cats, farming | population: 0 – extinct since about 1875 | status: EX
+Falkland Islands Wolf | size: about 90 cm long (body) | weight: about 14 kg | home: Falkland Islands | food: penguins, geese, seals | enemies: settlers (to protect sheep) | population: 0 – extinct since 1876 | status: EX
+Eastern Elk | size: like other elk, about 1.5 m tall at the shoulder | home: eastern USA and Canada | food: grasses, leaves, bark | enemies: hunters, farming | population: 0 – gone since 1877 (a population of the elk) | status: no longer exists
+Labrador Duck | size: about 50 cm long | weight: about 1 kg | home: coasts of north-eastern North America | food: probably mussels, snails | enemies: hunters, collectors | population: 0 – extinct since 1878 | status: EX
+Quagga | size: about 1.25–1.35 m tall at the shoulder | weight: about 250–300 kg | home: Karoo, South Africa | food: grasses | enemies: Boer settlers (hunting) | population: 0 – the last one died in 1883 (a kind of plains zebra) | status: EX
+Eastern Hare-Wallaby | size: about 45–50 cm long (body) | weight: about 2.5 kg | home: south-eastern Australia | food: grasses | enemies: cats, foxes, sheep and cattle farming | population: 0 – extinct since about 1890 | status: EX
+Portuguese Ibex | size: like other Iberian ibex, about 75 cm tall | home: mountains of northern Portugal and Galicia (Spain) | food: grasses, herbs | enemies: hunters | population: 0 – extinct since 1892 | status: EX
+Hawaiian Rail | size: about 13–14 cm long | home: Hawaii (Big Island) | food: insects, seeds | enemies: rats, cats, mongooses | population: 0 – extinct since the 1890s | status: EX
+Sea Mink | size: about 80 cm long with tail – much bigger than other minks | home: coasts of New England and eastern Canada | food: fish, crabs | enemies: fur hunters | population: 0 – extinct since about 1894 | status: EX
+Stephens Island Wren | size: about 10 cm long | weight: about 20 g | home: Stephens Island, New Zealand | food: insects | enemies: cats brought by the lighthouse staff | population: 0 – extinct since about 1895 | status: EX
+Guadalupe Caracara | size: about 50–60 cm long | home: Guadalupe Island, Mexico | food: carrion, small animals | enemies: goat farmers (shooting and poison), collectors | population: 0 – extinct since about 1900 | status: EX
+Rocky Mountain Locust | size: about 3 cm long | home: prairies of western North America | food: crops and grasses | enemies: farming destroyed its breeding grounds | population: 0 – last seen alive in 1902 | status: EX
+Christmas Island Rat | size: about 20–25 cm long (body) | home: Christmas Island (Indian Ocean) | food: plants, fruit | enemies: diseases from introduced black rats | population: 0 – extinct since about 1903 | status: EX
+Bishop's Oo | size: about 29 cm long | home: forests of Molokai, Hawaii | food: nectar | enemies: forest loss, rats, disease | population: 0 – extinct since about 1904 | status: EX
+Japanese Wolf | size: about 1 m long (body) – the smallest wolf | home: Honshu, Shikoku and Kyushu, Japan | food: deer, wild boar | enemies: rabies, hunting | population: 0 – extinct since 1905 | status: EX
+Huia | size: about 45 cm long | home: forests of the North Island of New Zealand | food: insect larvae in wood | enemies: feather hunters, forest loss | population: 0 – extinct since about 1907 | status: EX
+Black Mamo | size: about 20 cm long | home: forests of Molokai, Hawaii | food: nectar | enemies: cattle and deer destroying the forest, rats | population: 0 – extinct since about 1907 | status: EX
+Tarpan | size: about 1.3 m tall at the shoulder | home: steppes and forests of Europe | food: grasses | enemies: hunters, farmers | population: 0 – the last one died in about 1909 | status: EX
+Newfoundland Wolf | size: like other grey wolves, about 1.5 m long | home: Newfoundland, Canada | food: caribou | enemies: hunters (paid per wolf) | population: 0 – extinct since 1911 | status: no longer exists (a kind of grey wolf)
+Passenger Pigeon | size: about 40 cm long | weight: about 300 g | home: forests of eastern North America | food: acorns, beechnuts, chestnuts | enemies: humans (mass hunting), forest loss | population: once about 3–5 billion; 0 since 1914 | status: EX
+Laughing Owl | size: about 35–40 cm long | home: New Zealand | food: insects, lizards, birds, rats | enemies: stoats, cats, rats | population: 0 – extinct since about 1914 | status: EX
+Carolina Parakeet | size: about 30 cm long | home: eastern USA | food: seeds, especially cocklebur | enemies: farmers, hunters, forest loss, maybe disease | population: 0 – the last one died in 1918 | status: EX
+Bubal Hartebeest | size: about 1.1–1.3 m tall at the shoulder | home: North Africa (Morocco to Egypt) | food: grasses | enemies: hunters | population: 0 – extinct since about 1923 | status: EX
+California Grizzly Bear | size: up to about 2.5 m long | weight: males up to about 500 kg or more | home: California | food: plants, acorns, salmon, carrion | enemies: settlers and hunters | population: 0 – last seen in 1924 | status: no longer exists (a population of the brown bear)
+Kenai Peninsula Wolf | size: one of the largest wolves, about 1.8 m long with tail | home: Kenai Peninsula, Alaska | food: moose | enemies: poison and hunting | population: 0 – gone since about 1925 | status: no longer exists
+Paradise Parrot | size: about 27 cm long | home: Queensland and New South Wales, Australia | food: grass seeds | enemies: cats, rats, farming, drought | population: 0 – last confirmed sighting in 1927 | status: EX
+Syrian Onager | size: about 1 m tall at the shoulder – the smallest wild ass | home: Syria, Iraq, Jordan, Turkey | food: grasses | enemies: hunters, war | population: 0 – the last one died in 1927 | status: EX
+Heath Hen | size: about 43 cm long | home: north-eastern USA; finally only Martha's Vineyard | food: seeds, berries, insects | enemies: hunters, fires, disease | population: 0 – the last one died in 1932 | status: EX
+Desert Rat-Kangaroo | size: about 25–28 cm long (body) | weight: about 0.6–1 kg | home: deserts of central Australia | food: plants | enemies: foxes, cats | population: 0 – not seen since about 1935 | status: EX
+Thylacine | size: about 1–1.3 m long (body) | weight: 15–30 kg | home: Tasmania (earlier also mainland Australia) | food: kangaroos, wallabies, birds | enemies: hunters (paid per head), dogs, disease | population: 0 – the last known one died in 1936 | status: EX
+Schomburgk's Deer | size: about 1 m tall at the shoulder | weight: about 100–120 kg | home: swampy plains of central Thailand | food: grasses, plants | enemies: hunters, rice farming | population: 0 – extinct since 1938 | status: EX
+Bali Tiger | size: the smallest tiger, about 2–2.3 m long with tail | weight: males about 90–100 kg | home: Bali, Indonesia | food: deer, wild pigs | enemies: hunters | population: 0 – gone since the late 1930s | status: EX
+Xerces Blue | size: wings about 2.5–3 cm wide | home: sand dunes of San Francisco | food: deerweed and lupine plants | enemies: city building | population: 0 – last seen in the early 1940s | status: EX
+Toolache Wallaby | size: about 80 cm long (body) | home: south-east South Australia and western Victoria | food: grasses | enemies: fur hunters, foxes, farming | population: 0 – extinct since about 1943 | status: EX
+Laysan Rail | size: about 15 cm long | home: Laysan Island, Hawaii | food: insects, seeds, eggs | enemies: rabbits (destroyed plants), rats | population: 0 – extinct since 1944 | status: EX
+Wake Island Rail | size: about 22 cm long | home: Wake Island (Pacific) | food: insects, snails | enemies: hungry soldiers in World War II | population: 0 – extinct since 1945 | status: EX
+Caribbean Monk Seal | size: about 2–2.4 m long | weight: about 130–270 kg | home: Caribbean Sea, Gulf of Mexico | food: fish, eels | enemies: hunters (oil, meat) | population: 0 – last seen in 1952, declared extinct in 2008 | status: EX
+Mexican Grizzly Bear | size: about 1.8 m long | weight: about 300 kg | home: northern Mexico and south-western USA | food: plants, insects, carrion | enemies: farmers | population: 0 – gone since the 1960s | status: no longer exists (a population of the brown bear)
+Arabian Ostrich | size: smaller than the African ostrich | home: Arabian Peninsula, Syria, Iraq | food: plants, seeds | enemies: hunters with cars and guns | population: 0 – extinct since about 1966 | status: EX
+Caspian Tiger | size: up to about 2.7 m long with tail | home: from Turkey to Central Asia | food: wild boar, deer | enemies: hunters, soldiers, farming | population: 0 – gone since the 1970s | status: EX
+Japanese Sea Lion | size: males up to 2.5 m long | weight: males up to about 560 kg | home: Sea of Japan | food: fish, squid | enemies: hunters, circuses | population: 0 – last seen in the 1970s | status: EX
+Javan Tiger | size: about 2.5 m long with tail | weight: males about 100–140 kg | home: Java, Indonesia | food: deer, wild pigs | enemies: forest loss, hunters | population: 0 – last confirmed in the 1970s | status: EX
+Tecopa Pupfish | size: about 4 cm long | home: hot springs near Tecopa, California | food: algae, small insects | enemies: people changing the springs for bathhouses | population: 0 – extinct since about 1981 | status: EX
+Kauai Oo | size: about 20 cm long | home: forests of Kauai, Hawaii | food: nectar, insects | enemies: mosquitoes with bird malaria, rats, hurricanes | population: 0 – last heard in 1987 | status: EX
+Golden Toad | size: about 5 cm long | home: one small cloud forest in Monteverde, Costa Rica | food: insects | enemies: chytrid fungus, climate change | population: 0 – last seen in 1989 | status: EX
+Atitlan Grebe | size: about 46–50 cm long | home: Lake Atitlán, Guatemala | food: crabs, fish | enemies: introduced bass, reed cutting | population: 0 – extinct since about 1989 | status: EX
+Pyrenean Ibex | size: about 70–80 cm tall at the shoulder | home: Pyrenees (Spain and France) | food: grasses, herbs | enemies: hunters | population: 0 – the last one died in 2000; a clone lived only minutes in 2003 | status: EX
+Po'ouli | size: about 14 cm long | home: rainforest on the slopes of Haleakala, Maui (Hawaii) | food: snails, insects | enemies: rats, cats, mosquitoes with disease | population: 0 – the last one died in 2004 | status: EX (declared extinct by the USA in 2023)
+Baiji | size: about 2–2.5 m long | weight: up to about 230 kg | home: Yangtze river, China | food: fish | enemies: boats, fishing nets, dams, pollution | population: 0 – declared functionally extinct in 2006 | status: CR (possibly extinct)
+Alaotra Grebe | size: about 25 cm long | home: Lake Alaotra, Madagascar | food: small fish | enemies: fishing nets, introduced fish | population: 0 – declared extinct in 2010 | status: EX
+West African Black Rhino | size: about 1.5 m tall at the shoulder | weight: about 1–1.4 tonnes | home: savannas of Cameroon (earlier West and Central Africa) | food: leaves, bushes | enemies: poachers | population: 0 – declared extinct in 2011 | status: EX (a kind of black rhino)
+Pinta Island Tortoise | size: shell about 1 m long | weight: Lonesome George weighed about 90 kg | home: Pinta Island, Galapagos | food: grasses, cactus | enemies: sailors, introduced goats (ate the plants) | population: 0 – the last one died in 2012 | status: EX
+Formosan Clouded Leopard | size: about 1 m long (body) | home: forests of Taiwan | food: monkeys, deer, birds | enemies: hunters, forest loss | population: 0 – declared extinct in 2013 (some people still report sightings) | status: EX (a kind of clouded leopard)
+Bramble Cay Melomys | size: about 15 cm long (body) | weight: about 80 g | home: Bramble Cay, a tiny island in the Torres Strait (Australia) | food: plants | enemies: rising sea levels and storm floods | population: 0 – declared extinct in 2016 | status: EX

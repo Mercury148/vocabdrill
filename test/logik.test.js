@@ -40,3 +40,16 @@ test("Streak über Schultage, Wochenende unterbricht nicht", () => {
   spiel.gutschreiben(s, 25, new Date("2026-12-16T10:00:00"));
   assert.equal(s.streak.tage, 1);
 });
+
+test("Jedes Tier hat einen Fakt und einen Steckbrief", () => {
+  const { erstelleInhalte } = require("../server/inhalte.js");
+  const i = erstelleInhalte(require("node:path").join(__dirname, "..", "inhalte"), { daten: { eigeneVokabeln: [] } });
+  const ohneFakt = i.tiere.filter(t => !i.fakt(t.name)).map(t => t.name);
+  const ohneStats = i.tiere.filter(t => !i.stats.get(t.name.toLowerCase())).map(t => t.name);
+  assert.deepEqual(ohneFakt, []);
+  assert.deepEqual(ohneStats, []);
+  assert.equal(new Set(i.tiere.map(t => t.name.toLowerCase())).size, i.tiere.length);   // jeder Name nur einmal
+  const oryx = i.stats.get("arabian oryx").find(x => x.id === "status");
+  assert.equal(oryx.wert, "Vulnerable (was Extinct in the Wild in 1972)");
+  assert.ok(oryx.gefaehrdet);
+});

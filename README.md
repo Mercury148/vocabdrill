@@ -13,7 +13,8 @@ im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner 
   Powerups, Wochenlimit für Kampfpunkte (fair für alle, Fleiß lohnt sich trotzdem).
 - **Tiernamen statt echter Namen:** SuS wählen eines von über 800 Tieren der letzten 500 Jahre (jedes nur einmal),
   bekommen einen Code zum Wiederanmelden.
-- **Ladebildschirm** bei jedem Einloggen mit einem (Not-so-)Fun-Fact zum eigenen Tier – auf Englisch.
+- **Ladebildschirm** bei jedem Einloggen mit einem (Not-so-)Fun-Fact zum eigenen Tier und einem zufälligen Wert aus seinem
+  Steckbrief (Größe, Lebensraum, Nahrung, Fressfeinde, Bestand, Gefährdung …) – auf Englisch.
 - **Saisons = Schulhalbjahre:** Das Programm teilt alle SuS in **3 Teams** und **Gruppen bis 5** ein (ausgeglichen).
 - **PvP – Sektoren:** Die Teams erobern Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen geht nur
   durch Lernen in diesem Wortfeld.

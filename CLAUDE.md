@@ -63,8 +63,11 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
   Gruppennamen vergibt das Programm (`TEAMS`, `GRIECHISCH` in `server/saison.js`).
 - **Ladebildschirm:** Bei jedem Einloggen (jedem Öffnen der App) erscheint ein Fakt zum eigenen Tier, mindestens 3 Sekunden,
   dann antippen. Fakten in `inhalte/tierfakten.txt` (englisch, einfaches B1-Englisch; bei ausgestorbenen Arten auch
-  „not-so-fun facts“, wie sie verschwunden sind). **Jedes Tier in `tiere.txt` braucht einen Fakt**, und Fakten nur
-  aufnehmen, wenn sie stimmen.
+  „not-so-fun facts“, wie sie verschwunden sind). Darunter steht ein **zufällig gezogener Steckbrief-Wert** aus
+  `inhalte/tierstats.txt` (Größe, Gewicht, Lebensraum, Nahrung, Fressfeinde, Bestand, Rote-Liste-Status, Lebensdauer,
+  Tempo …; englisch). **Jedes Tier in `tiere.txt` braucht einen Fakt und einen Steckbrief** (Test prüft das). Nur Werte
+  aufnehmen, die stimmen – lieber gerundet und als Spanne, Unsicheres weglassen. Bestände/Status gelegentlich mit der
+  IUCN Red List abgleichen.
 - Zum Wiederanmelden an einem anderen Gerät vergibt das Programm einen **4-stelligen Code**; die Lehrkraft sieht ihn
   und kann einen neuen vergeben.
 - **Gruppen und Teams werden zugeteilt, nicht gewählt** (siehe „Saisons, Teams, Rollen“).

@@ -51,6 +51,27 @@ function ladeFakten(datei) {
   return fakten;
 }
 
+// Steckbriefe: Name | schlüssel: wert | … (echte Werte, englisch) – für den Ladebildschirm wird zufällig einer gezogen
+const STAT_NAMEN = { size: "Size", weight: "Weight", home: "Lives in", food: "Eats", enemies: "Enemies", population: "Population",
+  status: "Red List status", life: "Lifespan", speed: "Top speed", dives: "Dives", quills: "Quills", nest: "Nest", produces: "Makes" };
+const ROTE_LISTE = { LC: "Least Concern", NT: "Near Threatened", VU: "Vulnerable", EN: "Endangered", CR: "Critically Endangered",
+  EW: "Extinct in the Wild", EX: "Extinct", DD: "Data Deficient" };
+function ladeStats(datei) {
+  const stats = new Map();
+  if (!fs.existsSync(datei)) return stats;
+  for (const z of zeilen(datei)) {
+    if (!z || z.startsWith("#")) continue;
+    const [name, ...rest] = teile(z);
+    const liste = rest.map(x => { const i = x.indexOf(":"); return i > 0 ? { id: x.slice(0, i).trim(), wert: x.slice(i + 1).trim() } : null; })
+      .filter(x => x && x.wert)
+      .map(x => x.id === "status" && /^domestic/.test(x.wert) ? { id: "status", name: "Status", wert: "domestic animal – kept and bred by people", gefaehrdet: false }
+        : ({ id: x.id, name: STAT_NAMEN[x.id] || x.id, wert: x.id === "status" ? x.wert.replace(/\b(LC|NT|VU|EN|CR|EW|EX|DD)\b/g, c => ROTE_LISTE[c]) : x.wert,
+        gefaehrdet: x.id === "status" && /\b(VU|EN|CR|EW)\b/.test(x.wert) }));
+    if (name && liste.length) stats.set(name.toLowerCase(), liste);
+  }
+  return stats;
+}
+
 function ladeTiere(datei) {
   const tiere = [];
   for (const z of zeilen(datei)) {
@@ -133,6 +154,8 @@ function erstelleInhalte(ordner, speicher) {
   const tiere = ladeTiere(path.join(ordner, "tiere.txt"));
   const fakten = ladeFakten(path.join(ordner, "tierfakten.txt"));
   const fakt = name => fakten.get(String(name).toLowerCase()) || "";
+  const stats = ladeStats(path.join(ordner, "tierstats.txt"));
+  const zufallsStat = name => { const l = stats.get(String(name).toLowerCase()); return l ? l[Math.floor(Math.random() * l.length)] : null; };
   const grammatik = JSON.parse(fs.readFileSync(path.join(ordner, "grammatik.json"), "utf8"));
   // Importierte Vokabeln der Lehrkraft (Access 5) zuerst, dann der Startwortschatz – außer die Lehrkraft hat ihn abgeschaltet
   const vokabeln = () => {
@@ -140,7 +163,7 @@ function erstelleInhalte(ordner, speicher) {
     return speicher.daten.ohneStartwortschatz && eigene.length ? eigene : [...eigene, ...start];
   };
   const themen = () => [...new Set(vokabeln().map(w => w.thema))];
-  return { vokabeln, themen, falseFriends: ff.falsch, echtePaare: ff.echt, tiere, grammatik, startAnzahl: start.length, fakt, fakten };
+  return { vokabeln, themen, falseFriends: ff.falsch, echtePaare: ff.echt, tiere, grammatik, startAnzahl: start.length, fakt, fakten, stats, zufallsStat };
 }
 
 module.exports = { erstelleInhalte, pruefe, varianten, glatt, abstand };

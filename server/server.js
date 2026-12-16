@@ -160,7 +160,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     const tier = inhalte.tiere.find(x => x.name === s.name) || { name: s.name };
     return { ...spiel.profil(s), team: t ? { name: t.name, farbe: t.farbe } : null, gruppeName: g ? g.name : "",
       rolle: saison.rolleVon(s), deko: saison.deko(s), erfolgeAnzahl: (s.erfolge || []).length,
-      tier: { name: tier.name, ausgestorben: tier.ausgestorben || null, fakt: inhalte.fakt(tier.name) },
+      tier: { name: tier.name, ausgestorben: tier.ausgestorben || null, fakt: inhalte.fakt(tier.name), stat: inhalte.zufallsStat(tier.name) },
       saison: { titel: d.saison.titel, ende: d.saison.ende } };
   }
   const mitDeko = liste => liste.map(e => { const s = Object.values(d.sus).find(x => x.name === e.name); return { ...e, deko: saison.deko(s) }; });
