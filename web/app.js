@@ -1,4 +1,4 @@
-/* VocabDrill – App für die SuS (läuft im Browser, alle Daten kommen vom PC der Lehrkraft) */
+/* VocabDrill – App für die SuS (läuft im Browser, alle Daten kommen vom Rechner der Lehrkraft) */
 "use strict";
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
@@ -7,11 +7,11 @@
   const zahl = n => Number(n || 0).toLocaleString("de-DE");
   let profil = null;
 
-  /* ---------- Verbindung zum PC ---------- */
+  /* ---------- Verbindung zum Rechner ---------- */
   async function api(pfad, daten) {
     const opt = daten === undefined ? { cache: "no-store" } : { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) };
     let r;
-    try { r = await fetch(pfad, opt); } catch { throw new Error("Keine Verbindung zum PC der Lehrkraft. Bist du im richtigen WLAN?"); }
+    try { r = await fetch(pfad, opt); } catch { throw new Error("Keine Verbindung zum Rechner der Lehrkraft. Bist du im richtigen WLAN?"); }
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && j.raum === false) { location.reload(); throw new Error("Klassen-PIN abgelaufen"); }
     if (r.status === 401 && j.konto === false) { profil = null; zeigeStart(); throw new Error("abgemeldet"); }

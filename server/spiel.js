@@ -5,7 +5,7 @@
  *   XP           unbegrenzt, für Level und persönliche Bestenlisten. Wer mehr lernt, steigt höher.
  *   Kampfpunkte  pro Woche gedeckelt (abnehmender Ertrag, siehe kampfpunkte()). Nur sie zählen für Gruppen und den
  *                Gruppenkampf – so bleibt das Feld ausgeglichen, Fleiß lohnt sich aber trotzdem.
- * Woche = ISO-Kalenderwoche, Wechsel Montag 0 Uhr (Ortszeit des PCs).
+ * Woche = ISO-Kalenderwoche, Wechsel Montag 0 Uhr (Ortszeit des Rechners).
  */
 "use strict";
 const { heute } = require("./speicher.js");

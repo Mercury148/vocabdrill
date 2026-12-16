@@ -1,7 +1,11 @@
 # VocabDrill – Regeln für dieses Projekt
 
-Englisch-Lernprogramm für den Unterricht. Läuft auf dem PC der Lehrkraft; die SuS greifen im selben WLAN per Browser
-darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **PedalwErgonomie**
+Englisch-Lernprogramm für den Unterricht. Läuft auf dem Rechner der Lehrkraft; die SuS greifen im selben WLAN per Browser
+darauf zu (Tablet, Handy, Laptop).
+
+**Host-Rechner ist ein MacBook – macOS ist die Hauptplattform.** Alles muss am Mac laufen und dort zuerst geprüft werden.
+Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Windows-spezifischer Code ohne Mac-Gegenstück
+(Pfade immer mit `path.join`, Datenordner über `app.getPath("documents")`, keine Laufwerksbuchstaben, keine `.bat`). Aufbau übernommen vom Tablet-Zugang aus **PedalwErgonomie**
 (`Mercury148/pedalwergonomie`, `desktop/tablet-server.js`).
 
 ## Sprache und Schreibweise
@@ -9,7 +13,7 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 - Antworten, Oberfläche, Doku, Kommentare und Commit-Nachrichten auf **Deutsch**.
 - **Gendern mit Binnen-I** (SchülerIn, LehrerInnen, NutzerInnen) statt generischem Maskulinum. Ist der Person, der das
   Projekt gehört, persönlich sehr wichtig. Regeln und Ausnahmen: Skill `gendern` (`.claude/skills/gendern/SKILL.md`).
-- **SuS** = SchülerInnen (fester Begriff im Projekt). Wer am PC sitzt, heißt **Lehrkraft**.
+- **SuS** = SchülerInnen (fester Begriff im Projekt). Wer am Rechner sitzt, heißt **Lehrkraft**.
 - In der App werden SuS mit **du** angesprochen.
 - Lerninhalte (Vokabeln, Erklärungen, Beispielsätze, Grammatikaufgaben) sind **Englisch**, Hinweise dazu Deutsch.
 
@@ -44,7 +48,7 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 - **Klassen-PIN: 6 Ziffern, wechselt automatisch alle 24 Stunden** (gemessen ab dem letzten Wechsel) und auf Knopfdruck.
   Geräte mit der alten PIN bleiben nach einem automatischen Wechsel noch 90 Minuten drin (niemand fliegt mitten in der
   Stunde raus); „Neue PIN jetzt“ meldet sofort alle Geräte ab. Nach 5 Fehlversuchen 1 Minute Sperre pro Adresse.
-- **Lehrkraft-Ansicht (Master-Account) nur am PC selbst** (127.0.0.1) mit dem Schlüssel, den das Programm bei jedem
+- **Lehrkraft-Ansicht (Master-Account) nur am Rechner selbst** (127.0.0.1) mit dem Schlüssel, den das Programm bei jedem
   Start neu erzeugt. Nie über das Netz freigeben.
 - Cookies: `HttpOnly`, `SameSite=Strict`. Keine Daten an Dritte, keine CDNs, keine Online-Schriften – alles läuft offline
   im WLAN (Schriften liegen in `web/fonts/`).
@@ -72,7 +76,7 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 - **Combo** in einer Runde: ab 3 richtigen in Folge +10 % je weitere 3, höchstens +50 %.
 - **Powerups** werden pro Woche durch Lernen freigeschaltet (Scanner, Schild, Overdrive, Doppelzug, Präzision). Ihre
   Wirkung kommt mit dem Gruppenkampf.
-- Woche = ISO-Kalenderwoche (Montag 0 Uhr, Uhrzeit des PCs).
+- Woche = ISO-Kalenderwoche (Montag 0 Uhr, Uhrzeit des Rechners).
 - Werte für Punkte und Limits stehen nur in `server/spiel.js`. Wer sie ändert, ändert diese Liste mit.
 
 ## Gruppenkampf
@@ -81,7 +85,7 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 
 ## Daten (server/speicher.js)
 
-- Alles in `daten.json` im Datenordner (Desktop-Programm: `Dokumente\VocabDrill`). Der Datenordner liegt **nie** im
+- Alles in `daten.json` im Datenordner (Desktop-Programm: `~/Documents/VocabDrill` am Mac, `Dokumente\VocabDrill` unter Windows). Der Datenordner liegt **nie** im
   Programmordner (Updates leeren diesen).
 - Schutz wie bei der KundInnenkartei von PedalwErgonomie, **nie entfernen**: atomar speichern (`.tmp` → umbenennen),
   vorige Fassung als `daten.json.bak`, tägliche Sicherung in `sicherungen/` (14 Tage). Ist `daten.json` nicht lesbar,
@@ -90,6 +94,19 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
   Formen umwandeln, nie leeren.
 - `protokoll.txt` im Datenordner zeigt Start, PIN-Wechsel, neue Konten, Importe und Fehler.
 - Datenschutz: Es werden **keine echten Namen** gespeichert – nur Tiername, Code und Lernstand.
+
+## macOS-Besonderheiten (desktop/main.js)
+
+- **Bearbeiten-Menü nie entfernen** – ohne die Menü-Rollen gehen ⌘C/⌘V/⌘A in Eingabefeldern nicht (Vokabel-Import!).
+- Fenster schließen beendet das Programm am Mac nicht: Server läuft weiter, Klick aufs Dock-Symbol öffnet die Konsole
+  wieder; Beenden mit ⌘Q.
+- `powerSaveBlocker` („prevent-app-suspension“) hält den Mac wach, solange VocabDrill läuft. Zugeklappt schläft ein
+  MacBook trotzdem → Hinweis in der Konsole.
+- Firewall: macOS fragt „Eingehende Netzwerkverbindungen erlauben?“ → Erlauben. Hinweis steht in der Konsole.
+- Zusätzlich zur IP zeigt die Konsole die Bonjour-Adresse (`http://<rechnername>.local:8418`), die sich nicht ändert.
+- Build: DMG, universal (Intel + Apple Silicon), ab macOS 12, nur ad hoc signiert (`identity: "-"`) wie bei
+  PedalwErgonomie. Erstes Öffnen: Rechtsklick → Öffnen bzw. Systemeinstellungen → Datenschutz & Sicherheit →
+  „Dennoch öffnen“. Ein DMG lässt sich nur auf macOS bauen (GitHub-Runner `macos-latest`).
 
 ## Gestaltung
 
@@ -103,7 +120,9 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 
 - Ohne Electron starten: `node server/start.js --daten <ordner>` (gibt Adresse, PIN und Lehrkraft-Link aus).
 - Desktop-Programm: `npm ci`, dann `npm start` (unter Linux im Container: `xvfb-run -a node_modules/.bin/electron . --no-sandbox`).
+  Das gepackte Programm lässt sich im Container mit `npx electron-builder --linux dir` prüfen (gleiches `app.asar` wie am Mac).
 - Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak). Oberfläche mit Playwright prüfen, z. B.
   `devices['Galaxy Tab S4 landscape']` und `devices['Pixel 7']`.
-- **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie). Ein Build-Ablauf (GitHub Actions, Windows) ist noch
-  nicht eingerichtet.
+- **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
+  dann *Actions → Programm bauen* starten (`.github/workflows/programm-bauen.yml`; baut das Mac-DMG, Windows nur mit
+  Häkchen). Das DMG liegt danach als Download („Artifact“) am Lauf.

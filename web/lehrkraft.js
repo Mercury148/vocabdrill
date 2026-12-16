@@ -1,4 +1,4 @@
-/* VocabDrill – Lehrkraft-Konsole (nur am PC, auf dem VocabDrill läuft) */
+/* VocabDrill – Lehrkraft-Konsole (nur am Rechner, auf dem VocabDrill läuft) */
 "use strict";
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
@@ -38,11 +38,15 @@
   }
   function zeichneZugang() {
     $("#zugang-panel").innerHTML = `<span class="etikett">So kommen die SuS rein</span>
-      <p style="margin-top:10px">1. Im selben WLAN wie dieser PC im Browser öffnen:</p>
+      <p style="margin-top:10px">1. Im selben WLAN wie dieser Rechner im Browser öffnen:</p>
       ${status.adressen.length ? status.adressen.map(a => `<div class="lk-adresse">${esc(a)}</div>`).join("") : '<p class="meldung fehler">Keine Netzwerkverbindung gefunden.</p>'}
+      ${status.bonjour && status.adressen.length ? `<p class="leise" style="margin:6px 0 0">oder (iPad, iPhone, Mac, Windows): <span class="mono" style="color:var(--oliv)">${esc(status.bonjour)}</span></p>` : ""}
       <p style="margin-top:10px">2. Klassen-PIN eingeben · 3. Tier wählen (oder mit Tier + Code anmelden).</p>
       <p class="leise">${status.sus} SuS · ${status.gruppen} ${status.gruppen === 1 ? "Gruppe" : "Gruppen"} · ${status.geraeteHeute} ${status.geraeteHeute === 1 ? "Gerät" : "Geräte"} mit aktueller PIN · Woche ${esc(status.woche)}<br>
-      Fragt Windows nach der Firewall: Zugriff für <b>private Netzwerke</b> erlauben. Gäste-WLANs trennen Geräte oft voneinander – dann klappt es nicht.<br>
+      ${status.plattform === "darwin"
+        ? "Fragt macOS „Eingehende Netzwerkverbindungen erlauben?“: <b>Erlauben</b>. Bei eingeschalteter Firewall VocabDrill unter Systemeinstellungen → Netzwerk → Firewall → Optionen zulassen. Das MacBook nicht zuklappen (sonst schläft es und die SuS sind getrennt)."
+        : "Fragt Windows nach der Firewall: Zugriff für <b>private Netzwerke</b> erlauben."}
+      Gäste-WLANs trennen Geräte oft voneinander – dann klappt es nicht.<br>
       Daten: <span class="mono">${esc(status.datenordner)}</span></p>`;
   }
 

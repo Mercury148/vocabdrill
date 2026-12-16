@@ -24,7 +24,7 @@ Deutsche Texte nennen Personen nicht im generischen Maskulinum, sondern mit **Bi
 
 - **SuS** ist die feste Abkürzung für „SchülerInnen“ (Singular und Plural): „Die SuS wählen ein Tier“,
   „jede SchülerIn bekommt einen Code“.
-- **Lehrkraft** ist neutral und wird bevorzugt, wenn die Person gemeint ist, die das Programm am PC bedient
+- **Lehrkraft** ist neutral und wird bevorzugt, wenn die Person gemeint ist, die das Programm am Rechner bedient
   („Die Lehrkraft sieht den Fortschritt“).
 - Artikel und Pronomen im Singular weiblich: „die SchülerIn“, „der SchülerIn“, „wie sie lernen möchte“.
   Lieber umformulieren als „er/sie“: „wie die SchülerIn lernen möchte“.

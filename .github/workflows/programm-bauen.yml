@@ -1,0 +1,58 @@
+name: Programm bauen
+
+# Baut VocabDrill für macOS (.dmg, universal: Intel und Apple Silicon) – Hauptplattform ist das MacBook der Lehrkraft.
+# Windows nur, wenn beim Start das Häkchen „Windows mitbauen“ gesetzt ist.
+# Start: "Actions" → "Programm bauen" → "Run workflow". Nur auf ausdrücklichen Wunsch starten (siehe CLAUDE.md).
+# Ergebnis: unter dem Lauf als Download („Artifacts“), 14 Tage aufbewahrt.
+#
+# Der Mac-Build ist nicht von Apple signiert (nur ad hoc). Beim ersten Öffnen am Mac:
+# Rechtsklick auf VocabDrill → Öffnen, oder Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+on:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: "Windows mitbauen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Bauen
+        run: npx electron-builder --mac --universal --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VocabDrill-mac
+          path: dist/*.dmg
+          retention-days: 14
+
+  windows:
+    if: ${{ inputs.windows }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bauen
+        run: npx electron-builder --win --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VocabDrill-windows
+          path: dist/*.exe
+          retention-days: 14

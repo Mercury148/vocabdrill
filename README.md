@@ -1,7 +1,8 @@
 # VocabDrill
 
-Englisch-Lernprogramm für **Klasse 9** (CEFR **B1+**, Lehrwerk **Access 5 Hessen**). Läuft auf dem PC der Lehrkraft;
-die SuS (SchülerInnen) lernen im selben WLAN im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem PC.
+Englisch-Lernprogramm für **Klasse 9** (CEFR **B1+**, Lehrwerk **Access 5 Hessen**). Läuft auf dem **MacBook** der
+Lehrkraft (macOS 12 oder neuer, Intel und Apple Silicon; Windows geht auch); die SuS (SchülerInnen) lernen im selben WLAN
+im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner der Lehrkraft.
 
 ## Was es kann
 
@@ -13,20 +14,31 @@ die SuS (SchülerInnen) lernen im selben WLAN im Browser – auf Tablet, Handy o
 - **Tiernamen statt echter Namen:** SuS wählen ein Tier aus einer Liste (jedes nur einmal), bekommen einen Code zum
   Wiederanmelden.
 - **Gruppen** bis 5 SuS mit Wochenwertung. Gruppenkampf: drei Vorschläge in `KONZEPT-GRUPPENKAMPF.md`.
-- **Lehrkraft-Konsole** am PC: Klassen-PIN, Fortschritt aller SuS (XP, Quote, Streak, schwierige Wörter), Gruppen,
+- **Lehrkraft-Konsole** am Mac: Klassen-PIN, Fortschritt aller SuS (XP, Quote, Streak, schwierige Wörter), Gruppen,
   Vokabel-Import (Wortliste aus Access 5), Export als CSV.
 
 ## Zugang
 
-1. VocabDrill am PC starten → die Lehrkraft-Konsole zeigt **Adresse** und **Klassen-PIN** (6 Ziffern).
+1. VocabDrill am Mac starten → die Lehrkraft-Konsole zeigt **Adresse** und **Klassen-PIN** (6 Ziffern).
 2. SuS öffnen die Adresse (z. B. `http://192.168.178.20:8418`) im Browser und geben die PIN ein.
 3. Die PIN **wechselt automatisch alle 24 Stunden**. Geräte bleiben nach dem Wechsel noch 90 Minuten angemeldet;
    „Neue PIN jetzt“ meldet sofort alle ab.
 
-Hinweise: Windows-Firewall-Frage mit „private Netzwerke erlauben“ beantworten. Gäste-WLANs trennen die Geräte oft
-voneinander – dann ist der PC nicht erreichbar.
+Hinweise für den Mac:
+- Fragt macOS „Eingehende Netzwerkverbindungen erlauben?“ → **Erlauben**.
+- Statt der IP geht auch die feste Adresse `http://<name-des-macs>.local:8418` (steht in der Konsole).
+- VocabDrill hält den Mac wach, solange es läuft. **Zugeklappt schläft das MacBook trotzdem** – dann sind die SuS getrennt.
+- Fenster schließen beendet VocabDrill nicht (Dock-Symbol öffnet die Konsole wieder); beenden mit ⌘Q.
+- Gäste-WLANs trennen die Geräte oft voneinander – dann ist der Mac nicht erreichbar.
 
-## Starten
+## Installieren am Mac
+
+1. *Actions → Programm bauen → Run workflow* starten; danach `VocabDrill-mac` (DMG) beim Lauf herunterladen.
+2. DMG öffnen, VocabDrill in „Programme“ ziehen.
+3. Beim ersten Start: Rechtsklick auf VocabDrill → **Öffnen** (das Programm ist nicht bei Apple registriert). Alternativ
+   Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+
+## Aus dem Quellcode starten (Entwicklung)
 
 ```bash
 npm ci
@@ -37,7 +49,7 @@ npm start
 ```
 
 Ohne Desktop-Programm (nur Node.js): `node server/start.js` – gibt Adresse, PIN und den Link zur Lehrkraft-Ansicht aus.
-Daten liegen in `Dokumente/VocabDrill` (`daten.json`, Sicherungen, Protokoll).
+Daten liegen in `~/Documents/VocabDrill` (Windows: `Dokumente\VocabDrill`) (`daten.json`, Sicherungen, Protokoll).
 
 ## Vokabeln aus Access 5 einspielen
 
@@ -54,7 +66,7 @@ Originalliste des Verlags.
 
 | Ordner | Inhalt |
 |---|---|
-| `desktop/` | Electron-Programm für den PC der Lehrkraft |
+| `desktop/` | Electron-Programm für den Mac der Lehrkraft |
 | `server/` | Server im WLAN, PIN, Konten, Gruppen, Lernrunden, Punkte, Datenhaltung |
 | `web/` | App der SuS, Lehrkraft-Konsole, Gestaltung, Schriften |
 | `inhalte/` | Vokabeln, False Friends, Tiernamen, Grammatikaufgaben |

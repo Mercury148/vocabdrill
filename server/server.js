@@ -1,8 +1,8 @@
 /*
  * VocabDrill – Server im Schul-/Klassen-WLAN
  * ------------------------------------------
- * Aufbau wie der Tablet-Zugang von PedalwErgonomie: Der PC der Lehrkraft stellt die App im lokalen Netz bereit,
- * die SuS öffnen die angezeigte Adresse im Browser (Tablet, Handy, Laptop). Die Daten verlassen den PC nicht.
+ * Aufbau wie der Tablet-Zugang von PedalwErgonomie: Der Rechner der Lehrkraft stellt die App im lokalen Netz bereit,
+ * die SuS öffnen die angezeigte Adresse im Browser (Tablet, Handy, Laptop). Die Daten verlassen den Rechner nicht.
  *
  * Zugang in zwei Stufen:
  *   1. Klassen-PIN (6 Ziffern). Wechselt alle 24 Stunden von selbst (und auf Knopfdruck). Nach richtiger PIN bekommt
@@ -12,7 +12,7 @@
  *   2. SuS-Konto: Tiername aus der Liste (jeder nur einmal) + 4-stelliger Code, den das Programm vergibt.
  *      Das Gerät merkt sich das Konto (Cookie, 1 Jahr); an einem anderen Gerät: Tiername + Code.
  *
- * Lehrkraft: nur am PC selbst (127.0.0.1) mit dem Schlüssel, den das Programm beim Start erzeugt.
+ * Lehrkraft: nur am Rechner selbst (127.0.0.1) mit dem Schlüssel, den das Programm beim Start erzeugt.
  */
 "use strict";
 const http = require("node:http");
@@ -233,13 +233,22 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
 
   /* ---------- Lehrkraft ---------- */
   function adressen() {
-    return Object.values(os.networkInterfaces()).flat().filter(a => a && a.family === "IPv4" && !a.internal)
+    const ips = Object.values(os.networkInterfaces()).flat().filter(a => a && a.family === "IPv4" && !a.internal)
       .map(a => `http://${a.address}:${o.port}`);
+    return ips;
+  }
+  // Am Mac zusätzlich der Bonjour-Name (z. B. http://macbook-von-jan.local:8418): bleibt gleich, auch wenn der Router
+  // eine neue IP vergibt. Klappt auf iPad, iPhone, Mac und Windows; manche Android-Geräte kennen .local nicht.
+  function bonjour() {
+    if (process.platform !== "darwin") return "";
+    const name = os.hostname().replace(/\.local$/i, "");
+    return /^[a-z0-9-]+$/i.test(name) ? `http://${name.toLowerCase()}.local:${o.port}` : "";
   }
   function lkStatus() {
     pruefePin();
     const zugaengeAktiv = Object.values(d.raum.zugaenge).filter(g => g === d.raum.gen).length;
-    return { pin: d.raum.pin, seit: d.raum.seit, wechsel: d.raum.seit + PIN_DAUER, adressen: adressen(), port: o.port,
+    return { pin: d.raum.pin, seit: d.raum.seit, wechsel: d.raum.seit + PIN_DAUER, adressen: adressen(), bonjour: bonjour(),
+      plattform: process.platform, port: o.port,
       sus: Object.keys(d.sus).length, gruppen: Object.keys(d.gruppen).length, geraeteHeute: zugaengeAktiv,
       woche: spiel.isoWoche(), datenordner: speicher.ordner, fehler };
   }
@@ -380,9 +389,9 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     const rel = p.replace(/^\/+/, "");
     if (FREI.some(re => re.test(rel))) return datei(res, rel, rel.startsWith("fonts/") ? 86400 : 0);
 
-    // Lehrkraft: Schlüssel aus dem Programm → Sitzung (nur am PC selbst)
+    // Lehrkraft: Schlüssel aus dem Programm → Sitzung (nur am Rechner selbst)
     if (p === "/lehrkraft") {
-      if (!istLokal(req)) return sende(res, 403, "text/plain; charset=utf-8", "Die Lehrkraft-Ansicht gibt es nur am PC, auf dem VocabDrill läuft.");
+      if (!istLokal(req)) return sende(res, 403, "text/plain; charset=utf-8", "Die Lehrkraft-Ansicht gibt es nur am Rechner, auf dem VocabDrill läuft.");
       const s = url.searchParams.get("schluessel");
       if (s) {
         const a = Buffer.from(s), b = Buffer.from(lehrkraftSchluessel);

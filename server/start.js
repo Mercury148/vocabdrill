@@ -1,5 +1,5 @@
 /*
- * VocabDrill ohne Desktop-Programm starten (Entwicklung, Test, oder ein PC ohne Electron):
+ * VocabDrill ohne Desktop-Programm starten (Entwicklung, Test, oder ein Rechner ohne Electron):
  *   node server/start.js [--daten <ordner>] [--port <port>]
  * Gibt die Adressen für die SuS, die aktuelle Klassen-PIN und den Link zur Lehrkraft-Ansicht aus.
  */
