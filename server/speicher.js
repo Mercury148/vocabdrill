@@ -16,12 +16,15 @@ const path = require("node:path");
 const leer = () => ({
   version: 1,
   sus: {},            // id → SchülerIn (siehe spiel.js: neueSuS)
-  gruppen: {},        // id → { id, name, code, mitglieder: [], erstellt }
+  gruppen: {},        // id → { id, name, team, mitglieder: [], rollen: { susId: "tank"|"healer"|"dps" }, erstellt }
   geraete: {},        // Geräte-Zeichen (Cookie) → SuS-id
   raum: {},           // Klassen-PIN: { pin, seit, gen, ohneGnade, zugaenge: { zeichen: gen } }
   eigeneVokabeln: [], // von der Lehrkraft importiert (z. B. Wortliste aus Access 5)
   karte: {},          // Sektoren (server/karte.js)
-  raid: {}            // Raid-Boss der Woche (server/raid.js)
+  raid: {},           // Raid-Boss der Woche (server/raid.js)
+  teams: {},          // die 3 Teams (server/saison.js)
+  saison: {},         // laufende Saison = Schulhalbjahr (server/saison.js)
+  saisonArchiv: []    // vergangene Saisons mit Auszeichnungen
 });
 
 function heute(d = new Date()) {

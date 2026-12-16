@@ -40,7 +40,8 @@ function gewichteteAuswahl(woerter, stat, n) {
 }
 
 /**
- * haken.treffer(sus, modus, kp)                   → Schaden am Raid-Boss (Zahl)
+ * haken.treffer(sus, modus, kp, { heilung })      → Wirkung im Raid je Rolle: { rolle, art, menge, schaden } oder null
+ * haken.heilWoerter(sus)                           → Wort-ids, die die Gruppe falsch hatte (für Heil-Runden)
  * haken.einsatzPruefen(sus, sektorId)              → { ok, fehler, sektor }
  * haken.einsatzAbschliessen(sus, sektorId, r, f)   → { ok, menge, text }
  */
@@ -51,6 +52,13 @@ function erstelleRunden(inhalte, haken = {}) {
   function fragenFuer(modus, sus, opt) {
     let woerter = inhalte.vokabeln();
     if (opt.thema && woerter.some(w => w.thema === opt.thema)) woerter = woerter.filter(w => w.thema === opt.thema);
+    // Heil-Runde: Fehlerwörter der ganzen Gruppe (bei weniger als 10 wird mit gewichteter Auswahl aufgefüllt)
+    if (opt.heilung && haken.heilWoerter) {
+      const ids = new Set(haken.heilWoerter(sus));
+      const fehler = woerter.filter(w => ids.has(w.id));
+      if (fehler.length >= FRAGEN_PRO_RUNDE) woerter = fehler;
+      else if (fehler.length) woerter = [...fehler, ...gewichteteAuswahl(woerter.filter(w => !ids.has(w.id)), sus.wortStat, FRAGEN_PRO_RUNDE - fehler.length)];
+    }
 
     if (modus === "rechtschreibung") {
       return gewichteteAuswahl(woerter, sus.wortStat, FRAGEN_PRO_RUNDE).map(w => {
@@ -109,7 +117,7 @@ function erstelleRunden(inhalte, haken = {}) {
       const p = haken.einsatzPruefen ? haken.einsatzPruefen(sus, opt.einsatz) : { ok: false, fehler: "Sektoren sind aus." };
       if (!p.ok) return { ok: false, fehler: p.fehler };
       modus = "uebersetzung"; opt = { einsatz: p.sektor.id, thema: p.sektor.thema, richtung: "mix" };
-    }
+    } else if (opt.heilung) { modus = "uebersetzung"; opt = { heilung: true, richtung: "mix" }; }
     if (!MODI.includes(modus)) return { ok: false, fehler: "Unbekannter Modus" };
     const fragen = fragenFuer(modus, sus, opt);
     if (!fragen.length) return { ok: false, fehler: "Für diese Auswahl gibt es noch keine Aufgaben." };
@@ -117,7 +125,7 @@ function erstelleRunden(inhalte, haken = {}) {
     for (const [id, r] of runden) if (r.susId === sus.id) runden.delete(id);
     const id = crypto.randomBytes(12).toString("hex");
     runden.set(id, { id, susId: sus.id, modus, fragen, i: 0, combo: 0, punkte: 0, richtig: 0, fehler: 0, start: Date.now(), opt });
-    return { ok: true, runde: id, modus, einsatz: opt.einsatz || null, frage: oeffentlich(fragen[0], 0, fragen.length) };
+    return { ok: true, runde: id, modus, einsatz: opt.einsatz || null, heilung: !!opt.heilung, frage: oeffentlich(fragen[0], 0, fragen.length) };
   }
 
   function beantworte(sus, rundeId, antwort) {
@@ -150,11 +158,12 @@ function erstelleRunden(inhalte, haken = {}) {
     sus.modusStat[r.modus] = ms;
     const kpVorher = spiel.kampfpunkte(spiel.wocheXp(sus));
     spiel.gutschreiben(sus, punkte);
-    const schaden = haken.treffer ? haken.treffer(sus, r.modus, spiel.kampfpunkte(spiel.wocheXp(sus)) - kpVorher) : 0;
-    r.schaden = (r.schaden || 0) + schaden;
+    const raid = haken.treffer ? haken.treffer(sus, r.modus, spiel.kampfpunkte(spiel.wocheXp(sus)) - kpVorher, { heilung: !!r.opt.heilung }) : null;
+    r.raid = r.raid || { schaden: 0, schild: 0, heilung: 0 };
+    if (raid) { r.raid.schaden += raid.schaden || 0; if (raid.art !== "schaden") r.raid[raid.art] += raid.menge; }
 
     const loesung = {
-      ergebnis, punkte, combo: r.combo, faktor, schaden, eingabe: String(antwort || ""),
+      ergebnis, punkte, combo: r.combo, faktor, raid, eingabe: String(antwort || ""),
       richtig: f.art === "eingabe" ? erste(f.loesung) : f.loesung,
       alleRichtigen: f.art === "eingabe" ? f.loesung : "",
       wort: f.wort ? { en: f.wort.en, de: f.wort.de, erklaerung: f.wort.erklaerung, beispiel: f.wort.beispiel, synonyme: f.wort.synonyme } : null,
@@ -170,7 +179,7 @@ function erstelleRunden(inhalte, haken = {}) {
       if (rekord) sus.best[r.modus] = r.punkte;
       sus.runden = (sus.runden || 0) + 1;
       if (r.fehler === 0) sus.perfektWoche = spiel.isoWoche();
-      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher, schaden: r.schaden || 0 };
+      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher, raid: r.raid || null };
       if (r.opt.einsatz && haken.einsatzAbschliessen) ende.einsatz = haken.einsatzAbschliessen(sus, r.opt.einsatz, r.richtig, r.fehler);
       runden.delete(r.id);
     }

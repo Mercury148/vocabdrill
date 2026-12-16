@@ -1,47 +1,70 @@
 # Gruppenkampf – PvP und PvE
 
-Stand: 16.12.2026 · **Entschieden und gebaut:** PvP **und** PvE.
+Stand: 16.12.2026 · **Entschieden und gebaut.**
 
-- **PvP: Sektoren** (Vorschlag 1) – Territorialkampf auf der Karte. Code: `server/karte.js`, Karte: `web/karte.js`.
-- **PvE: Raid-Bosse** – jede Woche ein Boss, den nur mehrere Gruppen gemeinsam besiegen können. Code: `server/raid.js`.
-- Verbindung: Ein besiegter Boss gibt den beteiligten Gruppen Energie für die Sektoren. Zusammenarbeit im PvE stärkt
-  also jede Gruppe im PvP.
-- Vorschläge 2 (Arena) und 3 (Expedition) bleiben unten als Ideen für später stehen.
+## Aufbau einer Saison
 
-## Sektoren – Regeln, wie gebaut
+- **Saison = Schulhalbjahr** (1. Aug – 31. Jan, 1. Feb – 31. Jul), Wechsel automatisch (`server/saison.js`).
+- **3 Teams** (Orion, Lyra, Draco), darin **Gruppen mit höchstens 5 SuS**. Beides teilt das Programm zu Beginn der Saison
+  zu, ausgeglichen nach Lernstand – die SuS wählen nicht selbst. Neue SuS: kleinstes Team, Gruppe mit freiem Platz.
+- **Rollen** pro Gruppe: 1 Tank, 1 Healer, 3 DPS (bei kleineren Gruppen weniger DPS). Die SuS wählen sie am
+  Saisonanfang in ihrer Gruppe; sie gelten die ganze Saison.
+- **Saisonende:** Platz 1–3 je Rolle bekommen Titel und Namensrahmen (Gold/Silber/Bronze), das Sektoren-Siegerteam
+  eine Team-Auszeichnung. Danach neue Einteilung, neue Karte, Rollen neu wählen.
+
+| Rolle | Platz 1 | Platz 2 und 3 |
+|---|---|---|
+| Tank | „Unbrechbares Bollwerk“ | „Eiserne Wand“ |
+| Healer | „Herz der Crew“ | „Schutzengel“ |
+| DPS | „Bossbezwingung“ | „Sturmfront“ |
+
+Gewertet wird die in der Saison erzeugte Rollen-Kraft (Schaden / Schild / Heilung) – sie entsteht nur durch Lernen und
+läuft über die gedeckelten Kampfpunkte. Kosmetik gibt keine Spielvorteile.
+
+## PvP: Sektoren – Regeln, wie gebaut
 
 | Regel | Wert |
 |---|---|
-| Karte | 37 Sechseck-Sektoren (Radius 3); jeder Sektor = ein Wortfeld bzw. eine Unit, reihum verteilt |
-| Basis | jede Gruppe bekommt einen Randsektor, möglichst weit von den anderen; nicht angreifbar |
-| Energie-Budget pro Woche | Ø Kampfpunkte der Gruppe ÷ 25, abgerundet, höchstens 22 – plus Raid-Bonus |
+| Karte | 37 Sechseck-Sektoren (Radius 3); jeder Sektor = ein Wortfeld bzw. eine Unit, reihum verteilt; neu je Saison |
+| Parteien | die 3 Teams; Basen an drei Ecken (120° auseinander), nicht angreifbar |
+| Energie-Budget pro Woche | je Gruppe des Teams: Ø Kampfpunkte der Gruppe ÷ 25, abgerundet, höchstens 22 – summiert, plus Raid-Bonus |
 | Einsatz | nur über eine **Einsatz-Runde** (10 Aufgaben Übersetzung im Wortfeld des Sektors) |
 | Erfolg | ab 7/10 richtig: 2 Energie in den Sektor, fehlerfrei 3 |
 | Ziele | eigene Sektoren (verstärken) und angrenzende fremde/neutrale (angreifen) |
-| Sichtbarkeit | eigene Energie sieht die Gruppe, fremde nur mit Scanner; die Lehrkraft sieht alles |
+| Sichtbarkeit | eigene Energie sieht das Team, fremde nur mit Scanner; die Lehrkraft sieht alles |
 | Auswertung | Montag 0 Uhr: meiste Energie gewinnt; Besitzende ×1,2 + 1 Grundwache; Gleichstand: Besitz bleibt, sonst Präzision |
-| Saison | läuft, bis die Lehrkraft „Neue Saison“ startet (Sektoren neutral, Wortfelder neu verteilt, Basen bleiben) |
 
-Powerups (je SchülerIn einmal pro Woche, wirken für die ganze Gruppe):
+Powerups (je SchülerIn einmal pro Woche, wirken für das ganze Team):
 
 | Powerup | freigeschaltet | Wirkung |
 |---|---|---|
-| Scanner | 150 XP in der Woche | Energie aller Gruppen in einem Sektor sehen |
+| Scanner | 150 XP in der Woche | Energie aller Teams in einem Sektor sehen |
 | Schild | 350 XP | eigener Sektor kann diese Woche nicht verloren gehen |
 | Overdrive | 5 Schultage Streak | +50 % auf die eigene Energie in einem Sektor |
-| Doppelzug | 600 XP | ein nicht angrenzender Sektor wird diese Woche zum Ziel (einmal pro Gruppe) |
+| Doppelzug | 600 XP | ein nicht angrenzender Sektor wird diese Woche zum Ziel (einmal pro Team) |
 | Präzision | fehlerfreie Runde | gewinnt einen Gleichstand in einem Sektor |
 
-## Raid-Bosse – Regeln, wie gebaut
+## PvE: Raid-Bosse mit Rollen – Regeln, wie gebaut
 
 | Regel | Wert |
 |---|---|
 | Boss | jede Woche ein neuer (5 im Wechsel), jeweils mit einer Schwäche (ein Lernmodus) |
-| Lebenspunkte | 120 je aktiver SchülerIn (aktiv = in den letzten 14 Tagen gelernt), mindestens 900 |
-| Schaden | jede richtige Antwort in jedem Modus, in Höhe der gewonnenen Kampfpunkte (also mit Wochenlimit); Schwäche ×2 |
-| Schildkerne | so viele wie gewertete Gruppen (ab 2 Mitgliedern), höchstens 3; eine Gruppe bricht einen Kern ab 12 % der HP |
-| Sieg | HP auf 0 **und** alle Kerne gebrochen → eine Gruppe allein schafft es nie |
-| Belohnung | jede Gruppe ab 5 % Schaden: +4 Energie für die Sektoren (diese Woche) und eine Trophäe |
+| Lebenspunkte | 90 je aktiver SchülerIn (letzte 14 Tage), mindestens 700; wächst mit, wenn in der Woche mehr SuS aktiv werden |
+| Kraft | jede richtige Antwort erzeugt Kraft in Höhe der gewonnenen Kampfpunkte (also mit Wochenlimit) |
+| Gruppen-Zustand | jede Gruppe hat Leben (max. 100) und Schild (max. 60), beides wöchentlich neu |
+| Angriffe des Bosses | Di–Fr jeden Morgen 20 auf jede Gruppe; Wutanfall 30 auf alle Gruppen bei 50 % und 25 % HP; erst Schild, dann Leben |
+| Schildkerne | einer je Team; ein Team bricht seinen Kern ab 12 % der HP als Schaden |
+| Sieg | HP auf 0 **und** alle Kerne gebrochen → nur alle Teams zusammen |
+| Belohnung | jedes Team ab 5 % Schaden: +6 Energie für die Sektoren (diese Woche) und eine Trophäe |
+
+| Rolle | Mechanik | ×2 bei |
+|---|---|---|
+| **DPS** | Kraft = Schaden am Boss; Gruppe unter 40 Leben → halber Schaden, bei 0 Leben ein Viertel | Schwäche des Bosses |
+| **Tank** | Kraft = Schild der Gruppe (fängt Angriffe ab); Schild voll → 50 % als Schaden | Rechtschreib-Drill, Grammatik (Genauigkeit) |
+| **Healer** | Kraft = Heilung der Gruppe; niemand verletzt → 50 % als Schaden | Heil-Runde: Wörter, die die ganze Gruppe falsch hatte |
+
+So braucht jede Rolle die anderen: Ohne Tank verliert die Gruppe Leben, ohne Healer sinkt der Schaden der DPS, ohne
+DPS fällt der Boss nicht. Und die Healer wiederholen ganz nebenbei die Fehlerwörter der Gruppe.
 
 | Boss | Schwäche |
 |---|---|
@@ -51,8 +74,8 @@ Powerups (je SchülerIn einmal pro Woche, wirken für die ganze Gruppe):
 | Grammatron 3000 | Grammatik |
 | Der Übersetzungs-Kraken | Übersetz-Drill |
 
-Stellschrauben, falls es in der Klasse zu leicht oder zu schwer ist: `HP_PRO_SUS`, `KERN_ANTEIL` in `server/raid.js`,
-`ENERGIE_PRO_KP`, `MIN_RICHTIG`, `VERTEIDIGUNG` in `server/karte.js`.
+Stellschrauben: `HP_PRO_SUS`, `KERN_ANTEIL`, `ANGRIFF`, `WUT`, `SCHILD_MAX` in `server/raid.js`; `ENERGIE_PRO_KP`,
+`MIN_RICHTIG`, `VERTEIDIGUNG` in `server/karte.js`; `TITEL` in `server/saison.js`.
 
 ---
 

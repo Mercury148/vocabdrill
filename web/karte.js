@@ -17,7 +17,7 @@ window.VDKarte = (function () {
    * opt.auswahl: ausgewählte Sektor-id · opt.lehrkraft: alles zeigen
    */
   function svg(a, opt = {}) {
-    const farbe = Object.fromEntries(a.gruppen.map(g => [g.id, g.farbe]));
+    const farbe = Object.fromEntries((a.teams || a.gruppen).map(g => [g.id, g.farbe]));
     const punkte = a.sektoren.map(mitte);
     const minX = Math.min(...punkte.map(p => p.x)) - GROESSE, maxX = Math.max(...punkte.map(p => p.x)) + GROESSE;
     const minY = Math.min(...punkte.map(p => p.y)) - GROESSE, maxY = Math.max(...punkte.map(p => p.y)) + GROESSE;

@@ -39,6 +39,18 @@ function ladeFalseFriends(datei) {
   return { falsch, echt };
 }
 
+// Fakten zu den Tieren für den Ladebildschirm: Name | Fakt (englisch, B1)
+function ladeFakten(datei) {
+  const fakten = new Map();
+  if (!fs.existsSync(datei)) return fakten;
+  for (const z of zeilen(datei)) {
+    if (!z || z.startsWith("#")) continue;
+    const i = z.indexOf("|"); if (i < 0) continue;
+    fakten.set(z.slice(0, i).trim().toLowerCase(), z.slice(i + 1).trim());
+  }
+  return fakten;
+}
+
 function ladeTiere(datei) {
   const tiere = [];
   for (const z of zeilen(datei)) {
@@ -119,6 +131,8 @@ function erstelleInhalte(ordner, speicher) {
   const start = ladeVokabeln(path.join(ordner, "vokabeln.txt"));
   const ff = ladeFalseFriends(path.join(ordner, "falsefriends.txt"));
   const tiere = ladeTiere(path.join(ordner, "tiere.txt"));
+  const fakten = ladeFakten(path.join(ordner, "tierfakten.txt"));
+  const fakt = name => fakten.get(String(name).toLowerCase()) || "";
   const grammatik = JSON.parse(fs.readFileSync(path.join(ordner, "grammatik.json"), "utf8"));
   // Importierte Vokabeln der Lehrkraft (Access 5) zuerst, dann der Startwortschatz – außer die Lehrkraft hat ihn abgeschaltet
   const vokabeln = () => {
@@ -126,7 +140,7 @@ function erstelleInhalte(ordner, speicher) {
     return speicher.daten.ohneStartwortschatz && eigene.length ? eigene : [...eigene, ...start];
   };
   const themen = () => [...new Set(vokabeln().map(w => w.thema))];
-  return { vokabeln, themen, falseFriends: ff.falsch, echtePaare: ff.echt, tiere, grammatik, startAnzahl: start.length };
+  return { vokabeln, themen, falseFriends: ff.falsch, echtePaare: ff.echt, tiere, grammatik, startAnzahl: start.length, fakt, fakten };
 }
 
 module.exports = { erstelleInhalte, pruefe, varianten, glatt, abstand };

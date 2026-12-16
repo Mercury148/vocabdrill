@@ -59,11 +59,15 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 - SuS **wählen** einen Namen aus `inhalte/tiere.txt` (Tiere, die in den letzten **500 Jahren** gelebt haben, also seit
   1526; ausgestorbene mit Jahreszahl, z. B. Dodo † 1681). Keine Namen, die in Klasse 9 zu Wortwitzen einladen. **Keine frei eingegebenen Namen**, nichts selbst generieren. Jeder Name nur **einmal**, first come,
   first served (Prüfung am Server). Liste darf ergänzt werden.
-- Allgemein: **Kein frei eingegebener Text, den andere SuS sehen** (Schutz vor Beleidigungen/Mobbing). Gruppennamen
-  kommen ebenfalls aus einer festen Liste (`GRUPPENNAMEN` in `server/server.js`).
+- Allgemein: **Kein frei eingegebener Text, den andere SuS sehen** (Schutz vor Beleidigungen/Mobbing). Team- und
+  Gruppennamen vergibt das Programm (`TEAMS`, `GRIECHISCH` in `server/saison.js`).
+- **Ladebildschirm:** Bei jedem Einloggen (jedem Öffnen der App) erscheint ein Fakt zum eigenen Tier, mindestens 3 Sekunden,
+  dann antippen. Fakten in `inhalte/tierfakten.txt` (englisch, einfaches B1-Englisch; bei ausgestorbenen Arten auch
+  „not-so-fun facts“, wie sie verschwunden sind). **Jedes Tier in `tiere.txt` braucht einen Fakt**, und Fakten nur
+  aufnehmen, wenn sie stimmen.
 - Zum Wiederanmelden an einem anderen Gerät vergibt das Programm einen **4-stelligen Code**; die Lehrkraft sieht ihn
   und kann einen neuen vergeben.
-- **Gruppen: höchstens 5 SuS.** Beitritt nur mit dem Gruppen-Code (5 Zeichen). Leere Gruppen lösen sich auf.
+- **Gruppen und Teams werden zugeteilt, nicht gewählt** (siehe „Saisons, Teams, Rollen“).
 
 ## Game-ification (server/spiel.js)
 
@@ -79,16 +83,35 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 - Woche = ISO-Kalenderwoche (Montag 0 Uhr, Uhrzeit des Rechners).
 - Werte für Punkte und Limits stehen nur in `server/spiel.js`. Wer sie ändert, ändert diese Liste mit.
 
+## Saisons, Teams, Rollen (server/saison.js)
+
+- **Saison = Schulhalbjahr:** 1. August – 31. Januar und 1. Februar – 31. Juli. Wechsel automatisch.
+- Zu Beginn jeder Saison teilt das Programm **alle SuS in 3 Teams** (Orion, Lyra, Draco) und darin in **Gruppen mit
+  höchstens 5** ein – ausgeglichen nach Lernstand (Schlangen-Verteilung nach XP der letzten 28 Tage). Neue SuS kommen
+  ins kleinste Team in eine Gruppe mit freiem Platz. Die Lehrkraft kann einzelne SuS verschieben oder (Notfall) alles
+  neu einteilen. SuS können Gruppe und Team **nicht** selbst wählen.
+- **Rollen** für die Raid-Bosse, pro Gruppe **1 Tank, 1 Healer, Rest DPS** (bei 5 SuS: 3 DPS). Die SuS wählen am
+  Saisonanfang selbst in ihrer Gruppe (wer zuerst kommt); die Rolle gilt die ganze Saison, nur die Lehrkraft kann sie
+  zurücksetzen. Ohne Rolle kämpft man als DPS.
+- **Auszeichnungen am Saisonende:** je Rolle Platz 1–3 (nach der in der Saison erzeugten Rollen-Kraft, also nach
+  Lernen) bekommen einen **Titel** und einen **Namensrahmen** (Gold/Silber/Bronze); das Team mit den meisten Sektoren
+  bekommt eine Team-Auszeichnung. Kosmetik ist rein zum Angeben – sie gibt **keine Spielvorteile**. Die SuS wählen,
+  welchen Titel sie zeigen, und können den Rahmen ausblenden. Sichtbar in Ranglisten, Gruppe, Raid, Kopfzeile und
+  Ladebildschirm. Auszeichnungen bleiben für immer (`erfolge` an der SchülerIn), auch über Saisons hinweg.
+
 ## Gruppenkampf: PvP und PvE
 
 Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` – bei Änderungen dort mitpflegen.
 
-- **PvP – Sektoren** (`server/karte.js`, Zeichnung `web/karte.js`): 37 Sechseck-Sektoren, jeder = Wortfeld/Unit.
-  Energie kommt aus den Kampfpunkten der Gruppe (mit Wochenlimit); eingesetzt wird sie **nur durch Lernen im Wortfeld
-  des Sektors** (Einsatz-Runde, ab 7/10). Auswertung montags 0 Uhr. Basen sind nicht angreifbar.
-- **PvE – Raid-Bosse** (`server/raid.js`): ein Boss pro Woche, jede richtige Antwort ist ein Treffer (in Höhe der
-  Kampfpunkte), Schwäche ×2. **Schildkerne** sorgen dafür, dass nur mehrere Gruppen zusammen gewinnen können.
-  Belohnung: Energie für die Sektoren und Trophäen.
+- **PvP – Sektoren** (`server/karte.js`, Zeichnung `web/karte.js`): die **3 Teams** kämpfen auf 37 Sechseck-Sektoren,
+  jeder = Wortfeld/Unit. Energie kommt aus den Kampfpunkten aller Gruppen des Teams (mit Wochenlimit); eingesetzt wird
+  sie **nur durch Lernen im Wortfeld des Sektors** (Einsatz-Runde, ab 7/10). Auswertung montags 0 Uhr. Basen an drei
+  Ecken, nicht angreifbar. Neue Karte mit jeder Saison.
+- **PvE – Raid-Bosse** (`server/raid.js`): ein Boss pro Woche. Jede richtige Antwort erzeugt Kraft in Höhe der
+  Kampfpunkte; was sie bewirkt, hängt von der **Rolle** ab: **DPS** Schaden (Schwäche ×2, weniger wenn die Gruppe
+  angeschlagen ist), **Tank** Schild der Gruppe (Rechtschreib-Drill/Grammatik ×2), **Healer** heilt die Gruppe
+  (Heil-Runden aus den Fehlerwörtern der Gruppe ×2). Der Boss greift Di–Fr morgens jede Gruppe an, dazu Wutanfälle.
+  Ein **Schildkern je Team** → nur alle drei Teams zusammen besiegen ihn. Belohnung: Energie für die Sektoren, Trophäen.
 - Grundsätze: Fortschritt im Kampf entsteht **nur durch Lernen**, nie durch Klicken oder Zeit. Alles läuft über die
   gedeckelten Kampfpunkte, damit das Feld ausgeglichen bleibt. Fremde Energie bleibt verborgen (außer Scanner).
   Kampfregeln nur am Server prüfen.
@@ -131,7 +154,7 @@ Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` �
 - Ohne Electron starten: `node server/start.js --daten <ordner>` (gibt Adresse, PIN und Lehrkraft-Link aus).
 - Desktop-Programm: `npm ci`, dann `npm start` (unter Linux im Container: `xvfb-run -a node_modules/.bin/electron . --no-sandbox`).
   Das gepackte Programm lässt sich im Container mit `npx electron-builder --linux dir` prüfen (gleiches `app.asar` wie am Mac).
-- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Sektoren, Raid). Oberfläche mit Playwright prüfen, z. B.
+- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen, Sektoren, Raid). Oberfläche mit Playwright prüfen, z. B.
   `devices['Galaxy Tab S4 landscape']` und `devices['Pixel 7']`.
 - **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
   dann *Actions → Programm bauen* starten (`.github/workflows/programm-bauen.yml`; baut das Mac-DMG, Windows nur mit

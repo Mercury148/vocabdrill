@@ -25,14 +25,10 @@ const { erstelleInhalte, glatt } = require("./inhalte.js");
 const { erstelleRunden } = require("./runden.js");
 const { erstelleKarte } = require("./karte.js");
 const { erstelleRaid } = require("./raid.js");
+const { erstelleSaison, ROLLEN } = require("./saison.js");
 
 const PIN_DAUER = 24 * 3600000;
 const PIN_GNADE = 90 * 60000;
-const GRUPPE_MAX = 5;
-const GRUPPENNAMEN = ["Orbit", "Nebula", "Quasar", "Pulsar", "Komet", "Polaris", "Andromeda", "Orion", "Vega", "Sirius",
-  "Lyra", "Kepler", "Apollo", "Gemini", "Vostok", "Sputnik", "Cassini", "Voyager", "Hubble", "Titan", "Europa",
-  "Callisto", "Ganymed", "Phobos", "Deimos", "Triton", "Ceres", "Luna", "Nova", "Zenit", "Aurora", "Meteor", "Photon",
-  "Neutron", "Plasma", "Vektor", "Radar", "Sonar", "Laser", "Magnetar"];
 
 const TYPEN = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml",
@@ -53,9 +49,22 @@ function erstelleServer(o) {
   const d = speicher.daten;
   const web = path.join(o.wurzel, "web");
   const inhalte = erstelleInhalte(path.join(o.wurzel, "inhalte"), speicher);
+  const saisonHaken = {};
+  const saison = erstelleSaison(speicher, saisonHaken);
   const karte = erstelleKarte(speicher, inhalte);
-  const raid = erstelleRaid(speicher, karte);
-  const runden = erstelleRunden(inhalte, { treffer: raid.treffer, einsatzPruefen: karte.einsatzPruefen, einsatzAbschliessen: karte.einsatzAbschliessen });
+  saisonHaken.neueSaison = () => karte.neueSaison();
+  saisonHaken.siegerTeam = () => karte.siegerTeam();
+  saison.pruefe();
+  setInterval(() => saison.pruefe(), 60000).unref();
+  const raid = erstelleRaid(speicher, karte, saison);
+  // Fehlerwörter der ganzen Gruppe (mehr falsch als richtig) für die Heil-Runden der Healer
+  const heilWoerter = s => {
+    const g = d.gruppen[s.gruppe]; if (!g) return [];
+    const zaehl = {};
+    for (const id of g.mitglieder) for (const [w, [r, f]] of Object.entries((d.sus[id] || {}).wortStat || {})) if (f > r) zaehl[w] = (zaehl[w] || 0) + f - r;
+    return Object.entries(zaehl).sort((a, b) => b[1] - a[1]).map(([w]) => w);
+  };
+  const runden = erstelleRunden(inhalte, { treffer: raid.treffer, heilWoerter, einsatzPruefen: karte.einsatzPruefen, einsatzAbschliessen: karte.einsatzAbschliessen });
   const lehrkraftSchluessel = zeichen();   // nur im Speicher, neu bei jedem Start
   const lehrkraftSitzungen = new Set();
   const fehlversuche = new Map();          // "pin:ip" bzw. "code:ip" → { n, bis }
@@ -145,6 +154,16 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
   }
 
   /* ---------- SuS-Konten ---------- */
+  // Profil mit Team, Gruppe, Rolle, Kosmetik und Tier-Fakt (für den Ladebildschirm)
+  function profil(s) {
+    const g = d.gruppen[s.gruppe], t = d.teams[s.team];
+    const tier = inhalte.tiere.find(x => x.name === s.name) || { name: s.name };
+    return { ...spiel.profil(s), team: t ? { name: t.name, farbe: t.farbe } : null, gruppeName: g ? g.name : "",
+      rolle: saison.rolleVon(s), deko: saison.deko(s), erfolgeAnzahl: (s.erfolge || []).length,
+      tier: { name: tier.name, ausgestorben: tier.ausgestorben || null, fakt: inhalte.fakt(tier.name) },
+      saison: { titel: d.saison.titel, ende: d.saison.ende } };
+  }
+  const mitDeko = liste => liste.map(e => { const s = Object.values(d.sus).find(x => x.name === e.name); return { ...e, deko: saison.deko(s) }; });
   const vergebeneNamen = () => new Set(Object.values(d.sus).map(s => s.name.toLowerCase()));
 
   function registrieren(res, body) {
@@ -155,10 +174,11 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     const id = "s" + crypto.randomBytes(6).toString("hex");
     const code = zufallsZiffern(4);
     d.sus[id] = spiel.neueSuS(id, tier.name, code);
+    saison.zuteilen(d.sus[id]);
     const z = zeichen(); d.geraete[z] = id;
     speicher.speichern();
     speicher.protokoll(`Neues Konto: ${tier.name}`);
-    json(res, 200, { ok: true, code, profil: spiel.profil(d.sus[id]) }, { "Set-Cookie": keks("vd_sus", z, 365 * 86400) });
+    json(res, 200, { ok: true, code, profil: profil(d.sus[id]) }, { "Set-Cookie": keks("vd_sus", z, 365 * 86400) });
   }
 
   function einloggen(req, res, body) {
@@ -169,54 +189,32 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     fehlversuche.delete("code:" + ip(req));
     const z = zeichen(); d.geraete[z] = s.id;
     speicher.speichern();
-    json(res, 200, { ok: true, profil: spiel.profil(s) }, { "Set-Cookie": keks("vd_sus", z, 365 * 86400) });
+    json(res, 200, { ok: true, profil: profil(s) }, { "Set-Cookie": keks("vd_sus", z, 365 * 86400) });
   }
 
-  /* ---------- Gruppen ---------- */
+  /* ---------- Team, Gruppe, Rolle (zugeteilt, siehe saison.js) ---------- */
   const gruppeVon = s => (s.gruppe && d.gruppen[s.gruppe]) || null;
-  function verlasseGruppe(s) {
-    const g = gruppeVon(s); s.gruppe = null;
-    if (!g) return;
-    g.mitglieder = g.mitglieder.filter(id => id !== s.id);
-    if (!g.mitglieder.length) { delete d.gruppen[g.id]; karte.gruppeWeg(g.id); }
-  }
   function gruppenInfo(s) {
-    const g = gruppeVon(s);
-    const belegt = new Set(Object.values(d.gruppen).map(x => x.name));
+    const g = gruppeVon(s), t = d.teams[s.team];
     const wertung = spiel.gruppenWertung(d);
     return {
-      gruppe: g ? { name: g.name, code: g.code, max: GRUPPE_MAX,
-        mitglieder: g.mitglieder.map(id => d.sus[id]).filter(Boolean).map(m => ({ name: m.name, ich: m.id === s.id,
-          kampfpunkte: spiel.kampfpunkte(spiel.wocheXp(m)), streak: spiel.streakAktuell(m) })),
+      saison: d.saison, rollen: ROLLEN, meineRolle: saison.rolleVon(s), max: saison.GRUPPE_MAX,
+      team: t ? { id: t.id, name: t.name, farbe: t.farbe, trophaeen: t.trophaeen || 0,
+        gruppen: Object.values(d.gruppen).filter(x => x.team === t.id).map(x => ({ name: x.name, anzahl: x.mitglieder.length, ich: x.id === s.gruppe })) } : null,
+      gruppe: g ? { name: g.name, plaetze: saison.plaetze(g),
+        mitglieder: g.mitglieder.map(id => d.sus[id]).filter(Boolean).map(m => ({ name: m.name, ich: m.id === s.id, rolle: g.rollen[m.id] || null,
+          deko: saison.deko(m), kampfpunkte: spiel.kampfpunkte(spiel.wocheXp(m)), streak: spiel.streakAktuell(m) })),
         platz: wertung.filter(w => w.gewertet).findIndex(w => w.id === g.id) + 1 || null,
-        wertung: wertung.find(w => w.id === g.id) } : null,
-      freieNamen: GRUPPENNAMEN.filter(n => !belegt.has(n)), max: GRUPPE_MAX
+        wertung: wertung.find(w => w.id === g.id) } : null
     };
   }
-  function gruende(res, s, body) {
-    if (gruppeVon(s)) return json(res, 400, { ok: false, fehler: "Du bist schon in einer Gruppe." });
-    const name = GRUPPENNAMEN.find(n => n === body.name);
-    if (!name || Object.values(d.gruppen).some(g => g.name === name)) return json(res, 400, { ok: false, fehler: "Diesen Namen gibt es schon – bitte einen anderen wählen." });
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let code; do code = Array.from({ length: 5 }, () => alphabet[crypto.randomInt(alphabet.length)]).join(""); while (Object.values(d.gruppen).some(g => g.code === code));
-    const id = "g" + crypto.randomBytes(5).toString("hex");
-    d.gruppen[id] = { id, name, code, mitglieder: [s.id], erstellt: Date.now() };
-    s.gruppe = id;
-    karte.basisVergeben(d.gruppen[id]);
-    speicher.speichern(); speicher.protokoll(`Gruppe ${name} gegründet von ${s.name}`);
-    json(res, 200, { ok: true, ...gruppenInfo(s) });
-  }
-  function beitreten(req, res, s, body) {
-    if (gesperrt("gruppe", req)) return json(res, 429, { ok: false, fehler: "Zu viele Versuche – bitte eine Minute warten." });
-    const code = String(body.code || "").trim().toUpperCase();
-    const g = Object.values(d.gruppen).find(x => x.code === code);
-    if (!g) { fehlversuch("gruppe", req); return json(res, 404, { ok: false, fehler: "Diesen Gruppen-Code gibt es nicht." }); }
-    if (g.id === s.gruppe) return json(res, 200, { ok: true, ...gruppenInfo(s) });
-    if (g.mitglieder.length >= GRUPPE_MAX) return json(res, 409, { ok: false, fehler: `Die Gruppe ${g.name} ist voll (höchstens ${GRUPPE_MAX}).` });
-    verlasseGruppe(s);
-    g.mitglieder.push(s.id); s.gruppe = g.id;
-    speicher.speichern(); speicher.protokoll(`${s.name} ist der Gruppe ${g.name} beigetreten`);
-    json(res, 200, { ok: true, ...gruppenInfo(s) });
+  function erfolgeInfo(s) {
+    const w = saison.rollenWertung(d.saison.id, 50);
+    const rolle = saison.rolleVon(s);
+    const platz = rolle ? (w[rolle].findIndex(x => x.s.id === s.id) + 1 || null) : null;
+    return { erfolge: (s.erfolge || []).slice().reverse(), titel: s.titel || null, rahmenAus: !!s.rahmenAus, deko: saison.deko(s),
+      saison: d.saison, rolle, platz, wert: ((s.saisonStat || {})[d.saison.id] || {})[rolle] || 0,
+      archiv: (d.saisonArchiv || []).slice(0, 4) };
   }
 
   /* ---------- Wörterbuch ---------- */
@@ -255,7 +253,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     return { pin: d.raum.pin, seit: d.raum.seit, wechsel: d.raum.seit + PIN_DAUER, adressen: adressen(), bonjour: bonjour(),
       plattform: process.platform, port: o.port,
       sus: Object.keys(d.sus).length, gruppen: Object.keys(d.gruppen).length, geraeteHeute: zugaengeAktiv,
-      woche: spiel.isoWoche(), datenordner: speicher.ordner, fehler };
+      woche: spiel.isoWoche(), datenordner: speicher.ordner, fehler, saison: d.saison };
   }
   function lkSusListe() {
     const w = spiel.isoWoche();
@@ -263,7 +261,8 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
       const g = gruppeVon(s);
       const r = Object.values(s.modusStat || {}).reduce((a, x) => a + x[0], 0), f = Object.values(s.modusStat || {}).reduce((a, x) => a + x[1], 0);
       return { id: s.id, name: s.name, code: s.code, xp: s.xp, level: spiel.level(s.xp).level, wocheXp: spiel.wocheXp(s, w),
-        kampfpunkte: spiel.kampfpunkte(spiel.wocheXp(s, w)), streak: spiel.streakAktuell(s), gruppe: g ? g.name : "",
+        kampfpunkte: spiel.kampfpunkte(spiel.wocheXp(s, w)), streak: spiel.streakAktuell(s), gruppe: g ? g.name : "", gruppeId: g ? g.id : "",
+        team: d.teams[s.team] ? d.teams[s.team].name : "", rolle: saison.rolleVon(s), erfolge: (s.erfolge || []).length,
         quote: r + f ? Math.round(100 * r / (r + f)) : null, antworten: r + f, runden: s.runden || 0,
         letzteAktivitaet: s.letzteAktivitaet || 0, modusStat: s.modusStat || {}, best: s.best || {} };
     }).sort((a, b) => a.name.localeCompare(b.name));
@@ -276,7 +275,9 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
       .sort((a, b) => (b.falsch - b.richtig) - (a.falsch - a.richtig)).slice(0, 25);
     const wochen = Object.entries(s.wochen || {}).sort().slice(-10).map(([woche, xp]) => ({ woche, xp, kampfpunkte: spiel.kampfpunkte(xp) }));
     const tage = Object.entries(s.tage || {}).sort().slice(-21).map(([tag, xp]) => ({ tag, xp }));
-    return { ...lkSusListe().find(x => x.id === id), schwer, wochen, tage, powerups: spiel.powerups(s) };
+    return { ...lkSusListe().find(x => x.id === id), schwer, wochen, tage, powerups: spiel.powerups(s),
+      gruppenAuswahl: Object.values(d.gruppen).map(g => ({ id: g.id, name: g.name, anzahl: g.mitglieder.length })).sort((a, b) => a.name.localeCompare(b.name)),
+      saisonStat: ((s.saisonStat || {})[d.saison.id]) || {}, erfolgeListe: s.erfolge || [] };
   }
   function importiere(body) {
     const text = String(body.text || ""); let thema = String(body.thema || "").trim() || "Access 5";
@@ -299,8 +300,8 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     return { ok: true, neu: neu.length, uebersprungen };
   }
   function exportCsv() {
-    const kopf = ["Tiername", "Code", "XP gesamt", "Level", "XP diese Woche", "Kampfpunkte", "Streak", "Gruppe", "Antworten", "Quote %", "Runden", "Zuletzt aktiv"];
-    const zeilen = lkSusListe().map(s => [s.name, s.code, s.xp, s.level, s.wocheXp, s.kampfpunkte, s.streak, s.gruppe, s.antworten,
+    const kopf = ["Tiername", "Code", "XP gesamt", "Level", "XP diese Woche", "Kampfpunkte", "Streak", "Team", "Gruppe", "Rolle", "Antworten", "Quote %", "Runden", "Zuletzt aktiv"];
+    const zeilen = lkSusListe().map(s => [s.name, s.code, s.xp, s.level, s.wocheXp, s.kampfpunkte, s.streak, s.team, s.gruppe, s.rolle ? ROLLEN[s.rolle].name : "", s.antworten,
       s.quote ?? "", s.runden, s.letzteAktivitaet ? new Date(s.letzteAktivitaet).toLocaleString("de-DE") : ""]);
     return "﻿" + [kopf, ...zeilen].map(z => z.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n");
   }
@@ -314,28 +315,29 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     if (p === "/api/lk/bestenlisten") return json(res, 200, spiel.bestenlisten(d));
     if (p === "/api/lk/karte") return json(res, 200, karte.ansicht(null));
     if (p === "/api/lk/raid") return json(res, 200, raid.ansicht(null));
-    if (p === "/api/lk/karte/neue-saison" && post) { karte.neueSaison("Sektoren: neue Saison von der Lehrkraft gestartet"); return json(res, 200, karte.ansicht(null)); }
     let m = /^\/api\/lk\/sus\/(s[a-f0-9]+)(?:\/([\w-]+))?$/.exec(p);
     if (m) {
       const s = d.sus[m[1]]; if (!s) return json(res, 404, { ok: false, fehler: "nicht gefunden" });
       if (!m[2]) return json(res, 200, lkSusDetail(s.id));
       if (m[2] === "code-neu" && post) { s.code = zufallsZiffern(4); speicher.speichern(); return json(res, 200, { ok: true, code: s.code }); }
       if (m[2] === "abmelden" && post) { for (const [z, id] of Object.entries(d.geraete)) if (id === s.id) delete d.geraete[z]; speicher.speichern(); return json(res, 200, { ok: true }); }
-      if (m[2] === "aus-gruppe" && post) { verlasseGruppe(s); speicher.speichern(); return json(res, 200, { ok: true }); }
+      if (m[2] === "gruppe" && post) { const b = await leseJson(req); return json(res, 200, saison.verschieben(s, String(b.gruppe || ""))); }
+      if (m[2] === "rolle-zuruecksetzen" && post) { saison.rolleZuruecksetzen(s); return json(res, 200, { ok: true }); }
       if (m[2] === "loeschen" && post) {
-        verlasseGruppe(s);
+        saison.entfernen(s);
         for (const [z, id] of Object.entries(d.geraete)) if (id === s.id) delete d.geraete[z];
         delete d.sus[s.id];
         speicher.speichern(); speicher.protokoll(`Konto gelöscht: ${s.name} (Name wieder frei)`);
         return json(res, 200, { ok: true });
       }
     }
-    m = /^\/api\/lk\/gruppe\/(g[a-f0-9]+)\/aufloesen$/.exec(p);
-    if (m && post) {
-      const g = d.gruppen[m[1]]; if (!g) return json(res, 404, { ok: false });
-      for (const id of g.mitglieder) if (d.sus[id]) d.sus[id].gruppe = null;
-      delete d.gruppen[g.id]; karte.gruppeWeg(g.id); speicher.speichern(); speicher.protokoll(`Gruppe ${g.name} von der Lehrkraft aufgelöst`);
-      return json(res, 200, { ok: true });
+    if (p === "/api/lk/einteilen" && post) { saison.einteilen("auf Wunsch der Lehrkraft"); return json(res, 200, { ok: true }); }
+    if (p === "/api/lk/saison") {
+      const w = saison.rollenWertung(d.saison.id, 3);
+      return json(res, 200, { saison: d.saison, archiv: d.saisonArchiv || [],
+        rollen: Object.fromEntries(Object.entries(w).map(([r, l]) => [r, l.map(x => ({ name: x.s.name, wert: x.wert }))])),
+        teams: Object.values(d.teams).map(t => ({ ...t, gruppen: Object.values(d.gruppen).filter(g => g.team === t.id).map(g => ({ id: g.id, name: g.name,
+          mitglieder: g.mitglieder.map(id => d.sus[id]).filter(Boolean).map(m => ({ id: m.id, name: m.name, rolle: g.rollen[m.id] || null })) })) })) });
     }
     if (p === "/api/lk/vokabeln") {
       const zaehle = {}; for (const w of d.eigeneVokabeln) zaehle[w.thema] = (zaehle[w.thema] || 0) + 1;
@@ -355,7 +357,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
   async function susApi(req, res, p, url) {
     const post = req.method === "POST";
     const s = susVon(req);
-    if (p === "/api/ich") return json(res, 200, s ? { angemeldet: true, profil: spiel.profil(s) } : { angemeldet: false });
+    if (p === "/api/ich") return json(res, 200, s ? { angemeldet: true, profil: profil(s) } : { angemeldet: false });
     if (p === "/api/tiere") {
       const weg = vergebeneNamen();
       return json(res, 200, { tiere: inhalte.tiere.filter(t => !weg.has(t.name.toLowerCase())), vergeben: weg.size, gesamt: inhalte.tiere.length });
@@ -367,22 +369,34 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
 
     if (p === "/api/abmelden" && post) { const z = cookie(req, "vd_sus"); delete d.geraete[z]; speicher.speichern(); return json(res, 200, { ok: true }, { "Set-Cookie": keks("vd_sus", "0".repeat(48), 0) }); }
     if (p === "/api/auswahl") return json(res, 200, { themen: inhalte.themen(), grammatik: inhalte.grammatik.themen.map(t => ({ id: t.id, titel: t.titel, erklaerung: t.erklaerung })) });
-    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung, einsatz: b.einsatz ? String(b.einsatz) : null })); }
+    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung, einsatz: b.einsatz ? String(b.einsatz) : null, heilung: !!b.heilung })); }
     if (p === "/api/karte") return json(res, 200, karte.ansicht(s));
     if (p === "/api/karte/powerup" && post) { const b = await leseJson(req); return json(res, 200, karte.powerupEinsetzen(s, String(b.sektor || ""), String(b.powerup || ""))); }
     if (p === "/api/raid") return json(res, 200, raid.ansicht(s));
     if (p === "/api/antwort" && post) {
       const b = await leseJson(req);
       const r = runden.beantworte(s, String(b.runde || ""), String(b.antwort ?? "").slice(0, 200));
-      if (r.ok) { speicher.speichern(); r.profil = spiel.profil(s); }
+      if (r.ok) { speicher.speichern(); r.profil = profil(s); }
       return json(res, 200, r);
     }
     if (p === "/api/woerterbuch") { const r = woerterbuch(url.searchParams.get("q") || ""); return json(res, 200, Array.isArray(r) ? { woerter: r, falseFriends: [] } : r); }
-    if (p === "/api/bestenlisten") return json(res, 200, { ...spiel.bestenlisten(d), ich: s.name });
+    if (p === "/api/bestenlisten") {
+      const b = spiel.bestenlisten(d);
+      const rw = saison.rollenWertung(d.saison.id, 10);
+      return json(res, 200, { ...b, ich: s.name, saison: d.saison,
+        wocheSuS: mitDeko(b.wocheSuS), gesamt: mitDeko(b.gesamt), streak: mitDeko(b.streak),
+        modi: Object.fromEntries(Object.entries(b.modi).map(([k, v]) => [k, mitDeko(v)])),
+        gruppen: b.gruppen.map(g => ({ ...g, team: (d.teams[(d.gruppen[g.id] || {}).team] || {}).name || "" })),
+        rollen: Object.fromEntries(Object.entries(rw).map(([r, l]) => [r, l.map(x => ({ name: x.s.name, wert: x.wert, deko: saison.deko(x.s) }))])) });
+    }
     if (p === "/api/gruppe") return json(res, 200, gruppenInfo(s));
-    if (p === "/api/gruppe/gruenden" && post) return gruende(res, s, await leseJson(req));
-    if (p === "/api/gruppe/beitreten" && post) return beitreten(req, res, s, await leseJson(req));
-    if (p === "/api/gruppe/verlassen" && post) { verlasseGruppe(s); speicher.speichern(); return json(res, 200, { ok: true, ...gruppenInfo(s) }); }
+    if (p === "/api/rolle" && post) { const b = await leseJson(req); const r = saison.rolleWaehlen(s, String(b.rolle || "")); return json(res, 200, { ...r, ...gruppenInfo(s) }); }
+    if (p === "/api/erfolge") return json(res, 200, erfolgeInfo(s));
+    if (p === "/api/titel" && post) {
+      const b = await leseJson(req);
+      if (b.rahmenAus !== undefined) { s.rahmenAus = !!b.rahmenAus; speicher.speichern(); return json(res, 200, { ok: true, ...erfolgeInfo(s) }); }
+      return json(res, 200, { ...saison.titelWaehlen(s, b.erfolg ? String(b.erfolg) : null), ...erfolgeInfo(s) });
+    }
     return json(res, 404, { ok: false, fehler: "unbekannt" });
   }
 

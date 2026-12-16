@@ -1,0 +1,840 @@
+# Fakten für den Ladebildschirm: Tiername | Fakt (englisch, einfaches B1-Englisch, ein bis zwei Sätze)
+# Bei ausgestorbenen Arten auch „not-so-fun facts“: wie und wann sie verschwunden sind.
+# Neue Tiere in tiere.txt hier mit einem Fakt ergänzen. Fakten nur aufnehmen, wenn sie stimmen.
+Aardvark | Its name comes from Afrikaans and means "earth pig". It can dig a hole faster than a group of people with spades.
+Aardwolf | Although it looks like a small hyena, it eats almost only termites – up to 300,000 in a single night.
+Addax | This desert antelope can live for months without drinking. It gets water from the plants it eats.
+Adelie Penguin | Males give pebbles to females as a gift, because stones are needed to build nests on the ice.
+African Buffalo | When a lion attacks, a herd of buffalo often turns around and chases the lion away together.
+African Elephant | It is the largest land animal on Earth. Its ears work like air conditioning and help it to cool down.
+African Grey Parrot | These parrots are famous for copying human words. One called Alex learned more than 100 words.
+African Penguin | It is also called the "jackass penguin" because its call sounds like a donkey.
+African Wild Dog | Each one has a unique pattern of fur. Packs "vote" on when to go hunting by sneezing.
+Agouti | This rodent buries seeds and forgets some of them – which helps new rainforest trees to grow.
+Albatross | Some albatrosses can fly for hours without flapping their wings once. Their wings can be over 3 metres wide.
+Alligator | An alligator's eggs become male or female depending on the temperature of the nest.
+Alpaca | Alpacas hum to talk to each other, and they all use the same "toilet" spot in a field.
+Alpine Chough | This black bird lives higher in the mountains than almost any other bird – it has been seen near the top of Mount Everest.
+Alpine Ibex | It can climb almost vertical walls of rock and even dams to lick salt from the stones.
+Alpine Marmot | Marmots sleep for up to six months in winter. They whistle loudly to warn each other of eagles.
+Amazon River Dolphin | It is pink! Older males are often the pinkest. It can turn its neck, unlike most dolphins.
+American Bison | Around 1890 there were fewer than 1,000 left. Today, thanks to protection, there are hundreds of thousands again.
+American Crocodile | It can live in salt water and in fresh water, from Florida to South America.
+American Robin | It is much bigger than the European robin and is not closely related – settlers just liked its red breast.
+Amur Leopard | It is one of the rarest big cats in the world. Only around 100 live in the wild in Russia and China.
+Amur Tiger | Also called the Siberian tiger, it is the largest cat in the world and can survive at minus 40 degrees.
+Anaconda | The green anaconda is the heaviest snake in the world. It spends most of its time in water.
+Andean Bear | It is the only bear in South America. The light patterns on its face look like glasses.
+Andean Condor | With wings up to 3.3 metres wide, it is one of the largest flying birds. It can glide for hours without flapping.
+Angelfish | Freshwater angelfish come from the Amazon. Parents clean a leaf before they lay their eggs on it.
+Anglerfish | It lives in the deep sea and has a glowing "fishing rod" on its head to attract food in the dark.
+Angora Rabbit | Its soft fur grows all the time and is used for angora wool – one rabbit can give over a kilo per year.
+Ant | Ants together weigh about as much as all wild birds and mammals on Earth combined.
+Antarctic Krill | These tiny animals are only about 6 cm long, but whales, seals and penguins all depend on them.
+Anteater | It has no teeth, but its sticky tongue is up to 60 cm long and can flick 150 times a minute.
+Antelope | There are more than 90 kinds of antelope. The smallest is as tall as a cat.
+Arabian Oryx | It was extinct in the wild in 1972. Animals from zoos were set free again – a great conservation success.
+Arctic Char | It lives further north than any other freshwater fish.
+Arctic Fox | Its fur changes from brown in summer to white in winter, and its paws have fur on the bottom.
+Arctic Hare | It can run at over 60 km/h and sometimes hops on its back legs like a kangaroo.
+Arctic Tern | It has the longest migration of any animal: from the Arctic to the Antarctic and back every year.
+Arctic Wolf | It lives in such a cold, empty place that it has hardly ever been hunted by people.
+Armadillo | The nine-banded armadillo almost always has four identical babies – quadruplets!
+Asian Black Bear | It has a white "V" shape on its chest, which is why it is also called the moon bear.
+Asian Elephant | It is smaller than the African elephant and has smaller ears. Only some males have tusks.
+Atlantic Puffin | It can carry more than ten small fish in its beak at the same time.
+Atlantic Salmon | Salmon swim back to the river where they were born to lay their eggs – sometimes jumping up waterfalls.
+Australian Pelican | It has the longest beak of any bird – up to 50 cm.
+Avocet | Its long beak curves upwards, and it swings it from side to side in the water to catch food.
+Axolotl | It can grow back lost legs, parts of its heart and even parts of its brain. In the wild it lives only in one lake area near Mexico City.
+Aye-Aye | This lemur taps on trees with a very long middle finger and listens for insects inside.
+Baboon | Baboons live in big groups called "troops" and use more than 30 different sounds to communicate.
+Bactrian Camel | It has two humps. The humps store fat, not water.
+Badger | Badgers dig huge underground homes called setts. Some setts are used by badger families for over 100 years.
+Bald Eagle | It is the national bird of the USA. It is not really bald – it has white feathers on its head.
+Banded Mongoose | Groups protect each other: they even attack snakes or leopards together.
+Bandicoot | This small Australian marsupial has one of the shortest pregnancies of any mammal: only about 12 days.
+Bank Vole | This small rodent is a favourite meal of owls, weasels and foxes in European forests.
+Barbary Macaque | It is the only wild monkey in Europe – a small group lives on the Rock of Gibraltar.
+Barn Owl | It can catch mice in total darkness just by listening. Its face works like a satellite dish for sound.
+Barn Swallow | Swallows from Germany fly about 10,000 km to southern Africa every autumn.
+Barracuda | It can swim at over 40 km/h in short bursts and has two rows of sharp teeth.
+Basilisk | This lizard can run across water on its back legs, which is why it is called the "Jesus Christ lizard".
+Basking Shark | It is the second biggest fish in the world, but it only eats plankton and is harmless to people.
+Bat | Bats are the only mammals that can really fly. Some species eat over 1,000 insects in one hour.
+Bat-Eared Fox | Its huge ears help it to hear termites and beetles moving under the ground.
+Bearded Dragon | This Australian lizard waves one arm to show other dragons that it is friendly.
+Bearded Vulture | Its diet is 80 % bones. It drops big bones from great heights onto rocks to break them.
+Beaver | Beavers can change a whole landscape by building dams. The largest beaver dam is visible from space.
+Bee | A honeybee has to visit about two million flowers to make one jar of honey.
+Beech Marten | It sometimes climbs into cars and chews on cables – a real problem for drivers in Germany.
+Beetle | About one in four of all known animal species on Earth is a beetle.
+Beluga | This white whale can make so many sounds that sailors called it the "sea canary".
+Bengal Cat | This breed comes from crossing pet cats with wild leopard cats. Many Bengal cats love water.
+Bengal Tiger | It is the national animal of India and Bangladesh. No two tigers have the same stripes.
+Bichon | This small white dog was popular on ships and in royal courts in Europe hundreds of years ago.
+Bighorn Sheep | Males run at each other at over 30 km/h and crash their heavy horns together.
+Binturong | Also called the bearcat, it smells like popcorn!
+Bison | The European bison was extinct in the wild in 1927. Today it lives again in forests in Poland and other countries.
+Black Bear | Black bears can be brown, cinnamon or even white – the name does not always fit.
+Black Grouse | In spring, males meet at a special place and dance and bubble to impress the females.
+Black Kite | In Australia, some kites are said to pick up burning sticks and drop them to start new fires and drive out prey.
+Black Mamba | It is not black on the outside – the name comes from the black colour inside its mouth.
+Black Panther | It is not a separate species: it is a leopard or jaguar with very dark fur. You can sometimes still see the spots.
+Black Rhino | It has a pointed lip that works like a finger to pick leaves from bushes.
+Black Stork | Unlike the white stork, it is very shy and lives hidden in deep forests.
+Black Swan | It comes from Australia. Europeans long thought all swans were white, so a "black swan" meant something impossible.
+Blackbird | Blackbirds are among the first birds to sing in the morning – sometimes when it is still dark.
+Blackcap | Some German blackcaps now spend the winter in Britain instead of Spain – a new travel route that developed in only a few decades.
+Blobfish | It only looks like a sad blob when it is out of the water. In the deep sea, it looks like a normal fish.
+Blue Crab | Its scientific name means "beautiful swimmer that tastes good".
+Blue Jay | It can copy the call of a hawk to scare other birds away from food.
+Blue Morpho | Its wings are not blue because of colour, but because of tiny structures that reflect light.
+Blue Tang | This is the fish that "Dory" in Finding Nemo is based on.
+Blue Whale | It is the largest animal that has ever lived – even bigger than any dinosaur. Its heart is as big as a small car.
+Blue-Ringed Octopus | It is only the size of a golf ball, but its poison is one of the strongest in the sea.
+Bluefin Tuna | It is warm-blooded, unlike most fish, and can swim across the whole Atlantic.
+Boa | Boas do not have poison. They give birth to live babies instead of laying eggs.
+Bobcat | It is named after its short "bobbed" tail.
+Bobolink | It flies about 20,000 km every year between North and South America.
+Bonefish | It is so fast and strong that anglers call it the "grey ghost".
+Bongo | This forest antelope has white stripes that help it to hide in the light and shadow of the jungle.
+Bonobo | Bonobos solve conflicts with friendship instead of fighting. They are, together with chimpanzees, our closest relatives.
+Border Collie | It is often called the most intelligent dog breed. One border collie learned the names of over 1,000 toys.
+Bornean Orangutan | It only lives on the island of Borneo and has lost much of its forest to palm oil plantations.
+Bottlenose Dolphin | Dolphins give each other "names" – a special whistle for each individual.
+Box Jellyfish | It has eyes – 24 of them – even though it has no brain.
+Brown Bear | Before winter, a brown bear can eat around 40 kilos of food in a day.
+Brown Hare | In spring, hares "box" each other. It is usually a female telling a male to go away.
+Brown Pelican | It dives head-first into the sea from heights of up to 20 metres to catch fish.
+Brown Trout | Trout need cold, clean water, so they show that a river is healthy.
+Budgerigar | Wild budgies in Australia are green. All the blue and yellow ones were bred by people.
+Buffalo | Water buffalo help farmers in Asia to work in rice fields. There are over 200 million of them.
+Bullfinch | Young bullfinches can learn to whistle melodies from people.
+Bullfrog | Its call is so loud and deep that it sounds like a cow mooing.
+Bumblebee | Bumblebees can fly when it is too cold for honeybees, because they shiver to warm their bodies.
+Burrowing Owl | It lives underground and can copy the sound of a rattlesnake to scare enemies.
+Bush Baby | Its name comes from its cry, which sounds like a crying baby. It can jump over 2 metres high.
+Bush Dog | This short-legged wild dog from South America can swim and dive well – it even has webbed feet.
+Butterfly | Butterflies taste with their feet.
+Buzzard | The common buzzard is the most common bird of prey in Germany. You often see it sitting on fence posts.
+Caiman | The spectacled caiman has a bony ridge between its eyes that looks like glasses.
+California Condor | In 1987 only 27 were left, and all were caught for breeding. Today over 500 exist again.
+California Sea Lion | Sea lions can "walk" on land by turning their back flippers forwards – seals cannot.
+Camel | A thirsty camel can drink over 100 litres of water in just a few minutes.
+Camel Spider | Despite its name, it is not a real spider and it does not eat camels.
+Canada Goose | They fly in a V shape to save energy, and they take turns at the front.
+Canada Lynx | Its huge furry paws work like snowshoes. Its life is closely linked to the snowshoe hare.
+Cape Buffalo | Hunters call it "black death", because it is one of the most dangerous animals in Africa.
+Capercaillie | This big forest bird is very rare in Germany and lives mostly in the Black Forest and the Alps. Males "sing" with clicking and popping sounds.
+Capybara | It is the largest rodent in the world, and other animals often sit on its back to relax.
+Caracal | It can jump up to 3 metres high to catch birds in the air.
+Cardinal | Only the males are bright red. The female is brown with red parts.
+Caribou | Caribou (reindeer) travel further on land each year than any other mammal.
+Carp | Carp can live for more than 50 years. They were brought to Europe by the Romans as food.
+Cassowary | It has a dagger-like claw on each foot and is often called the most dangerous bird in the world.
+Catfish | Catfish have taste buds all over their bodies – they are like swimming tongues.
+Cave Salamander | Some cave salamanders are blind and white because they never see daylight.
+Centipede | "Centipede" means "100 feet", but no centipede has exactly 100 legs – the number is always odd.
+Chaffinch | Chaffinches in different areas sing with different "accents".
+Chameleon | Chameleons change colour mostly to show their mood and to control their temperature, not only to hide.
+Chamois | This mountain goat-antelope can jump 2 metres high and 6 metres far on steep rocks.
+Cheetah | It is the fastest land animal: up to about 110 km/h – but only for 20–30 seconds.
+Chickadee | The more "dee" notes it adds to its call, the more dangerous the enemy is.
+Chicken | There are more chickens on Earth than any other bird – over 20 billion.
+Chiffchaff | It is named after its song, which sounds like "chiff-chaff-chiff-chaff".
+Chimpanzee | Chimpanzees use tools: they fish for termites with sticks and crack nuts with stones.
+Chinchilla | Its fur is so thick that fleas cannot live in it. To stay clean, it takes dust baths.
+Chinstrap Penguin | It takes thousands of very short naps per day – each only about four seconds long.
+Chipmunk | Its cheek pouches can stretch to three times the size of its head.
+Chital | This spotted deer from India often follows monkeys to eat the fruit they drop.
+Cicada | Some cicadas live underground for 17 years before they come out to sing and mate.
+Cichlid | Many cichlids carry their eggs and babies inside their mouths to keep them safe.
+Clouded Leopard | It has the longest canine teeth compared to body size of any living cat.
+Clownfish | All clownfish are born male. The biggest fish in the group can change into a female.
+Coati | This relative of the raccoon walks with its long tail held straight up in the air.
+Cobra | A cobra spreads its neck into a "hood" when it feels threatened.
+Cockatoo | Cockatoos in Sydney have learned to open rubbish bins – and they teach each other how to do it.
+Coconut Crab | It is the largest land crab in the world and can open coconuts with its claws.
+Coho Salmon | Young coho salmon spend a year in a river before they swim out to the Pacific Ocean.
+Collared Dove | In 1900 it did not live in Germany. It spread from Asia across all of Europe in just a few decades.
+Comet Moth | This moth from Madagascar has very long tails on its wings. As an adult, it cannot eat at all.
+Common Frog | In winter, it can survive at the bottom of a pond, breathing through its skin.
+Common Loon | Its calls sound like wild laughter or wolf howls across North American lakes.
+Common Toad | Toads walk back to the pond where they were born – some towns close roads in spring to help them cross.
+Condor | Condors can fly over 200 km in a day while hardly flapping their wings.
+Coral Snake | It has red, yellow and black bands. The bright colours warn enemies that it is poisonous.
+Corgi | Corgis were bred in Wales to herd cows. Queen Elizabeth II owned more than 30 of them.
+Cormorant | Its feathers are not completely waterproof, so it often stands with its wings open to dry them.
+Corn Snake | It is named after old corn stores, where it hunted mice.
+Cottontail | Its tail looks like a ball of cotton – that is where the name comes from.
+Cougar | It holds the world record for the animal with the most names – over 40 in English alone.
+Cow | Cows have best friends and get stressed when they are separated from them.
+Coyote | Coyotes now live in big cities like Chicago and Los Angeles.
+Coypu | This South American rodent was brought to Europe for its fur and now lives wild along German rivers.
+Crab | Most crabs walk sideways because of the way their legs bend.
+Crane | Cranes dance – jumping, bowing and throwing sticks – to find and keep a partner.
+Crested Gecko | It was thought to be extinct until it was found again in 1994 on New Caledonia.
+Crested Newt | In spring, males grow a tall wavy crest on their back to impress the females.
+Cricket | You can roughly calculate the temperature by counting how often a cricket chirps.
+Crocodile | Crocodiles cannot stick out their tongues, and they swallow stones to help them dive and digest food.
+Crossbill | Its beak tips cross over each other – perfect for opening pine cones.
+Crow | Crows can recognise human faces and remember people who were unkind to them for years.
+Crowned Crane | It has a crown of golden feathers and is the national bird of Uganda.
+Cuckoo | The cuckoo lays its eggs in other birds' nests and lets them raise its babies.
+Curlew | Its beak is long and curved downwards – perfect for pulling worms out of mud.
+Cuttlefish | It can change the colour and pattern of its skin in less than a second.
+Dachshund | It was bred in Germany to hunt badgers – "Dachs" is the German word for badger.
+Dall Sheep | It lives in the mountains of Alaska and has big curled horns.
+Dalmatian | Dalmatian puppies are born completely white. The spots come later.
+Damselfly | Unlike dragonflies, damselflies fold their wings along their body when they rest.
+Darwin's Frog | The father keeps the tadpoles in his vocal sac until they are small frogs.
+Death's-Head Hawkmoth | The pattern on its back looks like a skull. It can squeak loudly and steals honey from beehives.
+Desert Tortoise | It can store water in its body and live a year without drinking.
+Dhole | This Asian wild dog whistles to keep its pack together in the forest.
+Diamondback Terrapin | It is the only turtle in North America that lives in brackish water, a mix of sea water and fresh water.
+Dingo | Dingoes cannot bark like dogs – they howl instead.
+Dipper | This songbird walks underwater on the bottom of streams to find insects.
+Discus | Discus parents feed their babies with a special milk-like slime from their skin.
+Dolphin | Dolphins sleep with only half of their brain at a time, so they can keep breathing.
+Dolphin Fish | It is also called mahi-mahi. It is not a dolphin at all, but a very colourful fish.
+Donkey | Donkeys have a great memory and can recognise places and other donkeys after 25 years.
+Dormouse | Dormice sleep for up to seven months of the year.
+Dotterel | In this bird species, the female is more colourful and the male sits on the eggs.
+Dove | Doves were used to carry messages in wars, and some received medals.
+Dragonfly | Dragonflies catch about 95 % of the insects they hunt – one of the best hunters in the animal world.
+Dromedary | It has one hump and can lose about a quarter of its body weight in water and survive.
+Duck | A duck's feathers are so waterproof that the water under them stays dry.
+Dugong | Dugongs are related to elephants. Sailors may have thought they were mermaids.
+Dung Beetle | Some dung beetles use the Milky Way to find their way at night.
+Dunnock | This small brown bird often lives in complicated families with two males and one female.
+Dusky Dolphin | It is famous for its acrobatic jumps and flips out of the water.
+Dwarf Mongoose | It is the smallest carnivore in Africa and lives in groups led by a female.
+Eagle Owl | It is the largest owl in Europe and can even catch foxes and young deer.
+Eagle Ray | It sometimes jumps completely out of the water. Nobody knows exactly why.
+Earthworm | Earthworms have no eyes and no lungs. They breathe through their skin.
+Eastern Bluebird | Many people in the USA build nest boxes to help this blue bird.
+Echidna | It is a mammal that lays eggs, just like the platypus.
+Eel | European eels swim thousands of kilometres to the Sargasso Sea to lay their eggs.
+Egret | In the past, egrets were hunted for their beautiful feathers, which were used on hats.
+Eider | Its soft down feathers are collected from nests and used in very warm duvets.
+Eland | It is the largest antelope and can jump over 2 metres high from standing.
+Electric Eel | It is not really an eel and can produce electric shocks of over 800 volts.
+Elephant Seal | Males can weigh 4 tonnes and have a big nose that they use to make loud sounds.
+Elephant Shrew | It is not a shrew – it is more closely related to elephants.
+Elk | In North America, "elk" is a kind of large deer. In Britain, "elk" means a moose.
+Emerald Tree Boa | Its babies are often red or orange and turn green when they grow up.
+Emperor Moth | The male can smell a female from several kilometres away.
+Emperor Penguin | Males keep the egg warm on their feet for about two months in the Antarctic winter without eating.
+Emperor Tamarin | This small monkey has a long white moustache.
+Emu | Emus cannot walk backwards. They appear on the Australian coat of arms.
+Ermine | The ermine is a stoat in its white winter fur. Only the tip of its tail stays black.
+Eurasian Lynx | It is the largest wild cat in Germany and has returned to some forests here.
+European Bee-Eater | This colourful bird catches bees in the air and rubs them on a branch to remove the sting.
+European Bison | It is the heaviest land animal in Europe. All of today's animals come from just 12 that survived in zoos.
+European Hedgehog | A hedgehog has about 6,000 spines. Never give it milk – it makes hedgehogs ill.
+European Otter | Otters were almost gone from many German rivers but are now coming back.
+European Robin | Robins sing in winter too, and they often follow gardeners to catch worms.
+Fairy Penguin | It is the smallest penguin in the world – only about 30 cm tall.
+Falcon | The peregrine falcon is the fastest animal on Earth when it dives: over 300 km/h.
+Fallow Deer | The Normans brought it to Britain. Males have wide, flat antlers.
+Fennec Fox | Its huge ears help it to lose heat in the desert and to hear animals under the sand.
+Ferret | Ferrets do a funny jumping "war dance" when they are excited.
+Fiddler Crab | Males have one very big claw that they wave to impress females.
+Fieldfare | Fieldfares defend their nests by flying at enemies and pooping on them.
+Fin Whale | It is the second largest animal on Earth and one of the fastest whales.
+Fire Salamander | Its black and yellow colours warn enemies that its skin is poisonous.
+Firecrest | Together with the goldcrest, it is the smallest bird in Europe – it weighs about 5 grams.
+Firefly | Fireflies make light without heat – almost 100 % of their energy becomes light.
+Fishing Cat | This cat loves water and catches fish with its paws. It even has slightly webbed feet.
+Flamingo | Flamingos are pink because of the food they eat. They are born grey.
+Flounder | It starts life like a normal fish. Then one eye moves to the other side of its head.
+Flying Fish | It can glide over 50 metres through the air to escape from enemies.
+Flying Fox | This large bat can have wings over 1.5 metres wide. It eats fruit, not insects.
+Flying Squirrel | It cannot really fly. It glides from tree to tree with skin between its legs.
+Fossa | It is the largest predator on Madagascar and mainly hunts lemurs.
+Fox Terrier | It was bred in England to chase foxes out of their holes.
+Frigatebird | It can stay in the air for weeks. It sleeps while flying.
+Frilled Lizard | When it is scared, it opens a big frill around its neck and runs away on its back legs.
+Fruit Bat | Fruit bats help plants by spreading their seeds. Bananas and mangos depend on them in some places.
+Fur Seal | Its fur is very thick – about 50,000 hairs on one square centimetre.
+Galapagos Penguin | It is the only penguin that lives on the equator – it hides in the shade and swims in cold ocean currents.
+Galapagos Tortoise | It can live for more than 150 years and go for a year without food or water.
+Gannet | It dives into the sea at about 90 km/h. Air sacs in its head protect it like a crash helmet.
+Gaur | The gaur, or Indian bison, is the largest wild cattle in the world.
+Gazelle | When a gazelle sees a predator, it sometimes jumps high with stiff legs to show that it is fit and fast.
+Gecko | Geckos can walk on glass and ceilings thanks to millions of tiny hairs on their toes.
+Gemsbok | This desert antelope can let its body get hotter during the day to save water.
+Gentoo Penguin | It is the fastest swimming penguin: up to 36 km/h.
+Gerbil | Gerbils thump their back feet on the ground to warn each other.
+Gerenuk | Its name means "giraffe-necked" in Somali. It stands on its back legs to reach leaves.
+Gharial | This crocodile has a very long thin snout, and males have a round lump on the tip.
+Ghost Crab | It can run very fast – about 4 metres per second – and changes colour to match the sand.
+Giant Anteater | It sleeps up to 15 hours a day and covers itself with its big bushy tail like a blanket.
+Giant Clam | It can weigh over 200 kilos and live for more than 100 years.
+Giant Otter | It can be almost 2 metres long and lives in family groups in the Amazon.
+Giant Panda | A panda eats bamboo for 10–16 hours a day – up to 38 kilos of it.
+Giant Squid | It has the biggest eyes in the animal world – as big as a dinner plate.
+Giant Tortoise | Giant tortoises on Aldabra and Galapagos are some of the longest-living animals on land.
+Gibbon | Gibbons swing through the trees with their long arms at up to 55 km/h. Couples sing duets.
+Gila Monster | It is one of the few poisonous lizards. A medicine for diabetes was developed from its spit.
+Gila Woodpecker | It makes holes in giant cactuses to nest in. Later, other birds use the holes too.
+Giraffe | A giraffe has the same number of neck bones as a human: seven.
+Glass Frog | Its skin is so see-through that you can see its heart beating.
+Glow-Worm | It is not a worm but a beetle. The females glow to attract males.
+Gnu | Over a million gnus (wildebeest) travel in a giant circle through the Serengeti every year.
+Goat | Goats have rectangular pupils, which helps them to see almost all around them.
+Goby | Some gobies live together with blind shrimps and warn them of danger.
+Goldcrest | It is one of the smallest birds in Europe and weighs only 5–6 grams – about as much as a sugar cube.
+Golden Eagle | It can see a rabbit from more than 3 kilometres away.
+Golden Jackal | It is spreading into Germany from south-east Europe – the first one was seen here in 1997.
+Golden Lion Tamarin | Fewer than 200 were left in the 1970s. Thanks to protection, there are now several thousand in Brazil.
+Golden Pheasant | It comes from China and has bright gold, red and orange feathers.
+Golden Retriever | It was bred in Scotland in the 1800s to bring back birds from water.
+Goldfinch | A group of goldfinches is called a "charm".
+Goldfish | Goldfish can remember things for months, not just three seconds.
+Goose | Geese stay with the same partner for many years and protect each other.
+Gopher | Pocket gophers carry food in fur-lined pockets on the outside of their cheeks.
+Gopher Tortoise | Its burrows are used as homes by over 300 other species.
+Gorilla | Gorillas can learn sign language. A gorilla called Koko knew over 1,000 signs.
+Goshawk | It can fly fast through thick forests, twisting between the trees.
+Grass Snake | When it is in danger, it plays dead – and even lets its tongue hang out.
+Grasshopper | Grasshoppers hear with "ears" on their bellies.
+Great Crested Grebe | Couples do a famous dance in which they offer each other water plants.
+Great Hornbill | The female walls herself into a tree hole for months, and the male feeds her through a small gap.
+Great White Shark | It can smell one drop of blood in 100 litres of water.
+Greater Kudu | The males' spiral horns can grow up to 1.8 metres long.
+Green Anole | It can change from green to brown, a bit like a chameleon.
+Green Sea Turtle | It is called "green" because of the colour of its fat, not its shell.
+Green Woodpecker | It eats mostly ants and spends a lot of time on the ground, not in trees.
+Grey Heron | It can stand completely still in the water for a long time and then strike like lightning.
+Grey Seal | Grey seal pups are born with white fur and cannot swim for their first weeks.
+Grey Squirrel | It came from North America to Britain and has replaced the red squirrel in many areas.
+Grey Wolf | Wolves came back to Germany in 2000. Today there are more than 200 packs.
+Grizzly Bear | A grizzly can smell food from several kilometres away.
+Groundhog | In the USA, people watch a groundhog on 2 February to "predict" if spring is coming early.
+Grouse | The red grouse is found only in Britain and Ireland.
+Guanaco | It is the wild ancestor of the llama and spits when it is angry.
+Guillemot | Its eggs are pointed at one end so that they roll in a circle and do not fall off cliffs.
+Guinea Fowl | Farmers keep guinea fowl because they eat ticks and make a lot of noise when strangers arrive.
+Guinea Pig | It is not a pig and does not come from Guinea – it comes from the Andes in South America.
+Gull | Some gulls drop shells onto roads or rocks to break them open.
+Guppy | Guppies were taken to many countries to eat mosquito larvae and fight malaria.
+Haddock | It has a dark spot behind its head, sometimes called "the devil's thumbprint".
+Hairy Frog | When it is attacked, it breaks its own toe bones to make claws come out of its skin.
+Halibut | It is one of the biggest flatfish and can be over 2 metres long.
+Hammerhead Shark | Its wide head works like a metal detector to find fish hidden in the sand.
+Hamster | The name comes from the German word "hamstern" – to store food.
+Harbor Seal | Seals can sleep underwater and come up to breathe without waking.
+Harbour Porpoise | It is the only whale species that lives in the North Sea and Baltic Sea all year.
+Hare | A newborn hare can see and has fur, while a newborn rabbit is blind and naked.
+Harlequin Duck | It lives in wild, fast rivers where most ducks would never go.
+Harpy Eagle | Its claws are as big as a bear's. It catches monkeys and sloths in the rainforest.
+Harrier | Harriers fly low over fields and use their owl-like faces to hear mice.
+Harvest Mouse | It is one of the smallest rodents in Europe and builds round nests from grass in tall plants.
+Hawk | Some birds of prey can see ultraviolet light, which helps them to find the urine trails of mice.
+Hawksbill Turtle | It eats sponges that would be poisonous for most other animals.
+Hazel Dormouse | It sleeps from about October to April – more than half of its life is spent asleep.
+Hedgehog | Hedgehogs are immune to some snake poisons.
+Hercules Beetle | It is one of the strongest animals for its size and can lift many times its own weight.
+Hermit Crab | When it grows, it moves to a bigger shell. Sometimes crabs form a line and swap shells.
+Heron | Some herons use bread or feathers as bait to catch fish.
+Herring | Herring talk to each other by releasing bubbles from their bottoms.
+Highland Cow | Its long hair protects it from cold, wet Scottish winters.
+Hippopotamus | Hippos produce a red oily liquid that works like sunscreen. They cannot really swim – they walk on the river bottom.
+Hoatzin | Its chicks have claws on their wings to climb back into trees.
+Honey Badger | It is famous for being fearless – it even attacks lions and poisonous snakes.
+Hoopoe | Its name copies its call: "oop-oop-oop".
+Hornbill | Its big beak is light because it is mostly hollow.
+Horned Lizard | When it is in danger, it can squirt blood from its eyes.
+Horned Owl | The "horns" are just feathers, not ears.
+Horse | Horses can sleep standing up because their legs can lock.
+Horseshoe Crab | It is older than the dinosaurs, and its blue blood is used to test medicines.
+House Martin | It builds its nest from tiny balls of mud under the roofs of houses.
+House Sparrow | Sparrows have been disappearing from many big cities in Europe.
+Howler Monkey | It is one of the loudest land animals – you can hear it up to 5 km away.
+Humboldt Penguin | It lives on the coasts of Peru and Chile and nests in old seabird poop.
+Hummingbird | It is the only bird that can fly backwards. Its heart beats up to 1,200 times per minute.
+Humpback Whale | Male humpbacks sing long songs that change a little every year.
+Husky | Huskies can run over 150 km in a day pulling a sled.
+Hyacinth Macaw | It is the largest flying parrot and can crack very hard nuts with its beak.
+Hyena | Hyenas are not related to dogs; they are closer to cats and mongooses.
+Iberian Lynx | In 2002 fewer than 100 were left. Today over 2,000 live in Spain and Portugal again.
+Ibis | In ancient Egypt, the ibis was a holy bird, and millions were made into mummies.
+Icefish | It has no red blood cells, so its blood is almost clear.
+Iguana | Iguanas have a "third eye" on top of their heads that can see light and shadows.
+Impala | Impalas can jump 3 metres high and 10 metres far.
+Indian Rhino | It has one horn and skin with folds that look like armour plates.
+Indri | It is the largest lemur and sings loud songs that sound like whales.
+Irish Wolfhound | It is the tallest dog breed – standing on its back legs, it can be over 2 metres tall.
+Jacana | Its very long toes let it walk on water lily leaves.
+Jackal | Jackal couples stay together for life and share all the work.
+Jackdaw | Jackdaws look into each other's eyes to communicate.
+Jaguar | It has the strongest bite of all big cats and can bite through a turtle's shell.
+Jaguarundi | This wild cat from the Americas looks more like a weasel or an otter.
+Japanese Macaque | These "snow monkeys" sit in hot springs in winter to keep warm.
+Javan Rhino | It is one of the rarest large animals on Earth – fewer than 80 live in one national park in Indonesia.
+Jay | Jays bury thousands of acorns in autumn and so help to plant new oak forests.
+Jellyfish | Jellyfish have no brain, no heart and no bones. One species can even turn itself young again.
+Jerboa | This tiny desert rodent hops like a kangaroo and has very long back legs.
+Jumping Spider | It has excellent eyesight and can jump many times its body length.
+Kakapo | It is a flightless, night-active parrot from New Zealand. Every single one has a name.
+Kakariki | This small green parrot from New Zealand often looks for food on the ground.
+Kangaroo | A baby kangaroo is only about 2 cm long when it is born.
+Katydid | It looks exactly like a leaf – some even have "brown spots" like old leaves.
+Kea | This mountain parrot from New Zealand is very clever and loves to pull rubber off cars.
+Keel-Billed Toucan | Its huge colourful beak is light and helps it to lose heat.
+Kelp Gull | Some kelp gulls peck at whales' backs to eat their skin and fat.
+Kestrel | It can hover in the air in one place while looking for mice.
+Kiang | This wild donkey lives on the high plains of Tibet.
+Killer Whale | Orcas are actually the largest kind of dolphin. Different groups have their own "dialects".
+King Cobra | It is the longest poisonous snake in the world – up to 5.5 metres – and builds a nest for its eggs.
+King Penguin | Parents find their own chick among thousands just by its call.
+Kingfisher | Japanese engineers copied its beak to make the Shinkansen bullet train quieter.
+Kingsnake | It eats other snakes, even poisonous rattlesnakes.
+Kinkajou | It is related to raccoons and uses its long tongue to eat honey and fruit.
+Kittiwake | Its name copies its call: "kitti-waaake".
+Kiwi | A kiwi egg is huge: about 20 % of the mother's body weight.
+Klipspringer | This small antelope walks on the tips of its hooves on rocks, like a ballet dancer.
+Koala | Koalas sleep up to 20 hours a day because their food – eucalyptus leaves – gives very little energy.
+Koi | One famous koi in Japan, called Hanako, was said to be over 200 years old.
+Komodo Dragon | It is the largest lizard in the world – up to 3 metres long.
+Kookaburra | Its call sounds like loud human laughter.
+Kowari | This small Australian marsupial lives in deserts and gets most of its water from its food.
+Krill | Krill glow in the dark.
+Kudu | Kudus can jump over fences that are more than 2 metres high.
+Ladybird | A ladybird can eat up to 5,000 aphids in its life – a gardener's best friend.
+Lammergeier | It is another name for the bearded vulture. It was set free in the German Alps again in 2021.
+Lapwing | It pretends to have a broken wing to lead enemies away from its nest.
+Leaf-Cutter Ant | These ants do not eat the leaves – they use them to grow a fungus in their nests.
+Leafy Seadragon | It looks exactly like floating seaweed. The father carries the eggs.
+Leatherback Turtle | It is the largest turtle and can dive over 1,000 metres deep.
+Lemming | The story that lemmings jump off cliffs together is a myth – it was faked for a film.
+Lemon Shark | It is named after its yellow skin. Young sharks grow up in mangrove forests.
+Lemur | Lemurs only live naturally on the island of Madagascar.
+Leopard | Leopards often carry their food up into trees so that lions and hyenas cannot steal it.
+Leopard Gecko | It can drop its tail to escape and then grow a new one.
+Leopard Seal | It is one of the top predators in the Antarctic and hunts penguins.
+Lesser Kudu | It is very shy and hides in thick bushes in East Africa.
+Lion | A lion's roar can be heard up to 8 km away.
+Lionfish | It comes from the Pacific but now lives in the Caribbean, where it is a big problem for local fish.
+Little Owl | It was the symbol of the goddess Athena and appears on old Greek coins.
+Llama | Llamas were used by the Incas to carry loads through the Andes.
+Lobster | Lobsters taste with their legs and can live for over 100 years.
+Long-Eared Owl | Its "ears" are only feathers. In winter, many sleep together in one tree.
+Loris | The slow loris is one of the only poisonous mammals.
+Lovebird | Lovebirds are small parrots that sit close together with their partner.
+Lowland Gorilla | It lives in the rainforests of Central Africa and eats about 18 kilos of plants a day.
+Lungfish | It can live for years in dried mud, breathing air.
+Lynx | The tufts on its ears may help it to hear better.
+Lyrebird | It can copy almost any sound – other birds, chainsaws and even camera clicks.
+Macaw | Macaws eat clay from river banks, maybe to protect their stomachs from poisons in seeds.
+Mackerel | Mackerel must keep swimming all the time to breathe.
+Magellanic Penguin | It is named after the explorer Ferdinand Magellan, who saw it in 1520.
+Magpie | Magpies can recognise themselves in a mirror – very rare for birds.
+Malayan Tapir | Its black and white colour makes it hard to see in the moonlit forest.
+Mallard | Almost all farm ducks come from the wild mallard.
+Manatee | Manatees are related to elephants and spend up to eight hours a day eating sea grass.
+Mandarin Duck | Its chicks jump from nests high up in trees to the ground on their first day.
+Mandrill | It is the largest monkey in the world and has a bright red and blue face.
+Maned Wolf | It looks like a fox on stilts and eats a lot of fruit.
+Manta Ray | Its brain is one of the biggest of all fish, and it may recognise itself in a mirror.
+Mantis Shrimp | It punches so fast that tiny bubbles form in the water and flash with light and heat.
+Mara | This rodent from Argentina looks like a small deer or a long-legged rabbit.
+Marabou Stork | It is sometimes called the "undertaker bird" because of its dark back and long legs.
+Marbled Polecat | When it is scared, it raises its tail and gives off a very bad smell.
+Margay | It can turn its back feet around and climb down trees head first.
+Markhor | It is the national animal of Pakistan and has huge spiral horns.
+Marmot | Marmots whistle loudly to warn their family of danger.
+Marsh Harrier | Males pass food to females in the air – one drops it, the other catches it.
+Marten | Martens are fast climbers and can jump from tree to tree.
+Masked Owl | It hunts at night in Australia and has a heart-shaped face.
+Meadowlark | It is the state bird of six US states.
+Meerkat | While the group eats, one meerkat stands guard and calls if danger comes.
+Merlin | This small falcon was the favourite hunting bird of noble women in the Middle Ages.
+Mexican Wolf | It was almost extinct in the wild, but some were set free again in 1998.
+Midge | Some midges beat their wings over 1,000 times per second.
+Milk Snake | People once thought it drank milk from cows – this is not true.
+Mink | The American mink escaped from fur farms and now lives wild in Europe.
+Minke Whale | It is the smallest of the great baleen whales.
+Mockingbird | It can copy the songs of dozens of other birds and even car alarms.
+Mole | A mole can dig a tunnel up to 20 metres long in one day.
+Monarch Butterfly | Every year, millions fly up to 4,000 km to Mexico for the winter.
+Mongoose | Some mongooses can fight cobras and survive their bites.
+Monitor Lizard | Monitor lizards are very clever for reptiles – in tests, some learned to count up to six.
+Moon Jellyfish | It is the jellyfish you most often see in the Baltic Sea. It does not sting people much.
+Moorhen | Older brothers and sisters help their parents feed the new chicks.
+Moose | It is the largest deer in the world. Its antlers can be 2 metres wide.
+Moray Eel | It has a second pair of jaws in its throat that pull its food inside.
+Mosquito | Only female mosquitoes bite. They need the blood for their eggs.
+Mountain Goat | It is not a real goat – it is more closely related to antelopes.
+Mountain Gorilla | Only around 1,000 live in the wild, in the mountains of Central Africa.
+Mountain Lion | It is the same animal as the puma and the cougar.
+Mountain Zebra | It has a small fold of skin on its throat that other zebras do not have.
+Mouse Deer | It is one of the smallest hoofed animals – about the size of a rabbit.
+Mudskipper | This fish can walk on land with its fins and breathe through its skin.
+Mule Deer | It is named after its large ears, which look like a mule's.
+Muntjac | It is also called the "barking deer" because of its loud call.
+Musk Deer | It has no antlers, but males have long teeth that look like vampire fangs.
+Musk Ox | When wolves attack, musk oxen form a circle with the young in the middle.
+Muskrat | It can stay underwater for up to 17 minutes.
+Mute Swan | It is not really silent – it hisses when it is angry, and its wings make a loud sound.
+Naked Mole-Rat | It hardly feels pain, almost never gets cancer and can live over 30 years – very long for a rodent.
+Narwhal | Its "horn" is actually a tooth that can grow up to 3 metres long.
+Nautilus | It has lived in the oceans almost unchanged for about 500 million years.
+Nene | It is the state bird of Hawaii. In 1952 only about 30 were left.
+Newt | Newts can regrow legs, tails and even parts of their eyes.
+Nightingale | It sings at night, and city nightingales sing louder to be heard over the traffic.
+Nightjar | It is so well camouflaged that it looks exactly like a piece of bark on the ground.
+Nile Crocodile | Mothers carry their babies gently in their mouths to the water.
+Nile Monitor | It is one of the largest lizards in Africa and a very good swimmer.
+Northern Cardinal | It is the state bird of seven US states – more than any other bird.
+Northern Gannet | Gannets hit the water so hard that their eyes face forwards like binoculars to aim.
+Nubian Ibex | This wild goat lives in deserts and mountains in Egypt, Israel and Arabia.
+Numbat | It eats up to 20,000 termites a day and has a tongue about half as long as its body.
+Nuthatch | It is the only bird in Europe that can climb down tree trunks head first.
+Nutria | It is another name for the coypu – a large rodent that now lives along many German rivers.
+Nyala | Males and females look so different that people once thought they were two species.
+Oarfish | It can be over 8 metres long and may be the origin of old stories about sea serpents.
+Ocelot | Its fur pattern is like a fingerprint – no two ocelots look the same.
+Octopus | An octopus has three hearts, blue blood and can taste with its arms.
+Okapi | It looks like a zebra but is the giraffe's closest relative. Scientists only described it in 1901.
+Olive Baboon | It lives in big groups of up to 150 animals.
+Olm | This blind cave salamander can live for over 100 years and survive 10 years without food.
+Opossum | When it is in great danger, it "plays dead" – it falls over and even smells bad.
+Orangutan | Its name means "person of the forest" in Malay. It builds a new nest every night.
+Orca | Orcas in some groups beach themselves on purpose to catch seals and then wriggle back into the sea.
+Oriole | The golden oriole is bright yellow but very hard to see in the tops of trees.
+Oryx | Its long straight horns may have started the legend of the unicorn when seen from the side.
+Osprey | It is the only bird of prey that dives completely into the water to catch fish.
+Ostrich | It is the largest bird and lays the largest eggs. It can run at about 70 km/h.
+Otter | Sea otters hold hands while they sleep so they do not drift apart.
+Ovenbird | It builds a nest that looks like an old clay oven.
+Owl | Owls cannot move their eyes, but they can turn their heads about 270 degrees.
+Owl Monkey | It is the only monkey that is active at night.
+Oxpecker | It sits on buffalo and giraffes and eats ticks from their skin.
+Oyster | An oyster can filter about 200 litres of water a day and keeps the sea clean.
+Pacific Salmon | After laying eggs, Pacific salmon die. Their bodies feed bears, birds and even forests.
+Painted Lady | This butterfly flies from Africa to Europe and back – a journey of up to 15,000 km over several generations.
+Painted Stork | Its pink back feathers look as if someone painted them.
+Palm Cockatoo | Males make drumsticks from branches and drum on trees to impress females.
+Pangolin | It is covered in scales made of keratin, like our fingernails. Sadly, it is the most trafficked mammal in the world.
+Panther Chameleon | Its colours depend on where on Madagascar it comes from.
+Paradise Tanager | This small bird from South America has seven different bright colours.
+Parrot | Some parrots can live for over 80 years.
+Parrotfish | It makes white sand by eating coral and pooping it out. Some beaches are partly parrotfish poop.
+Partridge | Young partridges can run and look for food just a few hours after they hatch.
+Peacock | Only male peafowl have the famous tail. It can have over 150 "eyes".
+Peacock Spider | This tiny spider dances and shows a colourful flap to impress females.
+Pelican | Its throat pouch can hold about 10 litres of water.
+Penguin | Almost all penguins live in the southern half of the world – there are no penguins at the North Pole.
+Peregrine Falcon | It now nests on church towers and skyscrapers in many cities and hunts pigeons.
+Pheasant | It comes from Asia and was brought to Europe by the Romans.
+Pied Flycatcher | Because of climate change, caterpillars now appear earlier – and some flycatchers arrive too late for them.
+Pigeon | Pigeons can find their way home from over 1,000 km away.
+Pika | It collects grass and dries it like hay for the winter.
+Pilot Whale | It got its name because groups seem to follow one leader, like a pilot.
+Pine Marten | Pine martens help red squirrels, because they hunt the bigger grey squirrels.
+Pink Fairy Armadillo | It is only about 10 cm long and "swims" through sand.
+Pipistrelle | This tiny bat weighs only about 5 grams, but it can eat thousands of small insects in one night.
+Piranha | Piranhas are not as dangerous as in films – many eat seeds and fruit too.
+Plains Zebra | Scientists think the stripes help to keep biting flies away.
+Platypus | It lays eggs, has a duck's beak and males have poison spurs on their back legs.
+Plover | Some plovers pretend to be hurt to lead enemies away from their eggs.
+Pochard | This diving duck can stay underwater for about 30 seconds.
+Poison Dart Frog | Its bright colours warn others that it is poisonous. In zoos, without its natural food, it is harmless.
+Polar Bear | Its fur is not white – it is see-through. Its skin underneath is black.
+Polecat | The ferret is a tame form of the European polecat.
+Pomeranian | Queen Victoria loved this small dog breed and made it popular.
+Pond Skater | It walks on water because the water's surface tension holds it up.
+Poodle | Poodles were first bred in Germany as water dogs. The funny haircut kept their joints warm.
+Porcupine | A porcupine cannot shoot its quills, but they come off easily and stick in an enemy.
+Porpoise | Porpoises are smaller than dolphins and have flat, spade-shaped teeth.
+Potoroo | This small marsupial eats mushrooms and helps to spread fungus spores in the forest.
+Prairie Dog | It is not a dog but a ground squirrel. Its "barks" can describe the size and colour of a predator.
+Praying Mantis | It can turn its head 180 degrees – it is the only insect that can look over its shoulder.
+Proboscis Monkey | Males have a huge nose that makes their calls louder.
+Przewalski's Horse | It was extinct in the wild in the 1960s. Horses from zoos were set free in Mongolia again.
+Pudu | It is the smallest deer in the world – only about 35–45 cm tall.
+Puffer Fish | It can blow itself up like a ball. Some are deadly poisonous but eaten as a dish in Japan.
+Puffin | Puffins can flap their wings up to 400 times a minute.
+Puma | Pumas cannot roar – they purr, hiss and whistle instead.
+Pygmy Goat | This small goat comes from West Africa and is a popular pet.
+Pygmy Hippo | It lives in West African forests and is much smaller than the common hippo. "Moo Deng" in Thailand became an internet star.
+Pygmy Marmoset | It is the smallest monkey in the world – it weighs about 100 grams.
+Pygmy Seahorse | It is smaller than a fingernail and looks exactly like the coral it lives on.
+Python | A python can eat an animal bigger than its own head by moving its jaws apart.
+Quail | Quail eggs are small and spotted. Quails often run instead of fly.
+Quetzal | It was a holy bird for the Maya and Aztecs and gives its name to the money of Guatemala.
+Quokka | It is famous as "the happiest animal in the world" because it seems to smile in selfies.
+Quoll | This spotted marsupial is in danger because it eats poisonous cane toads.
+Rabbit | Rabbits' teeth never stop growing, so they have to chew a lot.
+Raccoon | Raccoons are very clever and can remember solutions to puzzles for three years.
+Rainbow Lorikeet | Its tongue has a brush on it to collect nectar and pollen.
+Rainbow Trout | It is named after the pink stripe on its side.
+Rattlesnake | Its rattle is made of old skin pieces that click together.
+Raven | Ravens can plan for the future and even trick other ravens.
+Red Deer | Males roar loudly in autumn to show how strong they are.
+Red Fox | Foxes can hear a mouse squeak from about 40 metres away and jump on it through the snow.
+Red Kangaroo | It is the largest marsupial and can jump up to 9 metres in one leap.
+Red Kite | About half of all red kites in the world breed in Germany – so Germany is very important for them.
+Red Panda | It was described by scientists almost 50 years before the giant panda – it was the first "panda".
+Red Squirrel | Squirrels forget where they buried many of their nuts, which helps new trees to grow.
+Red-Eyed Tree Frog | It sleeps with its bright colours hidden, then opens its red eyes to scare enemies.
+Redstart | The black redstart originally lived on rocky mountains and now likes cities with tall buildings.
+Reed Warbler | Cuckoos often lay their eggs in reed warblers' nests.
+Reindeer | Reindeer eyes change colour from gold in summer to blue in winter.
+Rhinoceros | A rhino's horn is made of keratin – the same material as our hair and nails.
+Ribbon Seal | It has white stripes on dark fur, like ribbons. It lives near Alaska and Russia.
+Right Whale | It got its name because whalers thought it was the "right" whale to hunt – it floated after death. This almost made it extinct.
+Ring-Tailed Lemur | Males have "stink fights": they wave their smelly tails at each other.
+Ringed Seal | It makes snow caves on the ice for its pups.
+Ringtail | It is related to the raccoon. Miners kept it to catch mice and called it the "miner's cat".
+River Otter | Otters have such thick fur that water never reaches their skin.
+Roadrunner | It can run at around 30 km/h and catches lizards and even rattlesnakes.
+Robin | In Britain, the robin was voted the national bird.
+Rockhopper Penguin | It jumps from rock to rock with both feet together instead of walking.
+Roe Deer | It is the most common deer in Germany. Mothers leave fawns hidden in grass – do not touch them!
+Rook | Rooks can use and even make tools in tests, just like chimpanzees.
+Roseate Spoonbill | It gets its pink colour from the shrimps it eats.
+Rosy Boa | It is one of the slowest snakes and rolls into a ball when in danger.
+Royal Python | It is also called a ball python because it rolls into a ball when scared.
+Ruby-Throated Hummingbird | It flies 800 km non-stop across the Gulf of Mexico.
+Sable | Its fur was so valuable that it was called "soft gold" in Russia.
+Sable Antelope | Its long curved horns can be over 1.5 metres long.
+Saiga | Its strange big nose filters dust in summer and warms the air in winter.
+Sailfish | It may be the fastest fish in the sea and can raise its big back fin like a sail.
+Saker Falcon | It is the national bird of Hungary and very popular for falconry in Arabia.
+Salamander | Salamanders have been on Earth since before the dinosaurs.
+Sand Cat | It lives in the desert and has hairy paws that protect it from hot sand.
+Sand Lizard | Males turn bright green in spring.
+Sand Martin | It digs long tunnels into sandy river banks for its nest.
+Sandpiper | Some sandpipers fly non-stop for days from the Arctic to South America.
+Saola | It was discovered only in 1992 in Vietnam and has hardly ever been seen alive. It is called the "Asian unicorn".
+Sardine | Huge groups of sardines – millions of fish – travel along the coast of South Africa every year.
+Sawfish | Its long "saw" can sense the electricity of fish in the sand.
+Scarlet Ibis | It is the national bird of Trinidad and Tobago. Its red colour comes from its food.
+Scarlet Macaw | Scarlet macaws can live for over 50 years and are very loyal to their partners.
+Scorpion | Scorpions glow blue-green under ultraviolet light.
+Sea Anemone | It looks like a flower, but it is an animal that catches fish with stinging arms.
+Sea Cucumber | When it is attacked, it can shoot out its own guts to confuse enemies – and grow them back.
+Sea Dragon | Like seahorses, sea dragon fathers carry the eggs.
+Sea Lion | Sea lions can be trained to find objects underwater – the US Navy has worked with them.
+Sea Otter | It uses stones as tools to open shells while floating on its back.
+Sea Turtle | Sea turtles return to the beach where they hatched to lay their own eggs.
+Sea Urchin | Some sea urchins live for over 200 years.
+Seahorse | In seahorses, the males get pregnant and give birth to the babies.
+Secretary Bird | It kills snakes by stamping on them with its long legs.
+Sei Whale | It is one of the fastest whales and can swim at about 50 km/h.
+Serval | It has the longest legs compared to its body of all cats and can jump 3 metres high to catch birds.
+Shetland Pony | It is very small but strong. Shetland ponies once worked in coal mines.
+Shoebill | This big bird stands still for hours and makes a loud sound with its beak like a machine gun.
+Shrew | Some shrews must eat every few hours, or they starve.
+Siamang | It has a throat sac that it fills with air to make its loud calls even louder.
+Siamese Cat | Its fur is darker on the colder parts of its body – ears, paws, tail and face.
+Siberian Husky | Huskies carried medicine through Alaska in 1925 in a famous race against an illness.
+Sidewinder | This rattlesnake moves sideways across hot sand so that only small parts of its body touch the ground.
+Silver Fox | It is a red fox with dark fur. Scientists in Russia tamed them over many generations.
+Skunk | A skunk can spray its smelly liquid up to 3 metres and very accurately.
+Skylark | It sings while it climbs high into the sky and can sing for several minutes without a break.
+Sloth | Sloths move so slowly that plants (algae) grow in their fur.
+Sloth Bear | It sucks termites out of their nests like a vacuum cleaner – it has no front teeth for that.
+Slow Loris | It licks a poison from its arm and mixes it with its spit – one of the few poisonous mammals.
+Slow Worm | It looks like a snake but is a lizard without legs. It can blink, which snakes cannot.
+Snapping Turtle | Its bite is very strong. It has lived on Earth since the time of the dinosaurs.
+Snow Goose | Millions of snow geese fly between the Arctic and the southern USA every year.
+Snow Leopard | Its long thick tail is used for balance and as a warm scarf when it sleeps.
+Snow Monkey | It is another name for the Japanese macaque – the monkey that bathes in hot springs.
+Snowshoe Hare | Its fur turns white in winter. With climate change, some are white when there is no snow.
+Snowy Owl | Unlike most owls, it hunts during the day in the Arctic summer.
+Sockeye Salmon | It turns bright red when it swims up the river to lay its eggs.
+Song Thrush | It smashes snail shells on a special stone, called an "anvil".
+Southern Cassowary | It is the heaviest bird in Australia and helps forests by spreading huge seeds.
+Spadefoot Toad | It can stay buried in the ground for months until heavy rain comes.
+Sparrow | Sparrows have lived close to humans for over 10,000 years.
+Sparrowhawk | Females are much larger than males – about twice as heavy.
+Spectacled Bear | It is the bear "Paddington" comes from – "darkest Peru".
+Spider Monkey | It uses its long tail like a fifth arm to hold on to branches.
+Spiny Lobster | Spiny lobsters walk in long lines, one behind the other, across the sea floor.
+Spoonbill | It swings its spoon-shaped beak from side to side in the water to catch food.
+Spotted Hyena | In hyena groups, females are in charge and are bigger than males.
+Springbok | It jumps straight up into the air with a curved back – this is called "pronking".
+Springtail | These tiny animals live in soil and can jump with a spring under their bodies.
+Squid | Some squid can fly short distances above the water.
+Squirrel | Squirrels pretend to bury nuts to trick other animals that are watching.
+Stag Beetle | Males use their huge jaws, which look like antlers, to fight. The larvae live in dead wood for years.
+Starfish | Starfish have no brain and no blood, and they can grow a new arm.
+Starling | Thousands of starlings fly together in clouds that change shape – called a "murmuration".
+Steenbok | This small antelope almost never needs to drink.
+Stick Insect | Some stick insects can have babies without a father.
+Stingray | Stingrays use special senses to find animals hidden under the sand.
+Stoat | It does a crazy "dance" that seems to confuse rabbits before it attacks.
+Stonechat | Its call sounds like two stones being knocked together.
+Stork | White storks fly to Africa for the winter. Some now stay in Spain because of rubbish dumps.
+Striped Hyena | It raises the long hair on its back to look much bigger when it is in danger.
+Sugar Glider | It can glide 50 metres from tree to tree using skin between its legs.
+Sumatran Rhino | It is the smallest and hairiest rhino. Fewer than 50 are left.
+Sumatran Tiger | It is the smallest tiger and lives only on the island of Sumatra.
+Sun Bear | It is the smallest bear and has a very long tongue to reach honey.
+Sun Conure | This bright yellow and orange parrot is very loud.
+Sunbird | Sunbirds look like hummingbirds, but they live in Africa and Asia and usually sit while they drink nectar.
+Swallow | Swallows can drink and eat while flying.
+Swan | Swans usually stay with the same partner for life.
+Swift | A young swift can stay in the air for up to 10 months without landing.
+Swift Fox | It is the size of a cat and can run at about 50 km/h.
+Swordfish | It heats its eyes and brain to see better in cold, deep water.
+Takin | This animal from the Himalayas may have inspired the Greek story of the "Golden Fleece".
+Tamandua | This small anteater smells so strong that it is called the "stinker of the forest".
+Tamarin | In tamarin families, the fathers carry the babies most of the time.
+Tapir | Tapirs use their short trunk to grab leaves. Babies have stripes like watermelons.
+Tarantula | Some tarantulas throw itchy hairs from their bodies at enemies.
+Tarsier | Each of its eyes is as big as its brain.
+Tasmanian Devil | It has one of the strongest bites for its size of any mammal and screams loudly while eating.
+Tasmanian Tiger Snake | It is very poisonous, but it rarely bites people.
+Tawny Owl | The famous "twit-twoo" is usually two owls: the female says "twit" and the male answers "twoo".
+Tench | It is also called the "doctor fish" because people believed its slime could heal other fish.
+Termite | Some termite mounds have their own "air conditioning" and are copied by architects.
+Thomson's Gazelle | It can run at about 80 km/h and change direction very quickly.
+Thorny Devil | It drinks water through its skin – tiny channels lead water to its mouth.
+Tiger Beetle | It runs so fast that its eyes cannot keep up – it has to stop to see again.
+Tiger Salamander | It is one of the largest land salamanders in the world.
+Tiger Shark | It eats almost anything – scientists have found number plates and tyres in their stomachs.
+Timber Wolf | "Timber wolf" is another name for the grey wolf in North America.
+Topi | Topi antelopes sometimes make fake alarm calls to stop females from leaving.
+Tortoise | Tortoises have lived on Earth for more than 200 million years.
+Toucan | Toucans sleep with their beak tucked under their tail.
+Tree Frog | Tree frogs have sticky pads on their toes for climbing.
+Tree Kangaroo | It lives in trees and can jump down from 18 metres without getting hurt.
+Tree Pangolin | It can hang from branches by its tail.
+Trumpeter Swan | It is the largest bird native to North America, and its call sounds like a trumpet.
+Tuatara | It looks like a lizard but belongs to a group that lived with the dinosaurs. It has a "third eye" on its head.
+Tufted Puffin | In summer it grows long golden feathers on its head.
+Tuna | Some tuna swim over 40,000 km in a year.
+Turaco | It has a special red colour in its feathers that no other bird has.
+Turkey Vulture | It can smell food from far away, which is rare among birds.
+Turtle Dove | Its numbers in Europe have fallen dramatically, partly because of hunting on its journey.
+Uakari | Its bright red bald face shows that it is healthy.
+Urial | This wild sheep has big curled horns and lives in Central Asia.
+Vampire Bat | It drinks blood, and it shares food with bats that had no luck that night.
+Vervet Monkey | It has different alarm calls for eagles, leopards and snakes.
+Vicuna | It has some of the finest wool in the world. The Incas only allowed royals to wear it.
+Vinegaroon | It sprays a liquid that smells like vinegar when it is in danger.
+Viper | The adder is one of only two poisonous snakes in Germany. It is shy and bites only when it feels attacked.
+Vulture | Vultures keep nature clean. Their stomach acid can kill dangerous bacteria.
+Wagtail | It moves its tail up and down all the time, and nobody knows exactly why.
+Wallaby | Some wallabies have escaped from zoos and now live wild in England and France.
+Walleye | Its eyes reflect light, which helps it to see in dark water.
+Walrus | Walruses use their tusks to pull themselves out of the water onto the ice.
+Wandering Albatross | It has the biggest wingspan of any living bird – up to 3.5 metres.
+Warthog | When it eats, it often kneels on its front legs.
+Water Buffalo | It loves lying in mud and water to keep cool and protect its skin from insects.
+Water Vole | Ratty in the book "The Wind in the Willows" is a water vole.
+Waxwing | It sometimes eats so many fermented berries that it gets drunk.
+Weasel | It is the smallest carnivore in the world but can catch rabbits much bigger than itself.
+Weaver Bird | Males build very complicated nests by weaving grass into knots.
+Weddell Seal | It lives further south than any other mammal and keeps breathing holes in the ice open with its teeth.
+Whale Shark | It is the biggest fish in the world – up to 18 metres – but eats only plankton.
+Wheatear | This small bird flies from Alaska to Africa – about 15,000 km each way.
+Whinchat | It sits on top of plants in meadows and is in danger because meadows are cut earlier.
+White Rhino | The southern white rhino was almost extinct around 1900 with fewer than 100 left. Today there are thousands.
+White Stork | Storks bring babies only in stories – but they really do come back to the same nest every year.
+White-Tailed Eagle | It is the largest eagle in Germany. Its wings can be 2.4 metres wide.
+Whooper Swan | It flies from Iceland to Britain, partly over the open sea.
+Wild Boar | Wild boar now live in Berlin and other big German cities.
+Wild Horse | Most "wild" horses today, like the mustangs, come from tame horses that escaped.
+Wildcat | The European wildcat looks like a tabby cat, but it is a wild animal with a thick, ringed tail.
+Wildebeest | Babies can stand and run only a few minutes after they are born.
+Willow Warbler | This tiny bird weighs less than 10 grams but flies to Africa every year.
+Wolf | Wolves howl to find each other and to tell other packs to stay away.
+Wolf Spider | Mothers carry their babies on their backs.
+Wolverine | It can smell food buried 6 metres under the snow.
+Wombat | Wombat poop is cube-shaped.
+Wood Duck | Ducklings jump out of their tree nest, sometimes from over 15 metres high, the day after they hatch.
+Wood Frog | It freezes solid in winter – its heart stops – and comes back to life in spring.
+Wood Mouse | It sometimes uses leaves and twigs as "signposts" to find its way back.
+Woodlouse | It is not an insect – it is a crustacean, related to crabs.
+Woodpecker | Its tongue wraps around its skull and protects its brain when it hammers.
+Wren | This tiny bird has one of the loudest songs for its size.
+Wrybill | It is the only bird in the world whose beak bends to the side – always to the right.
+Yak | Yaks can live at over 5,000 metres in the Himalayas. In Tibet, yak butter is used to make a salty tea.
+Yellow Tang | This bright yellow fish keeps coral reefs clean by eating algae.
+Yellowhammer | Its song sounds like "a little bit of bread and no cheese".
+Zebra | Zebras are black with white stripes, not white with black stripes.
+Zebra Finch | Young males learn their song from their father.
+Zebu | This cow from India has a hump and loose skin, which help it to live in the heat.
+Zorilla | It looks like a skunk and has a very smelly defence too – but it lives in Africa.
+Aurochs | The wild ancestor of all cattle. The last one, a female, died in a Polish forest in 1627 – hunting and farming had taken its land.
+Broad-billed Parrot | This large parrot from Mauritius had a huge beak. It disappeared around 1680 after people and rats came to the island.
+Dodo | It could not fly and had no fear of people. Within about 80 years of sailors arriving on Mauritius, it was gone – rats, pigs and monkeys ate its eggs.
+Red Rail | This flightless bird from Mauritius came running when people waved a red cloth – which made it very easy to catch.
+Reunion Ibis | For a long time, people thought old reports described a white "dodo". Bones later showed it was an ibis, hunted to extinction.
+Steller's Sea Cow | It was up to 9 metres long. Only 27 years after scientists discovered it in 1741, hunters had killed the last one.
+Sardinian Pika | This small relative of the rabbit lived on Sardinia and Corsica. Introduced animals like rats and foxes probably wiped it out.
+Rodrigues Solitaire | A flightless bird related to the dodo. Males fought with bony knobs on their wings. Hunters and cats ended it around 1778.
+Bluebuck | It was the first large African mammal to become extinct in modern times – around 1800, after Europeans hunted it in South Africa.
+King Island Emu | This small emu lived on one island. Seal hunters killed it for food, and it was gone by about 1805.
+Kangaroo Island Emu | It was smaller than the mainland emu. Settlers hunted it and burned its land; it disappeared around 1827.
+Mascarene Parrot | It had a black face and a red beak. The last one known lived in a royal zoo in Munich around 1834.
+Lord Howe Swamphen | This white bird only lived on Lord Howe Island. Sailors hunted it for food, and it was gone in the 1830s.
+Oahu Oo | A black and yellow Hawaiian bird. Its yellow feathers were used for royal cloaks. Forest loss and diseases ended it in the 1830s.
+Great Auk | The "original penguin" of the North Atlantic. The last pair was killed in Iceland in 1844 – for collectors who wanted their skins.
+Norfolk Kaka | This parrot from Norfolk Island was hunted and taken as a pet. The last one died in a cage in London around 1851.
+Spectacled Cormorant | It was large and almost flightless. Discovered by Georg Steller in 1741, it was eaten to extinction by the 1850s.
+Cape Lion | This lion from South Africa had a big dark mane. Settlers shot the last ones around the 1850s.
+Kioea | A large Hawaiian honeyeater. Only four museum skins exist. It disappeared around 1859 as the forests were destroyed.
+Cuban Macaw | This red, orange and yellow parrot was hunted for food and caught as a pet. The last ones were seen in the 1860s.
+Atlas Bear | It was Africa's only native bear. The Romans caught many for fights in arenas, and it was gone by the late 1800s.
+Broad-faced Potoroo | This small Australian marsupial was last collected in 1875. Cats, foxes and farming probably destroyed it.
+Falkland Islands Wolf | It was the only native land mammal on the Falklands. It was so tame that people could kill it easily; the last died in 1876.
+Eastern Elk | A kind of elk in the east of North America. Hunting killed the last one in 1877.
+Labrador Duck | It was never common. The last one was shot in 1878, and nobody knows its eggs.
+Quagga | Half zebra, half horse in looks: stripes only on the front. The last one died in Amsterdam Zoo in 1883 – nobody realised it was the last.
+Eastern Hare-Wallaby | A small, fast wallaby that could jump over a person's head. It was last seen in 1890 after farming changed its land.
+Portuguese Ibex | This wild goat lived in the mountains of Portugal and Spain. Hunting ended it in 1892.
+Hawaiian Rail | A small flightless bird from Hawaii. Rats, cats and mongooses brought by people ate it, and it was gone in the 1890s.
+Sea Mink | It was bigger than other minks and lived on the coast of New England. Fur hunters killed the last one in 1894.
+Stephens Island Wren | It is often said that a lighthouse keeper's cat named Tibbles killed off this flightless bird in 1895 – in truth, many cats were to blame.
+Guadalupe Caracara | This bird of prey on a Mexican island was shot and poisoned by goat farmers. It was gone by 1900.
+Rocky Mountain Locust | Its swarms once had billions of insects – one was bigger than the state of California. By 1902 it had suddenly disappeared.
+Christmas Island Rat | It died out around 1903, probably because of a disease carried by black rats that arrived on ships.
+Bishop's Oo | A black Hawaiian bird with yellow feathers. It was last seen on the island of Molokai in 1904.
+Japanese Wolf | It was the smallest wolf in the world. Rabies and hunting killed the last one in 1905.
+Huia | In this New Zealand bird, males and females had completely different beaks. Its feathers became fashion, and it was gone by 1907.
+Black Mamo | A Hawaiian bird with a long curved beak for drinking nectar. Cattle and deer destroyed its forest; last seen in 1907.
+Tarpan | The wild horse of Europe. The last one died in a zoo in Russia around 1909.
+Newfoundland Wolf | A large, light-coloured wolf. People paid money for every wolf killed, and the last one was shot in 1911.
+Passenger Pigeon | There were once billions – flocks darkened the sky for hours. Hunting ended them: the last one, "Martha", died in Cincinnati Zoo in 1914.
+Laughing Owl | Its call sounded like mad laughter. It lived in New Zealand and disappeared around 1914 because of cats, rats and stoats.
+Carolina Parakeet | The only native parrot of the eastern USA. The last one, "Incas", died in 1918 in the same zoo cage where Martha the pigeon had died.
+Bubal Hartebeest | This North African antelope was hunted for sport and food. The last one was shot around 1923.
+California Grizzly Bear | It is still on the flag of California – but the last one was shot in 1922, and the last sighting was in 1924.
+Kenai Peninsula Wolf | One of the largest wolves in North America. Poison and hunting killed it by 1925.
+Paradise Parrot | A beautiful Australian parrot that nested in termite mounds. It was last seen for sure in 1927.
+Syrian Onager | A small wild donkey known from the Bible and old Mesopotamia. Hunting and war killed the last one in 1927.
+Heath Hen | The last group lived on an island near Boston. The final bird, "Booming Ben", called for a partner alone until 1932.
+Desert Rat-Kangaroo | It was thought extinct, then found again in 1931 – and then never seen again after about 1935.
+Thylacine | Also called the Tasmanian tiger. The government paid hunters for each one killed. The last known one died in Hobart Zoo in 1936.
+Schomburgk's Deer | A deer from Thailand with beautiful antlers. The last known one was kept as a pet and killed in 1938.
+Bali Tiger | The smallest tiger. It lived only on Bali, and the last one was probably shot in the late 1930s.
+Xerces Blue | It was the first butterfly in the USA to die out because of city building – San Francisco grew over its home. Last seen in the early 1940s.
+Toolache Wallaby | It was said to be the most elegant kangaroo. Hunting for its fur and foxes ended it; the last one died in captivity in 1939, the last wild ones were seen in 1943.
+Laysan Rail | Rabbits ate all the plants on its island. Some rails had been moved to Midway, but rats arrived there during World War II – the last one died in 1944.
+Wake Island Rail | Japanese soldiers on Wake Island had no food during World War II and ate all of these flightless birds by 1945.
+Caribbean Monk Seal | Christopher Columbus saw it in 1494. People hunted it for its oil; the last one was seen in 1952.
+Mexican Grizzly Bear | Farmers saw it as a danger to cattle and killed it. The last ones disappeared in the 1960s.
+Arabian Ostrich | A smaller ostrich from the Middle East. Hunting with cars and guns ended it in the 1960s.
+Caspian Tiger | It lived from Turkey to Central Asia. Soldiers were even ordered to kill tigers to make room for farms. Gone by the 1970s.
+Japanese Sea Lion | It lived around Japan and Korea and was hunted for oil and for circuses. The last ones were seen in the 1970s.
+Javan Tiger | It lived on the island of Java. Forest loss pushed it into small areas; the last ones were seen in the 1970s.
+Tecopa Pupfish | This little fish lived in hot springs in California. When people built baths there, they changed the water, and it died out by 1981.
+Kauai Oo | The last male sang alone for a partner that never came. Its song was recorded in 1987 – and then it was never heard again.
+Golden Toad | This bright orange toad lived in one small cloud forest in Costa Rica. It was last seen in 1989 – possibly a victim of climate change and a fungus.
+Atitlan Grebe | It lived only on Lake Atitlan in Guatemala. Fish added for anglers ate its babies, and it was gone by 1989.
+Pyrenean Ibex | The last one, "Celia", died in 2000. Scientists cloned her in 2003, but the baby lived only a few minutes.
+Po'ouli | A Hawaiian bird discovered only in 1973. The last one died in 2004 while scientists tried to save the species.
+Baiji | The Yangtze river dolphin had lived for 20 million years. Boats, fishing nets and pollution ended it – declared extinct in 2006.
+Alaotra Grebe | It lived on one lake in Madagascar. Fishing nets and new fish species ended it; it was declared extinct in 2010.
+West African Black Rhino | Poachers killed it for its horn. It was declared extinct in 2011.
+Pinta Island Tortoise | The last one, "Lonesome George", lived alone for decades and died in 2012. He was about 100 years old.
+Formosan Clouded Leopard | This leopard from Taiwan was declared extinct in 2013 after scientists set 1,500 cameras and saw none.
+Bramble Cay Melomys | This rat from a tiny island near Australia is probably the first mammal to die out because of climate change. Rising seas flooded its home.

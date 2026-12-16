@@ -6,6 +6,8 @@
   const zahl = n => Number(n || 0).toLocaleString("de-DE");
   const MODI = { rechtschreibung: "Rechtschreibung", uebersetzung: "Übersetzung", synonym: "Synonyme", falsefriend: "False Friends", grammatik: "Grammatik" };
   let status = null, sortierung = "name";
+  const ROLLEN = { tank: "Tank", healer: "Healer", dps: "DPS" };
+
 
   async function api(pfad, daten) {
     const r = await fetch(pfad, daten === undefined ? { cache: "no-store" } : { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) });
@@ -60,19 +62,31 @@
     const th = (k, t, zahlig) => `<th class="${zahlig ? "zahl" : ""}" style="cursor:pointer" data-s="${k}">${t}${sortierung === k ? " ▾" : ""}</th>`;
     $("#sus-tabelle").innerHTML = r.sus.length ? `<table class="tabelle"><thead><tr>${th("name", "Tier")}<th>Code</th><th class="zahl">Lvl</th>${th("xp", "XP", 1)}${th("woche", "Woche XP", 1)}<th class="zahl">KP</th><th class="zahl">Streak</th><th>Gruppe</th>${th("quote", "Quote", 1)}<th class="zahl">Runden</th>${th("aktiv", "Zuletzt")}</tr></thead><tbody>
       ${sortiert.map(s => `<tr class="klickbar" data-id="${s.id}"><td><b>${esc(s.name)}</b></td><td class="mono">${esc(s.code)}</td><td class="zahl">${s.level}</td><td class="zahl">${zahl(s.xp)}</td>
-        <td class="zahl">${zahl(s.wocheXp)}</td><td class="zahl">${s.kampfpunkte}</td><td class="zahl">${s.streak}</td><td>${esc(s.gruppe) || '<span class="leise">–</span>'}</td>
+        <td class="zahl">${zahl(s.wocheXp)}</td><td class="zahl">${s.kampfpunkte}</td><td class="zahl">${s.streak}</td><td>${esc(s.gruppe) || '<span class="leise">–</span>'}<div class="leise" style="font-size:.8rem">${esc(s.team)}${s.rolle ? " · " + ROLLEN[s.rolle] : " · keine Rolle"}</div></td>
         <td class="zahl" style="color:${s.quote == null ? "inherit" : s.quote < 60 ? "var(--rost)" : s.quote < 80 ? "var(--oliv)" : "var(--mint)"}">${s.quote == null ? "–" : s.quote + " %"}</td><td class="zahl">${s.runden}</td><td class="leise">${vor(s.letzteAktivitaet)}</td></tr>`).join("")}
       </tbody></table>` : '<p class="leise">Noch keine SuS angemeldet.</p>';
     $("#sus-tabelle").querySelectorAll("[data-s]").forEach(t => t.onclick = () => { sortierung = t.dataset.s; zeichneSuS(); });
     $("#sus-tabelle").querySelectorAll("[data-id]").forEach(t => t.onclick = () => zeigeDetail(t.dataset.id));
 
-    $("#gruppen-tabelle").innerHTML = r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th>Mitglieder</th><th class="zahl">Ø KP</th><th class="zahl">Summe KP</th><th></th></tr></thead><tbody>
+    $("#gruppen-tabelle").innerHTML = r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th>Mitglieder</th><th class="zahl">Ø KP</th><th class="zahl">Summe KP</th></tr></thead><tbody>
       ${r.gruppen.map(g => `<tr><td><b>${esc(g.name)}</b>${g.gewertet ? "" : ' <span class="leise">(nicht gewertet)</span>'}</td><td>${g.mitglieder.map(esc).join(", ")} <span class="leise">(${g.anzahl}/5)</span></td>
-        <td class="zahl">${g.wert}</td><td class="zahl">${g.summe}</td><td style="text-align:right"><button class="knopf gefahr klein" data-g="${g.id}" data-n="${esc(g.name)}">Auflösen</button></td></tr>`).join("")}</tbody></table>`
+        <td class="zahl">${g.wert}</td><td class="zahl">${g.summe}</td></tr>`).join("")}</tbody></table>`
       : '<p class="leise">Noch keine Gruppen.</p>';
-    $("#gruppen-tabelle").querySelectorAll("[data-g]").forEach(b => b.onclick = async () => {
-      if (await frage(`Gruppe ${esc(b.dataset.n)} auflösen?`, "<p>Die Mitglieder behalten ihre Punkte und können neue Gruppen bilden.</p>", "Auflösen")) { await api(`/api/lk/gruppe/${b.dataset.g}/aufloesen`, {}); zeichneSuS(); }
-    });
+  }
+
+  /* ---------- Saison, Teams, Rollen ---------- */
+  async function zeichneSaison() {
+    const r = await api("/api/lk/saison");
+    $("#saison-panel").innerHTML = `<span class="etikett">Saison ${esc(r.saison.titel)} · endet am ${new Date(r.saison.ende + "T12:00").toLocaleDateString("de-DE")}</span>
+      <p class="leise" style="margin-top:6px">Saison = Schulhalbjahr. Zu Beginn jeder Saison teilt das Programm alle SuS ausgeglichen nach Lernstand in 3 Teams und darin in Gruppen mit höchstens 5 ein; die SuS wählen danach ihre Rolle (1 Tank, 1 Healer, Rest DPS). Neue SuS kommen ins kleinste Team. Verschieben: SchülerIn in der Tabelle oben anklicken.</p>
+      <div class="zweispaltig drei">${r.teams.map(t => `<div><h3 style="color:${t.farbe}">Team ${esc(t.name)}</h3>${t.gruppen.map(g => `<div class="konsole" style="padding:10px 12px;margin-bottom:8px"><b>${esc(g.name)}</b>
+        <div class="leise" style="font-size:.88rem">${g.mitglieder.map(m => `${esc(m.name)} <span style="color:var(--oliv)">${m.rolle ? ROLLEN[m.rolle] : "–"}</span>`).join("<br>")}</div></div>`).join("") || '<p class="leise">leer</p>'}</div>`).join("")}</div>
+      <span class="etikett" style="display:block;margin-top:14px">Saisonwertung je Rolle (Platz 1–3 bekommen am Ende Titel und Namensrahmen)</span>
+      <div class="zweispaltig drei">${Object.entries(r.rollen).map(([id, l]) => `<div><b>${ROLLEN[id]}</b><br><span class="leise">${l.map((x, i) => `${i + 1}. ${esc(x.name)} (${x.wert})`).join("<br>") || "noch niemand"}</span></div>`).join("")}</div>
+      ${r.archiv.length ? `<p class="leise" style="margin-top:14px">Frühere Saisons: ${r.archiv.map(a => `${esc(a.titel)}${a.sieger ? " (Sektoren: " + esc(a.sieger) + ")" : ""}`).join(" · ")}</p>` : ""}
+      <button class="knopf gefahr klein" id="einteilen" style="margin-top:14px">Jetzt neu einteilen</button>
+      <p class="leise" style="margin-top:6px">Nur für Notfälle (z. B. viele neue SuS): Alle Gruppen werden neu gebildet, alle Rollen zurückgesetzt. Punkte, Karte und Auszeichnungen bleiben.</p>`;
+    $("#einteilen").onclick = async () => { if (await frage("Neu einteilen?", "<p>Alle Gruppen werden neu gebildet und alle Rollen zurückgesetzt. Die SuS müssen ihre Rollen neu wählen.</p>", "Neu einteilen")) { await api("/api/lk/einteilen", {}); zeichneSaison(); zeichneSuS(); } };
   }
 
   async function zeigeDetail(id) {
@@ -87,12 +101,21 @@
       <div><span class="etikett">Schwierige Wörter</span>
         ${s.schwer.length ? `<table class="tabelle"><thead><tr><th>Englisch</th><th>Deutsch</th><th class="zahl">✓</th><th class="zahl">✗</th></tr></thead><tbody>
         ${s.schwer.map(w => `<tr><td>${esc(w.en)}</td><td class="leise">${esc(w.de)}</td><td class="zahl">${w.richtig}</td><td class="zahl" style="color:var(--rost)">${w.falsch}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch keine Fehler.</p>'}</div></div>
+      <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="etikett">Gruppe</span>
+        <select id="d-gruppe" style="width:auto">${s.gruppenAuswahl.map(g => `<option value="${g.id}" ${g.id === s.gruppeId ? "selected" : ""}>${esc(g.name)} (${g.anzahl}/5)</option>`).join("")}</select>
+        <button class="knopf klein" id="d-verschieben">Verschieben</button>
+        <span class="leise">Saison: Tank ${s.saisonStat.tank || 0} · Healer ${s.saisonStat.healer || 0} · DPS ${s.saisonStat.dps || 0}${s.erfolgeListe.length ? " · " + s.erfolgeListe.length + " Auszeichnungen" : ""}</span></div>
       <div class="schalter-reihe" style="margin-top:18px">
         <button class="knopf klein" data-x="code-neu">Neuen Code vergeben</button>
         <button class="knopf klein" data-x="abmelden">Auf allen Geräten abmelden</button>
-        ${s.gruppe ? '<button class="knopf klein" data-x="aus-gruppe">Aus Gruppe nehmen</button>' : ""}
+        ${s.rolle ? `<button class="knopf klein" data-x="rolle-zuruecksetzen">Rolle ${ROLLEN[s.rolle]} zurücksetzen</button>` : ""}
         <button class="knopf gefahr klein" data-x="loeschen">Konto löschen</button></div>`;
     frage(esc(s.name), html, "", "Schließen");
+    $("#d-verschieben").onclick = async () => {
+      const r = await api(`/api/lk/sus/${id}/gruppe`, { gruppe: $("#d-gruppe").value });
+      if (!r.ok) return alert(r.fehler);
+      document.querySelector(".schleier").remove(); zeichneSuS(); zeichneSaison(); zeigeDetail(id);
+    };
     document.querySelectorAll(".schleier [data-x]").forEach(b => b.onclick = async () => {
       const x = b.dataset.x;
       if (x === "loeschen" && !confirm(`Konto ${s.name} wirklich löschen? Alle Punkte gehen verloren, der Name wird wieder frei.`)) return;
@@ -129,29 +152,27 @@
   /* ---------- Sektoren und Raid ---------- */
   async function zeichneKampf() {
     const [a, r] = await Promise.all([api("/api/lk/karte"), api("/api/lk/raid")]);
-    const gr = Object.fromEntries(a.gruppen.map(g => [g.id, g]));
-    $("#karte-panel").innerHTML = `<span class="etikett">Sektoren · Saison ${a.saison} · Woche ${esc(a.woche)}</span>
+    const gr = Object.fromEntries(a.teams.map(g => [g.id, g]));
+    $("#karte-panel").innerHTML = `<span class="etikett">Sektoren · ${esc(a.saison)} · Woche ${esc(a.woche)}</span>
       <div id="lk-karte" style="margin-top:8px">${VDKarte.svg(a, { lehrkraft: true })}</div>
       <p class="leise">⚡ = eingesetzte Energie aller Gruppen diese Woche (nur hier sichtbar). Auswertung jeden Montag 0 Uhr.</p>
-      <div class="legende">${a.gruppen.map(g => `<div class="zeile"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren} ${g.sektoren === 1 ? "Sektor" : "Sektoren"}</span><span class="leise">${g.trophaeen} ${g.trophaeen === 1 ? "Trophäe" : "Trophäen"}</span></div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>
-      <button class="knopf gefahr klein" id="neue-saison" style="margin-top:14px">Neue Saison starten</button>
-      <p class="leise" style="margin-top:6px">Neue Saison: alle Sektoren werden neutral, die Wortfelder neu verteilt (z. B. nach dem Import neuer Units).</p>`;
-    $("#neue-saison").onclick = async () => { if (await frage("Neue Saison?", "<p>Alle eroberten Sektoren werden wieder neutral, Energie dieser Woche verfällt. Die Basen bleiben. Die Wortfelder der aktuellen Vokabeln werden neu verteilt.</p>", "Neue Saison")) { await api("/api/lk/karte/neue-saison", {}); zeichneKampf(); } };
+      <div class="legende">${a.teams.map(g => `<div class="zeile"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren} ${g.sektoren === 1 ? "Sektor" : "Sektoren"}</span><span class="leise">${g.trophaeen} ${g.trophaeen === 1 ? "Trophäe" : "Trophäen"}</span></div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>
+      <p class="leise" style="margin-top:8px">Die Karte startet mit jeder Saison (Schulhalbjahr) neu. Das Team mit den meisten Sektoren bekommt am Saisonende eine Auszeichnung.</p>`;
     VDKarte.binde($("#lk-karte"), id => {
       const s = a.sektoren.find(x => x.id === id);
       const e = Object.entries(s.energie || {}).map(([gid, n]) => `${esc(gr[gid] ? gr[gid].name : "?")}: ${n}`).join("<br>") || "keine Energie diese Woche";
       frage(`Sektor ${esc(id.slice(1))} · ${esc(s.thema)}`, `<p>${s.basis ? "Basis von " + esc(gr[s.basis].name) : s.besitzer ? "Besitz: " + esc(gr[s.besitzer].name) : "neutral"}${s.schild ? " · Schild" : ""}</p><p>${e}</p>`, "", "Schließen");
     });
     $("#raid-panel").innerHTML = `<span class="etikett">Raid-Boss der Woche</span><h2 style="margin:6px 0">${esc(r.boss.name)}${r.besiegt ? " – besiegt" : ""}</h2>
-      <p class="leise">Schwäche: ${esc(MODI[r.boss.schwaeche])} · ${r.max} HP (120 pro aktiver SchülerIn)</p>
+      <p class="leise">Schwäche: ${esc(MODI[r.boss.schwaeche])} · ${r.max} HP (90 pro aktiver SchülerIn)</p>
       <div class="hp-balken"><i style="width:${100 * r.rest / r.max}%"></i><span>${r.rest} / ${r.max} HP</span></div>
-      <p>Schildkerne: ${r.kerne.gebrochen.length} von ${r.kerne.anzahl} gebrochen${r.kerne.gebrochen.length ? " (" + r.kerne.gebrochen.map(esc).join(", ") + ")" : ""}</p>
-      ${r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th class="zahl">Schaden</th></tr></thead><tbody>${r.gruppen.map(g => `<tr><td>${esc(g.name)}${g.belohnung ? ' <span class="tag mint">belohnt</span>' : ""}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden diese Woche.</p>'}
+      <p>Schildkerne: ${r.kerne.liste.map(k => `${esc(k.name)} ${k.gebrochen ? "✓" : k.schaden + "/" + r.kernSchwelle}`).join(" · ")}</p>
+      ${r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th class="zahl">Leben</th><th class="zahl">Schild</th><th class="zahl">Schaden</th></tr></thead><tbody>${r.gruppen.map(g => `<tr><td>${esc(g.name)}</td><td class="zahl">${g.leben}</td><td class="zahl">${g.schild}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden diese Woche.</p>'}
       ${r.verlauf.length ? `<p class="leise" style="margin-top:12px">Frühere: ${r.verlauf.map(v => `${esc(v.woche.slice(-3))} ${esc(v.name)} (${v.besiegt ? "besiegt" : "entkommen"})`).join(" · ")}</p>` : ""}`;
   }
 
   async function aktualisiere() {
-    try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) { await zeichneSuS(); await zeichneKampf(); } } catch { /* nächster Versuch */ }
+    try { status = await api("/api/lk/status"); zeichnePin(); zeichneZugang(); if (!document.querySelector(".schleier")) { await zeichneSuS(); await zeichneKampf(); await zeichneSaison(); } } catch { /* nächster Versuch */ }
   }
   aktualisiere(); zeichneVokabeln();
   setInterval(aktualisiere, 10000);

@@ -13,10 +13,13 @@ im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner 
   Powerups, Wochenlimit für Kampfpunkte (fair für alle, Fleiß lohnt sich trotzdem).
 - **Tiernamen statt echter Namen:** SuS wählen eines von über 800 Tieren der letzten 500 Jahre (jedes nur einmal),
   bekommen einen Code zum Wiederanmelden.
-- **Gruppen** bis 5 SuS mit Wochenwertung.
-- **PvP – Sektoren:** Gruppen erobern Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen geht nur durch
-  Lernen in diesem Wortfeld.
-- **PvE – Raid-Boss der Woche:** Die Klasse kämpft gemeinsam; nur mehrere Gruppen zusammen können ihn besiegen.
+- **Ladebildschirm** bei jedem Einloggen mit einem (Not-so-)Fun-Fact zum eigenen Tier – auf Englisch.
+- **Saisons = Schulhalbjahre:** Das Programm teilt alle SuS in **3 Teams** und **Gruppen bis 5** ein (ausgeglichen).
+- **PvP – Sektoren:** Die Teams erobern Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen geht nur
+  durch Lernen in diesem Wortfeld.
+- **PvE – Raid-Boss der Woche** mit den Rollen **Tank, Healer, DPS** (1/1/3 pro Gruppe) – nur alle drei Teams zusammen
+  besiegen ihn.
+- **Auszeichnungen:** Die Besten jeder Rolle bekommen am Saisonende Titel und Namensrahmen (Gold/Silber/Bronze).
   Regeln: `KONZEPT-GRUPPENKAMPF.md`.
 - **Lehrkraft-Konsole** am Mac: Klassen-PIN, Fortschritt aller SuS (XP, Quote, Streak, schwierige Wörter), Gruppen,
   Vokabel-Import (Wortliste aus Access 5), Export als CSV.

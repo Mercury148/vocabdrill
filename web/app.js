@@ -37,6 +37,7 @@
     gruppe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>',
     sektoren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 2.3v4.6L8 12.2 4 9.9V5.3zM16 7.6l4 2.3v4.6l-4 2.3-4-2.3V9.9zM8 12.2l4 2.3v4.6L8 21.4l-4-2.3v-4.6z"/></svg>',
     raid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9 11l2 2 4-4"/></svg>',
+    abzeichen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>',
     bestenliste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>'
   };
   const FLAMME = '<svg class="streak-flamme" viewBox="0 0 22 26"><path d="M11 1c1 5 7 7 7 14a7 7 0 01-14 0c0-4 2-6 3-8 0 3 1 4 2.5 4C9 8 10 5 11 1z" fill="#cdb173" opacity=".9"/><path d="M11 13c.5 2.5 3 3.5 3 6.5a3 3 0 01-6 0c0-2 1.5-3 3-6.5z" fill="#141914" opacity=".55"/></svg>';
@@ -64,7 +65,7 @@
 
   /* ---------- Kopf ---------- */
   function zeigeIch() {
-    $("#ich").innerHTML = profil ? `<div class="ich-chip"><span class="name">${esc(profil.name)}</span><span class="lvl">LVL ${profil.level}</span>
+    $("#ich").innerHTML = profil ? `<div class="ich-chip"><span class="name">${nameHtml(profil.name, { rahmen: profil.deko && profil.deko.rahmen })}</span><span class="lvl">LVL ${profil.level}</span>
       <button class="knopf flach klein" id="abmelden" title="Auf diesem Gerät abmelden">Abmelden</button></div>` : "";
     const ab = $("#abmelden");
     if (ab) ab.onclick = () => frage("Abmelden?", `Merk dir deinen Code, damit du dich als <b>${esc(profil.name)}</b> wieder anmelden kannst.`, "Abmelden")
@@ -107,7 +108,7 @@
         try {
           const r = await api("/api/einloggen", { name: $("#l-name").value, code: $("#l-code").value });
           if (!r.ok) return hinweis(r.fehler, true);
-          profil = r.profil; zeigeHome();
+          profil = r.profil; ladebildschirm(profil); zeigeHome();
         } catch (err) { fehler(err); }
       };
       return;
@@ -132,8 +133,9 @@
         if (!r.ok) { hinweis(r.fehler, true); return zeigeStart(); }
         profil = r.profil;
         await frage("Dein Code", `<p>Damit meldest du dich an einem anderen Gerät als <b>${esc(name)}</b> an. Schreib ihn dir auf!</p>
-          <div class="code-anzeige" style="text-align:center;margin:18px 0">${esc(r.code)}</div>`, "Notiert – los geht's", "");
-        zeigeHome();
+          <div class="code-anzeige" style="text-align:center;margin:18px 0">${esc(r.code)}</div>
+          <p class="leise">Team und Gruppe teilt dir das Programm zu: <b>${r.profil.team ? esc(r.profil.team.name) + " · " + esc(r.profil.gruppeName) : "–"}</b>.</p>`, "Notiert – los geht's", "");
+        ladebildschirm(profil); zeigeHome();
       } catch (err) { fehler(err); }
     };
   }
@@ -174,18 +176,20 @@
           <span class="rekord">${p.best[id] ? `Rekord ${p.best[id]} P.` : `${m.punkte} P. pro Treffer`}</span></button>`).join("")}
         <button class="kachel" data-ziel="woerterbuch"><span class="symbol">${SYM.woerterbuch}</span><h3>Wörterbuch</h3><p>Wörter übersetzen und auf Englisch erklären lassen – in beide Richtungen.</p></button>
       </div>
-      <div class="abschnitt-titel"><span class="etikett">Crew &amp; Rangliste</span></div>
+      <div class="abschnitt-titel"><span class="etikett">Team, Kampf &amp; Rangliste · ${esc(p.saison.titel)}</span></div>
       <div class="kacheln">
-        <button class="kachel" data-ziel="gruppe"><span class="symbol">${SYM.gruppe}</span><h3>Meine Gruppe</h3><p>${p.gruppe ? "Deine Crew und ihr Platz in der Wochenwertung." : "Gründe eine Gruppe oder tritt einer bei (max. 5)."}</p></button>
-        <button class="kachel" data-ziel="sektoren"><span class="symbol">${SYM.sektoren}</span><h3>Sektoren</h3><p>PvP: Erobert mit eurer Gruppe Sektoren auf der Karte. Jeder Sektor ist ein Wortfeld.</p></button>
-        <button class="kachel" data-ziel="raid"><span class="symbol">${SYM.raid}</span><h3>Raid-Boss</h3><p>PvE: Nur mehrere Gruppen zusammen können den Boss der Woche besiegen.</p></button>
+        <button class="kachel" data-ziel="gruppe"><span class="symbol">${SYM.gruppe}</span><h3>Team &amp; Gruppe</h3><p>${p.team ? `Team <b style="color:${p.team.farbe}">${esc(p.team.name)}</b> · ${esc(p.gruppeName)}` : "Noch nicht zugeteilt"}</p>
+          <span class="rekord">${p.rolle ? "Rolle: " + ROLLE[p.rolle].name : "Rolle noch wählen!"}</span></button>
+        <button class="kachel" data-ziel="sektoren"><span class="symbol">${SYM.sektoren}</span><h3>Sektoren</h3><p>PvP: Erobert mit eurem Team Sektoren auf der Karte. Jeder Sektor ist ein Wortfeld.</p></button>
+        <button class="kachel" data-ziel="raid"><span class="symbol">${SYM.raid}</span><h3>Raid-Boss</h3><p>PvE: Tank, Healer und DPS – nur alle drei Teams zusammen besiegen den Boss der Woche.</p></button>
+        <button class="kachel" data-ziel="abzeichen"><span class="symbol">${SYM.abzeichen}</span><h3>Abzeichen</h3><p>Titel und Namensrahmen für die Besten jeder Rolle einer Saison.</p>${p.erfolgeAnzahl ? `<span class="rekord">${p.erfolgeAnzahl} Auszeichnung${p.erfolgeAnzahl === 1 ? "" : "en"}</span>` : ""}</button>
         <button class="kachel" data-ziel="bestenliste"><span class="symbol">${SYM.bestenliste}</span><h3>Highscores</h3><p>Gruppen, Woche, Gesamt-XP, Streaks und Rekorde je Modus.</p></button>
       </div>
       <div class="abschnitt-titel"><span class="etikett">Powerups dieser Woche</span></div>
       <div class="powerups">${p.powerups.map(u => `<div class="powerup ${u.frei && !u.benutzt ? "frei" : ""}" title="${esc(u.wirkung)}"><span class="chip">${u.benutzt ? "●" : u.frei ? "✓" : "–"}</span><div>${esc(u.name)}<small>${u.benutzt ? "diese Woche eingesetzt" : esc(u.text)}</small></div></div>`).join("")}</div>
       <p class="leise" style="margin-top:10px">Powerups setzt du in den Sektoren ein – jedes einmal pro Woche.</p>`;
     ansicht.querySelectorAll("[data-modus]").forEach(b => b.onclick = () => zeigeAuswahl(b.dataset.modus));
-    ansicht.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => ({ woerterbuch: zeigeWoerterbuch, gruppe: zeigeGruppe, bestenliste: zeigeBestenlisten, sektoren: () => zeigeSektoren(), raid: zeigeRaid })[b.dataset.ziel]());
+    ansicht.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => ({ woerterbuch: zeigeWoerterbuch, gruppe: zeigeGruppe, bestenliste: zeigeBestenlisten, sektoren: () => zeigeSektoren(), raid: zeigeRaid, abzeichen: zeigeAbzeichen })[b.dataset.ziel]());
     const bb = $("#boss-banner"); if (bb) bb.onclick = zeigeRaid;
     window.scrollTo(0, 0);
   }
@@ -221,7 +225,7 @@
     let r;
     try { r = await api("/api/runde", opt); } catch (e) { return fehler(e); }
     if (!r.ok) return hinweis(r.fehler, true);
-    const zustand = { runde: r.runde, modus: r.modus, opt, punkte: 0, verlauf: [], einsatz: r.einsatz };
+    const zustand = { runde: r.runde, modus: r.modus, opt, punkte: 0, verlauf: [], einsatz: r.einsatz, heilung: r.heilung };
     zeigeFrage(zustand, r.frage);
   }
 
@@ -234,7 +238,7 @@
       <div class="drill-kopf"><button class="knopf flach klein" id="abbruch" title="Runde abbrechen">✕</button>
         <div class="fortschritt">${balken}</div><div><div class="punkte-anzeige">${z.punkte} P.</div><div class="combo" id="combo"></div></div></div>
       <div class="konsole frage-karte" id="karte">
-        <span class="etikett">${z.einsatz ? `Einsatz Sektor ${esc(z.einsatz.slice(1))} · ab 7 richtig` : esc(m.titel)} · ${f.nr}/${f.von}${richtungText ? " · " + richtungText : ""}</span>
+        <span class="etikett">${z.einsatz ? `Einsatz Sektor ${esc(z.einsatz.slice(1))} · ab 7 richtig` : z.heilung ? "Heil-Runde · Fehlerwörter eurer Gruppe" : esc(m.titel)} · ${f.nr}/${f.von}${richtungText ? " · " + richtungText : ""}</span>
         ${f.art === "paare" ? `<div class="frage-text satz">${esc(f.frage)}</div>` : `<div class="frage-text ${satz ? "satz" : ""}">${esc(f.art === "eingabe" ? f.frage.replace(/\s*;\s*/g, " / ") : f.frage).replace("___", '<span style="color:var(--mint)">_____</span>')}</div>`}
         ${f.info ? `<div class="frage-info">${esc(f.info)}</div>` : ""}
         ${f.art === "eingabe" ? `<form id="antwort-form"><div class="eingabe-zeile">${f.vorsatz ? `<span class="vorsatz">${esc(f.vorsatz)}</span>` : ""}
@@ -282,6 +286,10 @@
     return { html: out, gleich: t[0][0] };
   }
 
+  // Wirkung im Raid je Rolle
+  const raidTag = x => !x ? "" : [x.art === "schild" ? `<span class="schaden-tag" style="color:${ROLLE.tank.farbe}">+${x.menge} Schild</span>` : "",
+    x.art === "heilung" ? `<span class="schaden-tag" style="color:${ROLLE.healer.farbe}">+${x.menge} Heilung</span>` : "",
+    x.schaden ? `<span class="schaden-tag">−${x.schaden} HP Boss</span>` : ""].join("");
   function zeigeRueckmeldung(z, f, r) {
     tasten = null;
     const l = r.loesung;
@@ -297,7 +305,7 @@
     ansicht.querySelectorAll(".option").forEach(b => { b.disabled = true; if (b.dataset.o === l.richtig) b.classList.add("richtig"); else if (b.classList.contains("gewaehlt")) b.classList.add("falsch"); });
 
     const urteil = { richtig: "Richtig", fast: "Fast richtig – auf die Schreibweise achten", falsch: f.art === "paare" ? "Daneben" : "Leider falsch" }[l.ergebnis];
-    let html = `<div class="urteil">${urteil}${l.punkte ? ` · +${l.punkte} P.` : ""}${l.schaden ? `<span class="schaden-tag">−${l.schaden} HP Boss</span>` : ""}</div>`;
+    let html = `<div class="urteil">${urteil}${l.punkte ? ` · +${l.punkte} P.` : ""}${raidTag(l.raid)}</div>`;
     if (f.art === "eingabe") {
       if (l.ergebnis !== "richtig") html += `<div class="loesung">${esc(l.richtig)}</div>`;
       if (z.modus === "rechtschreibung" && l.ergebnis === "falsch" && l.eingabe.trim()) {
@@ -331,12 +339,13 @@
       <div class="wert-gross">${e.punkte} <small>P.</small></div>
       ${e.rekord ? `<div class="rekord-band">NEUER REKORD${e.bisher ? ` · vorher ${e.bisher}` : ""}</div>` : ""}
       <p>${e.richtig} von ${e.von} richtig${e.fehler === 0 ? " – fehlerfrei! Powerup „Präzision“ freigeschaltet." : "."}</p>
-      ${e.schaden ? `<p class="leise">Schaden am Raid-Boss: <b style="color:var(--rost)">${e.schaden}</b></p>` : ""}
+      ${e.raid && (e.raid.schaden || e.raid.schild || e.raid.heilung) ? `<p class="leise">Raid: ${[e.raid.schaden ? `<b style="color:var(--rost)">${e.raid.schaden}</b> Schaden` : "", e.raid.schild ? `<b style="color:${ROLLE.tank.farbe}">${e.raid.schild}</b> Schild` : "", e.raid.heilung ? `<b style="color:${ROLLE.healer.farbe}">${e.raid.heilung}</b> Heilung` : ""].filter(Boolean).join(" · ")}</p>` : ""}
       ${e.einsatz ? `<p class="meldung ${e.einsatz.ok ? "gut" : "fehler"}" style="max-width:520px;margin:0 auto 18px">${esc(e.einsatz.text)}</p>` : ""}
       <div class="balken" style="max-width:420px;margin:0 auto 22px"><i style="width:${100 * e.richtig / e.von}%"></i></div>
       <div class="schalter-reihe" style="justify-content:center"><button class="knopf primaer" id="nochmal">Noch eine Runde</button><button class="knopf" id="heim">Zur Übersicht</button></div></div>`;
     $("#nochmal").onclick = () => starteRunde(z.opt);
     $("#heim").onclick = zeigeHome;
+    if (z.heilung) { $("#heim").textContent = "Zum Raid"; $("#heim").onclick = zeigeRaid; $("#nochmal").textContent = "Noch eine Heil-Runde"; }
     if (z.einsatz) { $("#heim").textContent = "Zur Karte"; $("#heim").onclick = () => zeigeSektoren(z.einsatz); $("#nochmal").textContent = "Noch ein Einsatz"; }
     $("#nochmal").focus();
   }
@@ -364,78 +373,104 @@
     suche();
   }
 
-  /* ---------- Gruppe ---------- */
-  async function zeigeGruppe() {
-    let r; try { r = await api("/api/gruppe"); } catch (e) { return fehler(e); }
-    if (!r.gruppe) {
-      ansicht.innerHTML = `${zurueckKnopf}<div class="zweispaltig">
-        <div class="konsole"><span class="etikett">Beitreten</span><h2>Gruppen-Code eingeben</h2>
-          <p class="leise">Den Code bekommst du von jemandem aus der Gruppe.</p>
-          <form id="beitreten" class="eingabe-zeile"><input id="g-code" maxlength="5" class="mono" style="text-transform:uppercase;letter-spacing:.3em;text-align:center" required placeholder="XXXXX"><button class="knopf primaer">Beitreten</button></form></div>
-        <div class="konsole"><span class="etikett">Gründen</span><h2>Neue Gruppe</h2>
-          <p class="leise">Wählt einen Namen für eure Crew. Höchstens ${r.max} Personen pro Gruppe.</p>
-          <div class="schalter-reihe" id="g-namen">${r.freieNamen.map(n => `<button class="schalter" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></div></div>`;
-      zurueckBinden();
-      $("#beitreten").onsubmit = async e => { e.preventDefault(); try { const x = await api("/api/gruppe/beitreten", { code: $("#g-code").value }); if (!x.ok) return hinweis(x.fehler, true); zeigeGruppe(); } catch (err) { fehler(err); } };
-      $("#g-namen").onclick = async e => {
-        const b = e.target.closest("[data-n]"); if (!b) return;
-        if (!(await frage(`Gruppe ${esc(b.dataset.n)} gründen?`, "<p>Danach bekommst du einen Code, den du an deine Crew weitergibst.</p>", "Gründen"))) return;
-        try { const x = await api("/api/gruppe/gruenden", { name: b.dataset.n }); if (!x.ok) return hinweis(x.fehler, true); zeigeGruppe(); } catch (err) { fehler(err); }
-      };
-      return;
-    }
-    const g = r.gruppe;
-    const frei = g.max - g.mitglieder.length;
-    ansicht.innerHTML = `${zurueckKnopf}<div class="konsole">
-      <div class="gruppen-kopf"><div><span class="etikett">Deine Crew</span><h1 style="margin:0">${esc(g.name)}</h1></div>
-        <div style="text-align:right"><span class="etikett">Code zum Beitreten</span><div class="gruppen-code">${esc(g.code)}</div></div></div>
-      <div class="status-reihe" style="margin-top:16px">
-        <div><span class="etikett">Wochenwertung</span><div class="wert-gross">${g.wertung ? g.wertung.wert : 0} <small>Ø Kampfpunkte</small></div></div>
-        <div><span class="etikett">Platz</span><div class="wert-gross">${g.wertung && g.wertung.gewertet ? (g.platz || "–") : "–"}</div>
-          ${g.wertung && !g.wertung.gewertet ? '<div class="leise">Gewertet ab 2 Mitgliedern</div>' : ""}</div></div>
-      <div class="mitglieder">${g.mitglieder.map(m => `<div class="mitglied"><span class="name">${esc(m.name)}${m.ich ? " (du)" : ""}</span>
-        <span class="leise">${FLAMME}${m.streak}</span><span class="mono">${m.kampfpunkte} KP</span></div>`).join("")}
-        ${Array.from({ length: frei }, () => '<div class="mitglied platz-frei"><span class="name">freier Platz</span></div>').join("")}</div>
-      <div style="margin-top:18px"><button class="knopf gefahr klein" id="verlassen">Gruppe verlassen</button></div></div>`;
-    zurueckBinden();
-    $("#verlassen").onclick = async () => { if (!(await frage("Gruppe verlassen?", `<p>Du kannst später wieder mit dem Code <b>${esc(g.code)}</b> beitreten, wenn noch Platz ist.</p>`, "Verlassen"))) return; try { await api("/api/gruppe/verlassen", {}); zeigeGruppe(); } catch (e) { fehler(e); } };
+  /* ---------- Rollen, Namen mit Kosmetik ---------- */
+  const ROLLE = {
+    tank: { name: "Tank", farbe: "#7fa3ad", sym: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>' },
+    healer: { name: "Healer", farbe: "#9ccbb4", sym: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>' },
+    dps: { name: "DPS", farbe: "#c4826d", sym: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M14 5h5v5M5 14l5 5M4 20l2-2"/></svg>' }
+  };
+  const rolleChip = r => r ? `<span class="rolle-chip" style="--rf:${ROLLE[r].farbe}">${ROLLE[r].sym}${ROLLE[r].name}</span>` : '<span class="rolle-chip offen">keine Rolle</span>';
+  // Name mit Namensrahmen (Gold/Silber/Bronze aus Saison-Auszeichnungen) und gewähltem Titel
+  const nameHtml = (name, deko) => `<span class="sus-name ${deko && deko.rahmen ? "rahmen-" + deko.rahmen : ""}">${esc(name)}</span>${deko && deko.titel ? `<span class="titel-chip">${esc(deko.titel)}</span>` : ""}`;
+
+  /* ---------- Ladebildschirm: Fakt zum eigenen Tier ---------- */
+  function ladebildschirm(p) {
+    return new Promise(ok => {
+      const t = p.tier || {};
+      const el = document.createElement("div");
+      el.className = "ladeschirm";
+      el.setAttribute("role", "dialog");
+      el.innerHTML = `<div class="lade-innen">
+        <div class="marke"><span class="marke-vocab">VOCAB</span><span class="marke-drill">DRILL</span></div>
+        <div class="lade-tier ${p.deko && p.deko.rahmen ? "rahmen-" + p.deko.rahmen : ""}">${esc(t.name || p.name)}</div>
+        ${p.deko && p.deko.titel ? `<div class="titel-chip gross">${esc(p.deko.titel)}</div>` : ""}
+        <div class="lade-team leise">${p.team ? `Team <b style="color:${p.team.farbe}">${esc(p.team.name)}</b> · ${esc(p.gruppeName)}` : ""}${p.rolle ? " · " + ROLLE[p.rolle].name : ""}</div>
+        ${t.fakt ? `<div class="konsole lade-fakt"><span class="etikett">${t.ausgestorben ? `Not-so-fun fact · ausgestorben ${t.ausgestorben}` : "Fun fact"}</span><p lang="en">${esc(t.fakt)}</p></div>` : ""}
+        <div class="lade-balken"><i></i></div>
+        <div class="lade-tipp leise">Lade Daten …</div></div>`;
+      document.body.appendChild(el);
+      let fertig = false;
+      const zu = () => { if (!fertig) return; el.classList.add("weg"); setTimeout(() => el.remove(), 300); document.removeEventListener("keydown", taste); ok(); };
+      const taste = e => { if (e.key === "Enter" || e.key === " ") zu(); };
+      // Mindestens 3 Sekunden, damit man den Fakt lesen kann – danach antippen
+      setTimeout(() => { fertig = true; $(".lade-tipp", el).textContent = "Antippen zum Starten"; el.classList.add("bereit"); }, 3000);
+      el.addEventListener("click", zu);
+      document.addEventListener("keydown", taste);
+    });
   }
 
-  /* ---------- Sektoren (PvP) ---------- */
+  /* ---------- Team & Gruppe (zugeteilt), Rollenwahl ---------- */
+  async function zeigeGruppe() {
+    let r; try { r = await api("/api/gruppe"); } catch (e) { return fehler(e); }
+    if (!r.gruppe) { ansicht.innerHTML = `${zurueckKnopf}<p class="meldung">Du bist noch keiner Gruppe zugeteilt.</p>`; return zurueckBinden(); }
+    const g = r.gruppe, t = r.team;
+    const wahl = !r.meineRolle ? `<div class="konsole" style="margin-top:16px"><span class="etikett">Wähle deine Rolle für diese Saison</span>
+        <p class="leise">Pro Gruppe gibt es 1 Tank, 1 Healer und ${g.plaetze.dps.max} DPS. Wer zuerst wählt, bekommt die Rolle. Sie gilt bis zum Ende der Saison (${esc(r.saison.titel)}).</p>
+        <div class="rollen-wahl">${Object.entries(r.rollen).map(([id, x]) => { const pl = g.plaetze[id];
+          return `<button class="rolle-karte" data-rolle="${id}" style="--rf:${ROLLE[id].farbe}" ${pl.frei > 0 ? "" : "disabled"}>
+            <span class="rolle-sym">${ROLLE[id].sym}</span><b>${x.name}</b><span class="leise">${esc(x.text)}</span>
+            <span class="mono plaetze">${pl.frei > 0 ? `${pl.frei} von ${pl.max} frei` : "besetzt"}</span></button>`; }).join("")}</div></div>` : "";
+    ansicht.innerHTML = `${zurueckKnopf}<div class="konsole">
+      <div class="gruppen-kopf"><div><span class="etikett">Team <span style="color:${t.farbe}">${esc(t.name)}</span> · ${esc(r.saison.titel)}</span><h1 style="margin:0">${esc(g.name)}</h1></div>
+        <div style="text-align:right">${t.trophaeen ? `<span class="leise">Team-Trophäen: <b class="mono">${t.trophaeen}</b></span><br>` : ""}<span class="leise">Platz in der Wochenwertung: <b class="mono">${g.wertung && g.wertung.gewertet ? (g.platz || "–") : "–"}</b></span></div></div>
+      <p class="leise" style="margin-top:8px">Gruppen und Teams teilt das Programm zu Beginn jeder Saison (Schulhalbjahr) neu ein – möglichst ausgeglichen.</p>
+      <div class="mitglieder">${g.mitglieder.map(m => `<div class="mitglied"><span class="name">${nameHtml(m.name, m.deko)}${m.ich ? " (du)" : ""}</span>
+        ${rolleChip(m.rolle)}<span class="leise">${FLAMME}${m.streak}</span><span class="mono">${m.kampfpunkte} KP</span></div>`).join("")}</div>
+      <span class="etikett" style="display:block;margin-top:16px">Gruppen in Team ${esc(t.name)}</span>
+      <div class="tags">${t.gruppen.map(x => `<span class="tag ${x.ich ? "mint" : ""}">${esc(x.name)} · ${x.anzahl}</span>`).join("")}</div></div>
+      ${wahl}`;
+    zurueckBinden();
+    ansicht.querySelectorAll("[data-rolle]").forEach(b => b.onclick = async () => {
+      const id = b.dataset.rolle;
+      if (!(await frage(`${ROLLE[id].name} werden?`, `<p>${esc(r.rollen[id].text)}</p><p class="leise">Die Rolle gilt die ganze Saison. Nur die Lehrkraft kann sie zurücksetzen.</p>`, `Ja, ${ROLLE[id].name}`))) return;
+      try { const x = await api("/api/rolle", { rolle: id }); hinweis(x.ok ? `Du bist jetzt ${ROLLE[id].name}!` : x.fehler, !x.ok); zeigeGruppe(); } catch (e) { fehler(e); }
+    });
+  }
+
+  /* ---------- Sektoren (PvP, Teams) ---------- */
   async function zeigeSektoren(auswahl = null) {
     let a; try { a = await api("/api/karte"); } catch (e) { return fehler(e); }
     if (!auswahl) auswahl = (a.sektoren.find(s => s.ziel && s.besitzer !== a.ich) || {}).id || null;
-    const gr = Object.fromEntries(a.gruppen.map(g => [g.id, g]));
+    const tm = Object.fromEntries(a.teams.map(t => [t.id, t]));
     const s = a.sektoren.find(x => x.id === auswahl);
     let seite = "";
-    if (!a.ich) seite = `<p class="meldung">Für die Sektoren brauchst du eine Gruppe.</p><button class="knopf primaer" id="zur-gruppe" style="margin-top:12px">Gruppe finden</button>`;
+    if (!a.ich) seite = `<p class="meldung">Du bist noch keinem Team zugeteilt.</p>`;
     else {
       const b = a.budget;
-      seite = `<span class="etikett">Energie eurer Gruppe · Woche ${esc(a.woche.slice(-3))}</span>
+      seite = `<span class="etikett">Energie von Team <span style="color:${tm[a.ich].farbe}">${esc(tm[a.ich].name)}</span> · Woche ${esc(a.woche.slice(-3))}</span>
         <div class="energie-anzeige">${b.frei} <small class="leise">von ${b.gesamt} frei</small></div>
-        <p class="leise">Energie kommt aus euren Kampfpunkten (Ø ${a.regeln.proKp} KP = 1 Energie, max. ${a.regeln.max}). Eine Einsatz-Runde mit mindestens ${a.regeln.minRichtig}/10 richtig setzt ${a.regeln.einsatz} Energie (fehlerfrei ${a.regeln.einsatzPerfekt}).</p>`;
+        <p class="leise">Jede Gruppe eures Teams bringt Energie aus ihren Kampfpunkten (Ø ${a.regeln.proKp} KP = 1, max. ${a.regeln.max} je Gruppe). Eine Einsatz-Runde mit mindestens ${a.regeln.minRichtig}/10 richtig setzt ${a.regeln.einsatz} Energie (fehlerfrei ${a.regeln.einsatzPerfekt}).</p>`;
       if (s) {
-        const besitz = s.basis ? `Basis von ${esc(gr[s.basis].name)}` : s.besitzer ? `gehört ${esc(gr[s.besitzer].name)}` : "neutral";
-        const energie = s.energie ? Object.entries(s.energie).map(([gid, n]) => `${esc(gr[gid] ? gr[gid].name : "?")}: ${n}`).join(" · ") || "niemand" : null;
+        const besitz = s.basis ? `Basis von Team ${esc(tm[s.basis].name)}` : s.besitzer ? `gehört Team ${esc(tm[s.besitzer].name)}` : "neutral";
+        const energie = s.energie ? Object.entries(s.energie).map(([tid, n]) => `${esc(tm[tid] ? tm[tid].name : "?")}: ${n}`).join(" · ") || "niemand" : null;
         const pus = (a.powerups || []).filter(p => p.frei && !p.benutzt);
         seite += `<div class="konsole" style="margin-top:14px;padding:16px"><span class="etikett">Sektor ${esc(s.id.slice(1))}</span>
           <h2 style="margin:4px 0">${esc(s.thema)}</h2><p class="leise" style="margin:0">${besitz}${s.schild ? " · Schild aktiv" : ""}</p>
-          ${s.eigeneEnergie ? `<p style="margin:8px 0 0">Eure Energie hier: <b class="mono">${s.eigeneEnergie}</b></p>` : ""}
+          ${s.eigeneEnergie ? `<p style="margin:8px 0 0">Energie eures Teams hier: <b class="mono">${s.eigeneEnergie}</b></p>` : ""}
           ${energie ? `<p class="leise" style="margin:6px 0 0">Scanner: ${energie}</p>` : ""}
           ${s.ziel ? `<button class="knopf primaer" id="einsatz" style="margin-top:12px;width:100%" ${b.frei ? "" : "disabled"}>${s.besitzer === a.ich ? "Verstärken" : "Angreifen"} · Einsatz-Runde</button>`
             : s.basis ? "" : `<p class="leise" style="margin-top:10px">Nicht erreichbar – grenzt nicht an euer Gebiet.</p>`}
           ${pus.length && !s.basis ? `<div class="etikett" style="margin-top:14px">Powerup einsetzen</div><div class="powerup-knoepfe">${pus.map(p => `<button class="knopf klein" data-pu="${p.id}" title="${esc(p.wirkung)}">${esc(p.name)}</button>`).join("")}</div>` : ""}</div>`;
       }
     }
-    seite += `<div class="etikett" style="margin-top:18px">Gruppen · Sektoren</div><div class="legende">${a.gruppen.map(g => `<div class="zeile ${g.id === a.ich ? "ich" : ""}"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren}</span>${g.trophaeen ? `<span class="leise" title="Raid-Trophäen">🏆${g.trophaeen}</span>` : ""}</div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>`;
+    seite += `<div class="etikett" style="margin-top:18px">Teams · Sektoren</div><div class="legende">${a.teams.map(t => `<div class="zeile ${t.id === a.ich ? "ich" : ""}"><span class="punkt" style="background:${t.farbe}"></span><span class="name">${esc(t.name)}</span><span class="leise">${t.mitglieder} SuS</span><span class="mono">${t.sektoren}</span>${t.trophaeen ? `<span class="leise" title="Raid-Trophäen">🏆${t.trophaeen}</span>` : ""}</div>`).join("")}</div>`;
     if (a.verlauf.length && a.verlauf[0].meldungen.length) seite += `<div class="etikett" style="margin-top:18px">Letzte Auswertung (${esc(a.verlauf[0].woche.slice(-3))})</div><ul class="verlauf-liste">${a.verlauf[0].meldungen.slice(0, 8).map(m => `<li>${esc(m.an)} erobert ${esc(m.sektor.slice(1))} (${esc(m.thema)})${m.von ? ` von ${esc(m.von)}` : ""}</li>`).join("")}</ul>`;
-    ansicht.innerHTML = `${zurueckKnopf}<div class="karte-raster"><div class="konsole"><span class="etikett">Sektoren · Saison ${a.saison} · Auswertung Montag 0 Uhr</span>
-      <div id="karte">${VDKarte.svg(a, { auswahl })}</div>
-      <p class="leise" style="margin:8px 0 0">◆ Basis · gestrichelt = erreichbar · +n = eure Energie diese Woche · ⛨ Schild</p></div>
+    ansicht.innerHTML = `${zurueckKnopf}<div class="karte-raster"><div class="konsole"><span class="etikett">Sektoren · ${esc(a.saison)} · Auswertung Montag 0 Uhr</span>
+      <div id="karte">${VDKarte.svg({ ...a, gruppen: a.teams }, { auswahl })}</div>
+      <p class="leise" style="margin:8px 0 0">◆ Basis · gestrichelt = erreichbar · +n = Energie eures Teams diese Woche · ⛨ Schild</p></div>
       <div class="konsole">${seite}</div></div>`;
     zurueckBinden();
     VDKarte.binde($("#karte"), id => zeigeSektoren(id));
-    const zg = $("#zur-gruppe"); if (zg) zg.onclick = zeigeGruppe;
     const ein = $("#einsatz"); if (ein) ein.onclick = () => starteRunde({ einsatz: s.id });
     ansicht.querySelectorAll("[data-pu]").forEach(k => k.onclick = async () => {
       const p = a.powerups.find(x => x.id === k.dataset.pu);
@@ -444,33 +479,65 @@
     });
   }
 
-  /* ---------- Raid-Boss (PvE) ---------- */
+  /* ---------- Raid-Boss (PvE) mit Rollen ---------- */
   async function zeigeRaid() {
     let r; try { r = await api("/api/raid"); } catch (e) { return fehler(e); }
     const schwach = MODI[r.boss.schwaeche];
-    const kerneHtml = Array.from({ length: r.kerne.anzahl }, (_, i) => r.kerne.gebrochen[i]
-      ? `<span class="kern gebrochen">Kern ${i + 1} · ${esc(r.kerne.gebrochen[i])}</span>` : `<span class="kern">Kern ${i + 1} intakt</span>`).join("");
+    const kerneHtml = r.kerne.liste.map(k => `<span class="kern ${k.gebrochen ? "gebrochen" : ""}" style="--kf:${k.farbe}">Kern ${esc(k.name)} · ${k.gebrochen ? "gebrochen" : `${k.schaden}/${r.kernSchwelle}`}</span>`).join("");
     const schildHaelt = !r.besiegt && r.rest === 0;
+    const g = r.meineGruppe, rolle = r.meineRolle || "dps";
+    const auftrag = {
+      dps: { text: `Mach Schaden! In der Schwäche des Bosses (<b>${esc(schwach.titel)}</b>) zählt alles doppelt. Ist eure Gruppe angeschlagen (unter 40 Leben), machst du nur halben Schaden.`, knopf: `Angreifen · ${esc(schwach.titel)} ×2`, los: () => zeigeAuswahl(r.boss.schwaeche) },
+      tank: { text: `Bau den Schild eurer Gruppe auf (max. ${r.werte.schildMax}). Genauigkeit zählt: <b>Rechtschreib-Drill und Grammatik ×2</b>. Der Schild fängt die Angriffe des Bosses ab. Ist er voll, geht die Hälfte als Schaden an den Boss.`, knopf: "Schild aufbauen · Rechtschreib-Drill ×2", los: () => zeigeAuswahl("rechtschreibung") },
+      healer: { text: `Heile eure Gruppe (max. ${r.werte.lebenMax} Leben). <b>Heil-Runden ×2:</b> Sie bestehen aus den Wörtern, die eure ganze Gruppe falsch hatte. Ist niemand verletzt, geht die Hälfte als Schaden an den Boss.`, knopf: "Heil-Runde · Fehlerwörter der Gruppe ×2", los: () => starteRunde({ heilung: true }) }
+    }[rolle];
+    const gruppeHtml = g ? `<div class="konsole raid-gruppe"><span class="etikett">Deine Gruppe · ${esc(g.name)}</span>
+        <div class="leiste"><span>Leben</span><div class="balken leben"><i style="width:${g.leben}%"></i></div><b class="mono">${g.leben}</b></div>
+        <div class="leiste"><span>Schild</span><div class="balken schild"><i style="width:${100 * g.schild / r.werte.schildMax}%"></i></div><b class="mono">${g.schild}</b></div>
+        <p class="leise" style="margin:8px 0">${g.leben < 40 ? '<b style="color:var(--rost)">Angeschlagen!</b> Eure DPS machen weniger Schaden – Healer gefragt. ' : ""}Nächster Angriff: ${r.werte.naechsterAngriff ? new Date(r.werte.naechsterAngriff + "T12:00").toLocaleDateString("de-DE", { weekday: "long" }) + " früh" : "–"} (${r.werte.angriff} Schaden auf jede Gruppe)${r.werte.wutOffen.length ? `, Wutanfall bei ${r.werte.wutOffen.map(x => x * 100 + " %").join(" und ")} HP (${r.werte.wut})` : ""}.</p>
+        <table class="tabelle"><thead><tr><th>Name</th><th>Rolle</th><th class="zahl">Schaden</th><th class="zahl">Schild</th><th class="zahl">Heilung</th></tr></thead><tbody>
+        ${g.mitglieder.map(m => `<tr class="${m.ich ? "ich" : ""}"><td>${nameHtml(m.name, m.deko)}</td><td>${rolleChip(m.rolle)}</td><td class="zahl">${m.schaden}</td><td class="zahl">${m.schild}</td><td class="zahl">${m.heilung}</td></tr>`).join("")}</tbody></table></div>` : "";
+    const topHtml = Object.entries(r.top).map(([id, l]) => `<div><span class="etikett">${ROLLE[id].name} der Woche</span>${l.length ? `<table class="tabelle"><tbody>${l.map((x, i) => `<tr><td class="mono">${i + 1}</td><td>${nameHtml(x.name, x.deko)}</td><td class="zahl">${x.wert}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">noch niemand</p>'}</div>`).join("");
     ansicht.innerHTML = `${zurueckKnopf}<div class="konsole"><div class="raid-kopf">${bossBild(r.boss, r.besiegt)}
       <div><span class="etikett">Raid-Boss · Woche ${esc(r.woche.slice(-3))}</span><h1 style="margin:4px 0">${esc(r.boss.name)}</h1>
         <p class="leise">${esc(r.boss.text)}</p>
         <div class="hp-balken"><i style="width:${100 * r.rest / r.max}%"></i><span>${r.besiegt ? "BESIEGT" : `${r.rest} / ${r.max} HP`}</span></div>
         <div class="kerne">${kerneHtml}</div>
-        ${schildHaelt ? '<p class="meldung" style="margin-top:10px">Die Lebenspunkte sind weg – aber die Schildkerne halten! Weitere Gruppen müssen mitmachen.</p>' : ""}
-      </div></div>
-      <div class="zweispaltig" style="margin-top:18px">
-        <div><span class="etikett">So geht's</span>
-          <p style="margin-top:6px">Jede richtige Antwort in jedem Modus trifft den Boss. Schwäche: <b>${esc(schwach.titel)}</b> – dort zählt jeder Treffer doppelt.</p>
-          <p class="leise">Der Boss hat ${r.kerne.anzahl} Schildkern${r.kerne.anzahl === 1 ? "" : "e"}. Eine Gruppe bricht einen Kern ab ${r.kernSchwelle} Schaden. Ohne gebrochene Kerne fällt der Boss nicht – ihr braucht also mehrere Gruppen.
-          Belohnung für jede Gruppe ab ${r.belohnungSchwelle} Schaden: +${r.belohnungEnergie} Energie für die Sektoren und eine Trophäe.</p>
-          <p>Dein Schaden diese Woche: <b class="mono" style="color:var(--rost)">${r.meinSchaden}</b></p>
-          ${r.besiegt ? "" : `<button class="knopf primaer" id="angriff">Angreifen mit ${esc(schwach.titel)} (×2)</button>`}</div>
-        <div><span class="etikett">Schaden der Gruppen</span>
-          ${r.gruppen.length ? `<table class="tabelle"><tbody>${r.gruppen.map(g => `<tr class="${g.id === r.meineGruppe ? "ich" : ""}"><td><b>${esc(g.name)}</b>${g.kern ? ' <span class="tag mint">Kern</span>' : ""}${g.belohnung ? ' <span class="tag">Belohnung</span>' : ""}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden.</p>'}
-          ${r.top.length ? `<span class="etikett" style="display:block;margin-top:14px">Top-AngreiferInnen</span><table class="tabelle"><tbody>${r.top.map((t, i) => `<tr><td class="mono">${i + 1}</td><td>${esc(t.name)}</td><td class="zahl">${t.schaden}</td></tr>`).join("")}</tbody></table>` : ""}</div></div>
+        <p class="leise" style="margin-top:8px">Jedes Team muss seinen Schildkern brechen (${r.kernSchwelle} Schaden) – nur alle drei Teams zusammen besiegen den Boss. Belohnung je Team ab ${r.belohnungSchwelle} Schaden: +${r.belohnungEnergie} Energie für die Sektoren und eine Trophäe.</p>
+        ${schildHaelt ? '<p class="meldung" style="margin-top:10px">Die Lebenspunkte sind weg – aber noch nicht alle Kerne sind gebrochen! Ein Team fehlt noch.</p>' : ""}
+      </div></div></div>
+      <div class="zweispaltig" style="margin-top:16px">
+        <div class="konsole"><span class="etikett">Dein Auftrag</span><h2 style="margin:6px 0 8px">${rolleChip(r.meineRolle)}</h2>
+          ${!r.meineRolle ? '<p class="meldung">Du hast noch keine Rolle – du kämpfst als DPS. <a href="#" id="zur-rolle">Rolle wählen</a></p>' : ""}
+          <p>${auftrag.text}</p>
+          ${r.besiegt ? '<p class="meldung gut">Der Boss ist besiegt – nächste Woche kommt ein neuer.</p>' : `<button class="knopf primaer" id="auftrag">${auftrag.knopf}</button>`}</div>
+        ${gruppeHtml}</div>
+      <div class="konsole" style="margin-top:16px"><div class="zweispaltig drei">${topHtml}</div>
       ${r.verlauf.length ? `<span class="etikett" style="display:block;margin-top:18px">Frühere Bosse</span><ul class="verlauf-liste">${r.verlauf.map(v => `<li>${esc(v.woche.slice(-3))}: ${esc(v.name)} – ${v.besiegt ? "besiegt" : "entkommen"}</li>`).join("")}</ul>` : ""}</div>`;
     zurueckBinden();
-    const an = $("#angriff"); if (an) an.onclick = () => zeigeAuswahl(r.boss.schwaeche);
+    const an = $("#auftrag"); if (an) an.onclick = auftrag.los;
+    const zr = $("#zur-rolle"); if (zr) zr.onclick = e => { e.preventDefault(); zeigeGruppe(); };
+  }
+
+  /* ---------- Abzeichen & Kosmetik ---------- */
+  async function zeigeAbzeichen() {
+    let r; try { r = await api("/api/erfolge"); } catch (e) { return fehler(e); }
+    const stufe = ["", "gold", "silber", "bronze"];
+    ansicht.innerHTML = `${zurueckKnopf}<div class="konsole"><span class="etikett">Abzeichen · ${esc(r.saison.titel)}</span><h1>Ruhmeshalle</h1>
+      <p class="leise">Die Besten jeder Rolle bekommen am Ende jeder Saison (Schulhalbjahr) Auszeichnungen: Platz 1–3 einen Titel und einen Namensrahmen in Gold, Silber oder Bronze. Beides sehen alle in den Ranglisten.</p>
+      <div class="vorschau">So sehen dich die anderen: ${nameHtml(profil.name, r.deko)}</div>
+      ${r.rolle ? `<p>Deine Saison als ${rolleChip(r.rolle)}: <b class="mono">${r.wert}</b> ${r.rolle === "dps" ? "Schaden" : r.rolle === "tank" ? "Schild" : "Heilung"} – ${r.platz ? `Platz <b>${r.platz}</b> aller ${ROLLE[r.rolle].name}s` : "noch nicht in der Wertung"}.</p>` : '<p class="leise">Wähle in deiner Gruppe eine Rolle, um in die Saisonwertung zu kommen.</p>'}
+      <span class="etikett" style="display:block;margin-top:16px">Deine Auszeichnungen</span>
+      ${r.erfolge.length ? `<div class="erfolge">${r.erfolge.map(e => `<div class="erfolg ${stufe[e.platz] || "team"}">
+          <div class="medaille">${e.platz ? e.platz : "◆"}</div><div style="flex:1"><b>${esc(e.titel)}</b><div class="leise">${esc(e.text)}</div></div>
+          <button class="knopf klein ${r.titel === e.id ? "primaer" : ""}" data-titel="${esc(e.id)}">${r.titel === e.id ? "Angezeigt" : "Als Titel zeigen"}</button></div>`).join("")}</div>
+        <div class="schalter-reihe" style="margin-top:12px"><button class="knopf klein" data-titel="">Keinen Titel zeigen</button>
+          <button class="knopf klein" id="rahmen">${r.rahmenAus ? "Namensrahmen anzeigen" : "Namensrahmen ausblenden"}</button></div>`
+        : '<p class="leise">Noch keine. Werde in deiner Rolle eine der drei Besten dieser Saison!</p>'}
+      ${r.archiv.length ? `<span class="etikett" style="display:block;margin-top:18px">Frühere Saisons</span>${r.archiv.map(a => `<p class="leise"><b>${esc(a.titel)}</b>${a.sieger ? ` · Sektoren: Team ${esc(a.sieger)}` : ""}<br>${a.vergeben.filter(v => v.platz === 1).map(v => `${ROLLE[v.rolle].name}: ${esc(v.name)} („${esc(v.titel)}“)`).join(" · ")}</p>`).join("")}` : ""}</div>`;
+    zurueckBinden();
+    ansicht.querySelectorAll("[data-titel]").forEach(b => b.onclick = async () => { try { await api("/api/titel", { erfolg: b.dataset.titel || null }); zeigeAbzeichen(); } catch (e) { fehler(e); } });
+    const ra = $("#rahmen"); if (ra) ra.onclick = async () => { try { await api("/api/titel", { rahmenAus: !r.rahmenAus }); zeigeAbzeichen(); } catch (e) { fehler(e); } };
   }
 
   /* ---------- Bestenlisten ---------- */
@@ -478,18 +545,20 @@
     let r; try { r = await api("/api/bestenlisten"); } catch (e) { return fehler(e); }
     const platz = i => `<span class="platz ${i < 3 ? "p" + (i + 1) : ""}">${i + 1}</span>`;
     const liste = (zeilen, einheit) => zeilen.length ? `<div class="tabelle-huelle"><table class="tabelle"><thead><tr><th>#</th><th>Name</th><th class="zahl">${einheit}</th></tr></thead><tbody>
-      ${zeilen.map((z, i) => `<tr class="${z.name === r.ich ? "ich" : ""}"><td>${platz(i)}</td><td>${esc(z.name)}</td><td class="zahl">${zahl(z.wert)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="leise">Noch keine Einträge.</p>';
+      ${zeilen.map((z, i) => `<tr class="${z.name === r.ich ? "ich" : ""}"><td>${platz(i)}</td><td>${nameHtml(z.name, z.deko)}</td><td class="zahl">${zahl(z.wert)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="leise">Noch keine Einträge.</p>';
     const inhalt = {
-      gruppen: () => r.gruppen.length ? `<p class="leise">Wertung: Durchschnitt der Kampfpunkte pro Mitglied (${esc(r.woche)}). Gewertet ab 2 Mitgliedern.</p>
+      gruppen: () => r.gruppen.length ? `<p class="leise">Wertung: Durchschnitt der Kampfpunkte pro Mitglied (${esc(r.woche)}).</p>
         <div class="tabelle-huelle"><table class="tabelle"><thead><tr><th>#</th><th>Gruppe</th><th>Crew</th><th class="zahl">Ø KP</th><th class="zahl">Summe</th></tr></thead><tbody>
         ${r.gruppen.map((g, i) => `<tr class="${g.mitglieder.includes(r.ich) ? "ich" : ""}"><td>${g.gewertet ? platz(i) : "–"}</td><td><b>${esc(g.name)}</b></td><td class="leise">${g.mitglieder.map(esc).join(", ")}</td><td class="zahl">${g.wert}</td><td class="zahl">${g.summe}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="leise">Noch keine Gruppen.</p>',
+      rollen: () => `<p class="leise">Saisonwertung ${esc(r.saison.titel)}: Die drei Besten jeder Rolle bekommen am Saisonende Titel und Namensrahmen.</p>
+        <div class="zweispaltig drei">${["tank", "healer", "dps"].map(id => `<div><h3>${rolleChip(id)}</h3>${liste(r.rollen[id], id === "dps" ? "Schaden" : id === "tank" ? "Schild" : "Heilung")}</div>`).join("")}</div>`,
       woche: () => `<p class="leise">Kampfpunkte dieser Woche (mit Wochenlimit).</p>` + liste(r.wocheSuS, "KP"),
       gesamt: () => liste(r.gesamt, "XP"),
       streak: () => liste(r.streak, "Tage"),
       rekorde: () => `<div class="zweispaltig">${Object.entries(r.modi).map(([mod, z]) => `<div><h3>${esc(MODI[mod].titel)}</h3>${liste(z, "Punkte")}</div>`).join("")}</div>`
     };
-    const namen = { gruppen: "Gruppen", woche: "Diese Woche", gesamt: "Gesamt-XP", streak: "Streaks", rekorde: "Rekorde" };
+    const namen = { gruppen: "Gruppen", rollen: "Rollen · Saison", woche: "Diese Woche", gesamt: "Gesamt-XP", streak: "Streaks", rekorde: "Rekorde" };
     ansicht.innerHTML = `${zurueckKnopf}<div class="konsole"><span class="etikett">Highscores</span><h1>Rangliste</h1>
       <div class="reiter">${Object.entries(namen).map(([k, n]) => `<button class="schalter ${k === reiter ? "an" : ""}" data-r="${k}">${n}</button>`).join("")}</div>
       ${inhalt[reiter]()}</div>`;
@@ -498,5 +567,5 @@
   }
 
   /* ---------- Los ---------- */
-  api("/api/ich").then(r => { if (r.angemeldet) { profil = r.profil; zeigeHome(); } else zeigeStart(); }).catch(fehler);
+  api("/api/ich").then(r => { if (r.angemeldet) { profil = r.profil; ladebildschirm(profil); zeigeHome(); } else zeigeStart(); }).catch(fehler);
 })();
