@@ -9,7 +9,7 @@ darauf zu (Tablet, Handy, Laptop). Aufbau übernommen vom Tablet-Zugang aus **Pe
 - Antworten, Oberfläche, Doku, Kommentare und Commit-Nachrichten auf **Deutsch**.
 - **Gendern mit Binnen-I** (SchülerIn, LehrerInnen, NutzerInnen) statt generischem Maskulinum. Ist der Person, der das
   Projekt gehört, persönlich sehr wichtig. Regeln und Ausnahmen: Skill `gendern` (`.claude/skills/gendern/SKILL.md`).
-- **SuS** = Schülerinnen und Schüler (fester Begriff im Projekt). Wer am PC sitzt, heißt **Lehrkraft**.
+- **SuS** = SchülerInnen (fester Begriff im Projekt). Wer am PC sitzt, heißt **Lehrkraft**.
 - In der App werden SuS mit **du** angesprochen.
 - Lerninhalte (Vokabeln, Erklärungen, Beispielsätze, Grammatikaufgaben) sind **Englisch**, Hinweise dazu Deutsch.
 
