@@ -8,6 +8,8 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 (Pfade immer mit `path.join`, Datenordner über `app.getPath("documents")`, keine Laufwerksbuchstaben, keine `.bat`). Aufbau übernommen vom Tablet-Zugang aus **PedalwErgonomie**
 (`Mercury148/pedalwergonomie`, `desktop/tablet-server.js`).
 
+**Stand, offene Punkte und Stolpersteine der letzten Sitzung: `UEBERGABE.md`** (zu Beginn einer Sitzung lesen).
+
 ## Sprache und Schreibweise
 
 - Antworten, Oberfläche, Doku, Kommentare und Commit-Nachrichten auf **Deutsch**.
