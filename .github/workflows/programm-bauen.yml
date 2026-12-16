@@ -2,7 +2,10 @@ name: Programm bauen
 
 # Baut VocabDrill für macOS (.dmg, universal: Intel und Apple Silicon) – Hauptplattform ist das MacBook der Lehrkraft –
 # und für Windows (Installer und portable .exe). Linux nur auf Wunsch (Häkchen beim manuellen Start).
-# Start: Tag v<version> pushen (z. B. v0.2.0) oder "Actions" → "Programm bauen" → "Run workflow".
+# Start – eine der drei Möglichkeiten:
+#   - Commit mit "[programm bauen]" in der Commit-Nachricht pushen (auf jedem Branch; andere Pushes werden übersprungen)
+#   - Tag v<version> pushen (z. B. v0.2.0)
+#   - "Actions" → "Programm bauen" → "Run workflow" (nur, wenn diese Datei auf dem Standard-Branch main liegt)
 # Nur auf ausdrücklichen Wunsch starten (siehe CLAUDE.md) und vorher "version" in package.json erhöhen.
 #
 # Ablauf OHNE Zwischenspeicher (Artifacts) – wie bei PedalwErgonomie: Der Artifact-Speicher zählt aufs monatliche
@@ -19,6 +22,7 @@ name: Programm bauen
 on:
   push:
     tags: ["v*"]
+    branches: ["**"]
   workflow_dispatch:
     inputs:
       windows:
@@ -35,6 +39,8 @@ permissions:
 
 jobs:
   vorbereiten:
+    # Normale Pushes ohne Markierung: sofort übersprungen (kostet nichts)
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[programm bauen]')
     runs-on: ubuntu-latest
     outputs:
       liste: ${{ steps.wahl.outputs.liste }}

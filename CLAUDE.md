@@ -160,8 +160,9 @@ Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` �
 - Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen, Sektoren, Raid). Oberfläche mit Playwright prüfen, z. B.
   `devices['Galaxy Tab S4 landscape']` und `devices['Pixel 7']`.
 - **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
-  dann Tag `v<version>` auf diesen Commit pushen (`git push origin v0.2.0`) – oder *Actions → Programm bauen* starten
-  (geht nur, wenn der Ablauf auf `main` liegt). Ablauf: `.github/workflows/programm-bauen.yml`, baut Mac-DMG und Windows.
+  mit **`[programm bauen]` in der Commit-Nachricht** (startet den Build; Claude-Sitzungen können weder Tags pushen noch
+  den Ablauf per API starten) – alternativ Tag `v<version>` pushen oder *Actions → Programm bauen* (nur wenn der
+  Ablauf auf `main` liegt). Andere Pushes überspringt der Ablauf sofort. Ablauf: `.github/workflows/programm-bauen.yml`, baut Mac-DMG und Windows.
 - **Keine Artifacts benutzen:** Das monatliche GitHub-Speicherkontingent ist knapp. Die Builds landen direkt als Dateien
   im GitHub-Release `v<version>` dieses Repos (erst Entwurf, nach allen Builds freigegeben). Release-Dateien zählen nicht
   zum Kontingent; das Repo ist öffentlich, Actions-Minuten kosten daher nichts. Dieses Vorgehen beibehalten.
