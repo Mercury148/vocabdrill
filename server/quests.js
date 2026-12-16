@@ -33,7 +33,7 @@ const DAILY = [
   { id: "rechtschreiben", text: "Schreib 8 Wörter im Rechtschreib-Drill richtig", ziel: 8, bei: "antwort", wert: e => e.modus === "rechtschreibung" && e.ergebnis === "richtig" ? 1 : 0 },
   { id: "synonyme", text: "Finde 6 Synonyme", ziel: 6, bei: "antwort", wert: e => e.modus === "synonym" && treffer(e) ? 1 : 0 },
   { id: "falsefriends", text: "Entlarve 3 False Friends", ziel: 3, bei: "antwort", wert: e => e.modus === "falsefriend" && treffer(e) ? 1 : 0 },
-  { id: "saetze", text: "Vervollständige 4 Sätze (Grammatik)", ziel: 4, bei: "antwort", wert: e => e.modus === "grammatik" && treffer(e) ? 1 : 0 },
+  { id: "saetze", text: "Bau 2 englische Sätze richtig (Satzbau)", ziel: 2, bei: "antwort", wert: e => e.modus === "satzbau" && treffer(e) ? 1 : 0 },
   { id: "treffer", text: "Beantworte 25 Aufgaben richtig – egal wo", ziel: 25, bei: "antwort", wert: e => treffer(e) ? 1 : 0 },
   { id: "runden", text: "Spiel 3 Runden zu Ende", ziel: 3, bei: "runde", wert: () => 1 },
   { id: "gut", text: "Schaff eine Runde mit mindestens 8 von 10", ziel: 1, bei: "runde", wert: e => e.richtig >= 8 ? 1 : 0 },

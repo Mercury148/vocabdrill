@@ -10,6 +10,7 @@
  *   synonym          englisches Wort → passendes Synonym aus 4 Möglichkeiten
  *   falsefriend      4 Wortpaare, eins ist ein False Friend – welches?
  *   grammatik        Prototyp: Lückensätze mit 4 Möglichkeiten
+ *   satzbau          englischer Beispielsatz in gemischten Wörtern → in die richtige Reihenfolge bringen
  *   bedeutung        (nur im Raid) englisches Wort → deutsche Bedeutung aus 4 Möglichkeiten – schnell zu beantworten
  */
 "use strict";
@@ -18,7 +19,8 @@ const { pruefe, varianten } = require("./inhalte.js");
 const spiel = require("./spiel.js");
 
 const FRAGEN_PRO_RUNDE = 10;
-const MODI = ["rechtschreibung", "uebersetzung", "synonym", "falsefriend", "grammatik"];
+const MODI = ["rechtschreibung", "uebersetzung", "synonym", "falsefriend", "grammatik", "satzbau"];
+const SATZ_MIN = 4, SATZ_MAX = 14;   // so viele Wörter darf ein Satz im Satzbau haben
 
 const mische = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const erste = s => String(s).split(";")[0].trim();
@@ -40,7 +42,16 @@ function gewichteteAuswahl(woerter, stat, n) {
   return out;
 }
 
+// Beispielsatz in Wörter zerlegen; das Satzzeichen am Ende steht fest und wird nicht mitgemischt
+function satzTeile(satz) {
+  const s = String(satz || "").trim().replace(/\s+/g, " ");
+  const m = /^(.*?)([.!?]+)$/.exec(s);
+  return { woerter: (m ? m[1] : s).split(" ").filter(Boolean), zeichen: m ? m[2] : "" };
+}
+const satzGlatt = s => String(s || "").toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+
 function pruefeFrage(f, antwort) {
+  if (f.art === "satzbau") return satzGlatt(antwort) === satzGlatt(f.loesung) ? "richtig" : "falsch";
   if (f.art === "eingabe") return pruefe(antwort, f.loesung, f.sprache, f.streng);
   return String(antwort) === f.loesung ? "richtig" : "falsch";
 }
@@ -48,6 +59,7 @@ function pruefeFrage(f, antwort) {
 function loesungFuer(f, antwort) {
   return { eingabe: String(antwort || ""),
     richtig: f.art === "eingabe" ? erste(f.loesung) : f.loesung,
+    satz: f.art === "satzbau" ? f.loesung : "",
     alleRichtigen: f.art === "eingabe" ? f.loesung : "",
     wort: f.wort ? { en: f.wort.en, de: f.wort.de, erklaerung: f.wort.erklaerung, beispiel: f.wort.beispiel, synonyme: f.wort.synonyme } : null,
     ff: f.ff || null, erklaerung: f.erklaerungText || "" };
@@ -124,6 +136,20 @@ function erstelleRunden(inhalte, haken = {}) {
           optionen: optionen.map(o => `${o.en} – ${o.de}`), loesung: `${ff.en} – ${ff.klingtWie}`, ff };
       });
     }
+    if (modus === "satzbau") {
+      const passt = w => { const n = satzTeile(w.beispiel).woerter.length; return n >= SATZ_MIN && n <= SATZ_MAX; };
+      let pool = woerter.filter(passt);
+      if (pool.length < FRAGEN_PRO_RUNDE) pool = inhalte.vokabeln().filter(passt);
+      return gewichteteAuswahl(pool, sus.wortStat, FRAGEN_PRO_RUNDE).map(w => {
+        const { woerter: t, zeichen } = satzTeile(w.beispiel);
+        // Großbuchstabe am Satzanfang würde das erste Wort verraten (außer „I“ und Wörtern wie „TV“)
+        const klein = t.map((x, i) => i === 0 && x !== "I" && /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x);
+        let optionen = mische(klein);
+        for (let i = 0; i < 5 && optionen.join(" ") === klein.join(" "); i++) optionen = mische(klein);
+        return { art: "satzbau", wortId: w.id, frage: erste(w.de), info: `${t.length} Wörter`,
+          optionen, zeichen, loesung: t.join(" ") + zeichen, wort: w };
+      });
+    }
     if (modus === "bedeutung") {
       const alle = inhalte.vokabeln();
       return gewichteteAuswahl(woerter, sus.wortStat, FRAGEN_PRO_RUNDE).map(w => {
@@ -145,7 +171,7 @@ function erstelleRunden(inhalte, haken = {}) {
 
   // Was der Browser von einer Frage sehen darf (ohne Lösung)
   const oeffentlich = (f, i, n) => ({ nr: i + 1, von: n, art: f.art, frage: f.frage, info: f.info || "", hilfe: f.hilfe || "",
-    optionen: f.optionen || null, richtung: f.richtung || "", vorsatz: f.vorsatz || "" });
+    optionen: f.optionen || null, richtung: f.richtung || "", vorsatz: f.vorsatz || "", zeichen: f.zeichen || "" });
 
   function starte(sus, modus, opt = {}) {
     // Einsatz-Runde für einen Sektor: Übersetzung im Wortfeld des Sektors

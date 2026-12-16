@@ -392,7 +392,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     }
     if (p === "/api/antwort" && post) {
       const b = await leseJson(req);
-      const r = runden.beantworte(s, String(b.runde || ""), String(b.antwort ?? "").slice(0, 200));
+      const r = runden.beantworte(s, String(b.runde || ""), String(b.antwort ?? "").slice(0, 400));
       if (r.ok) { speicher.speichern(); r.profil = profil(s); }
       return json(res, 200, r);
     }

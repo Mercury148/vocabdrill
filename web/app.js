@@ -43,6 +43,7 @@
     sektoren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 2.3v4.6L8 12.2 4 9.9V5.3zM16 7.6l4 2.3v4.6l-4 2.3-4-2.3V9.9zM8 12.2l4 2.3v4.6L8 21.4l-4-2.3v-4.6z"/></svg>',
     raid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9 11l2 2 4-4"/></svg>',
     abzeichen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>',
+    satzbau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="12" y="5" width="9" height="5" rx="1.5"/><rect x="3" y="14" width="10" height="5" rx="1.5"/><path d="M16 16.5h5M19 14l2 2.5-2 2.5"/></svg>',
     bestenliste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>'
   };
   const FLAMME = '<svg class="streak-flamme" viewBox="0 0 22 26"><path d="M11 1c1 5 7 7 7 14a7 7 0 01-14 0c0-4 2-6 3-8 0 3 1 4 2.5 4C9 8 10 5 11 1z" fill="#cdb173" opacity=".9"/><path d="M11 13c.5 2.5 3 3.5 3 6.5a3 3 0 01-6 0c0-2 1.5-3 3-6.5z" fill="#141914" opacity=".55"/></svg>';
@@ -65,7 +66,8 @@
     uebersetzung: { titel: "Übersetz-Drill", text: "Beide Richtungen. Kleine Tippfehler sind okay.", punkte: 8 },
     synonym: { titel: "Synonym-Finder", text: "Welches Wort bedeutet fast dasselbe?", punkte: 6 },
     falsefriend: { titel: "False-Friend-Finder", text: "Eine Übersetzung klingt richtig – ist sie aber nicht.", punkte: 12 },
-    grammatik: { titel: "Grammatik", text: "If-clauses, passive, tenses: Lücken füllen.", punkte: 8, prototyp: true }
+    grammatik: { titel: "Grammatik", text: "If-clauses, passive, tenses: Lücken füllen.", punkte: 8, prototyp: true },
+    satzbau: { titel: "Satzbau", text: "Englische Sätze aus gemischten Wörtern bauen.", punkte: 10 }
   };
 
   /* ---------- Kopf ---------- */
@@ -250,6 +252,7 @@
     const m = MODI[z.modus];
     const balken = Array.from({ length: f.von }, (_, i) => `<i class="${z.verlauf[i] || (i === f.nr - 1 ? "jetzt" : "")}"></i>`).join("");
     const satz = z.modus === "grammatik" || f.art === "paare";
+    if (f.art === "satzbau") return zeigeSatzbau(z, f, balken);
     const richtungText = f.richtung === "de-en" ? "Deutsch → Englisch" : f.richtung === "en-de" ? "Englisch → Deutsch" : "";
     ansicht.innerHTML = `<div class="drill">
       <div class="drill-kopf"><button class="knopf flach klein" id="abbruch" title="Runde abbrechen">✕</button>
@@ -284,6 +287,49 @@
       tasten = e => { const n = +e.key; const opts = ansicht.querySelectorAll(".option"); if (n >= 1 && n <= opts.length && !opts[n - 1].disabled) opts[n - 1].click(); };
     }
   }
+  // Satzbau: Wörter antippen → sie wandern in die Satzzeile; dort antippen → zurück
+  function zeigeSatzbau(z, f, balken) {
+    const pool = f.optionen.map((w, i) => ({ w, i })), gelegt = [];
+    ansicht.innerHTML = `<div class="drill">
+      <div class="drill-kopf"><button class="knopf flach klein" id="abbruch" title="Runde abbrechen">✕</button>
+        <div class="fortschritt">${balken}</div><div><div class="punkte-anzeige">${z.punkte} P.</div><div class="combo" id="combo"></div></div></div>
+      <div class="konsole frage-karte" id="karte">
+        <span class="etikett">Satzbau · ${f.nr}/${f.von} · Bring die Wörter in die richtige Reihenfolge</span>
+        <div class="frage-info" style="margin-top:6px">${esc(f.info)} · ein Wort darin bedeutet:</div>
+        <div class="frage-text" style="font-size:1.5rem">${esc(f.frage)}</div>
+        <div class="satz-zeile" id="satz-zeile" aria-label="Dein Satz"></div>
+        <div class="satz-pool" id="satz-pool"></div>
+        <div class="weiter-zeile" id="satz-knoepfe"><button class="knopf flach" id="satz-zurueck">↶ Zurück</button><button class="knopf primaer" id="satz-pruefen" disabled>Prüfen</button></div>
+        <div id="rueck"></div>
+      </div></div>`;
+    $("#abbruch").onclick = async () => { if (await frage("Runde abbrechen?", "<p>Bisher verdiente Punkte bleiben dir.</p>", "Abbrechen", "Weiter üben")) zeigeHome(); };
+    let fertig = false;
+    const zeichne = () => {
+      $("#satz-zeile").innerHTML = gelegt.length ? gelegt.map((x, k) => `<button class="satz-wort gelegt" data-k="${k}">${esc(x.w)}</button>`).join("") + `<span class="satz-zeichen">${esc(f.zeichen)}</span>`
+        : '<span class="leise">Tippe die Wörter unten in der richtigen Reihenfolge an.</span>';
+      $("#satz-pool").innerHTML = pool.map(x => `<button class="satz-wort" data-i="${x.i}">${esc(x.w)}</button>`).join("");
+      $("#satz-pruefen").disabled = pool.length > 0 || fertig;
+    };
+    const legen = i => { if (fertig) return; const k = pool.findIndex(x => x.i === i); if (k >= 0) gelegt.push(pool.splice(k, 1)[0]); zeichne(); if (!pool.length) $("#satz-pruefen").focus(); };
+    const zuruecklegen = k => { if (fertig || k < 0 || k >= gelegt.length) return; pool.push(...gelegt.splice(k, gelegt.length - k)); pool.sort((a, b) => a.i - b.i); zeichne(); };
+    $("#satz-pool").onclick = e => { const b = e.target.closest("[data-i]"); if (b) legen(+b.dataset.i); };
+    $("#satz-zeile").onclick = e => { const b = e.target.closest("[data-k]"); if (b) zuruecklegen(+b.dataset.k); };
+    $("#satz-zurueck").onclick = () => zuruecklegen(gelegt.length - 1);
+    const pruefen = async () => {
+      if (fertig || pool.length) return; fertig = true; tasten = null; zeichne();
+      let r;
+      try { r = await api("/api/antwort", { runde: z.runde, antwort: gelegt.map(x => x.w).join(" ") }); } catch (e) { fertig = false; zeichne(); return fehler(e); }
+      if (!r.ok) { hinweis(r.fehler, true); return zeigeHome(); }
+      if (r.profil) { profil = r.profil; zeigeIch(); }
+      $("#satz-knoepfe").remove();
+      $("#satz-zeile").classList.add(r.loesung.ergebnis);
+      zeigeRueckmeldung(z, f, r);
+    };
+    $("#satz-pruefen").onclick = pruefen;
+    tasten = e => { if (e.key === "Backspace") zuruecklegen(gelegt.length - 1); else if (e.key === "Enter") pruefen(); };
+    zeichne();
+  }
+
   let tasten = null;
   document.addEventListener("keydown", e => { if (tasten && !e.target.matches("input,textarea")) tasten(e); });
 
@@ -341,6 +387,12 @@
         else html += `<div class="detail">Deine Antwort: <b>${esc(l.eingabe.trim())}</b></div>`;
       }
       if (l.alleRichtigen.includes(";")) html += `<div class="detail">Auch richtig: <b>${esc(l.alleRichtigen.split(";").slice(1).map(s => s.trim()).join(", "))}</b></div>`;
+    }
+    if (f.art === "satzbau") {
+      if (l.ergebnis !== "richtig") html += `<div class="loesung">${esc(l.satz)}</div><div class="detail">Dein Satz: <b>${esc(l.eingabe)}</b></div>`;
+      if (l.wort) html += `<div class="detail"><b>${esc(l.wort.en)}</b> = ${esc(l.wort.de)}</div>`;
+      if (l.wort && l.wort.erklaerung) html += `<div class="detail">${esc(l.wort.erklaerung)}</div>`;
+      return html;
     }
     if (l.wort) {
       html += `<div class="detail"><b>${esc(l.wort.en)}</b> = ${esc(l.wort.de)}</div>`;

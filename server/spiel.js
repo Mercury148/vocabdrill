@@ -11,7 +11,7 @@
 const { heute } = require("./speicher.js");
 
 // Punkte je richtiger Antwort
-const PUNKTE = { rechtschreibung: 10, uebersetzung: 8, uebersetzungFast: 5, synonym: 6, falsefriend: 12, grammatik: 8, bedeutung: 5 };
+const PUNKTE = { rechtschreibung: 10, uebersetzung: 8, uebersetzungFast: 5, synonym: 6, falsefriend: 12, grammatik: 8, bedeutung: 5, satzbau: 10 };
 const TAGESZIEL = 20;   // so viele XP an einem Schultag halten den Streak
 
 // Wochenlimit: die ersten 300 XP zählen voll, die nächsten 300 halb, die nächsten 400 zu einem Viertel → max. 550
@@ -129,7 +129,7 @@ function bestenlisten(daten) {
   const alle = Object.values(daten.sus);
   const top = (f, n = 15) => alle.map(s => ({ name: s.name, wert: f(s) })).filter(e => e.wert > 0)
     .sort((a, b) => b.wert - a.wert).slice(0, n);
-  const modi = ["rechtschreibung", "uebersetzung", "synonym", "falsefriend", "grammatik"];
+  const modi = ["rechtschreibung", "uebersetzung", "synonym", "falsefriend", "grammatik", "satzbau"];
   return {
     woche: isoWoche(),
     gruppen: gruppenWertung(daten),

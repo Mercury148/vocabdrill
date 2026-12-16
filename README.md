@@ -8,7 +8,7 @@ im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner 
 
 - **Rechtschreib-Drill** (exakte Schreibweise), **Übersetz-Drill** (beide Richtungen, Tippfehler-tolerant),
   **Synonym-Finder**, **False-Friend-Finder** (z. B. *become* ≠ *bekommen*), **Wörterbuch** (übersetzen und auf
-  Englisch erklären, beide Richtungen), **Grammatik** (Prototyp).
+  Englisch erklären, beide Richtungen), **Grammatik** (Prototyp), **Satzbau** (englische Sätze aus gemischten Wörtern bauen).
 - **Game-ification:** XP und Level, Streaks (Schultage in Folge), Combos, Rekorde je Modus, Highscores,
   Powerups, Wochenlimit für Kampfpunkte (fair für alle, Fleiß lohnt sich trotzdem).
 - **Tiernamen statt echter Namen:** SuS wählen eines von über 800 Tieren der letzten 500 Jahre (jedes nur einmal),

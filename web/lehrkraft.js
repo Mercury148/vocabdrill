@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const zahl = n => Number(n || 0).toLocaleString("de-DE");
-  const MODI = { rechtschreibung: "Rechtschreibung", uebersetzung: "Übersetzung", synonym: "Synonyme", falsefriend: "False Friends", grammatik: "Grammatik" };
+  const MODI = { rechtschreibung: "Rechtschreibung", uebersetzung: "Übersetzung", synonym: "Synonyme", falsefriend: "False Friends", grammatik: "Grammatik", satzbau: "Satzbau" };
   let status = null, sortierung = "name";
   const ROLLEN = { tank: "Tank", healer: "Healer", dps: "DPS" };
 

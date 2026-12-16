@@ -39,6 +39,7 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 | Synonym-Finder | englisches Wort → passendes Synonym aus 4 Möglichkeiten |
 | False-Friend-Finder | 4 Wortpaare, eins ist ein False Friend (z. B. become – bekommen); Erklärung danach |
 | Grammatik | **Prototyp**, Lückensätze; Ausbau siehe `KONZEPT-GRAMMATIK.md` |
+| Satzbau | englischer Beispielsatz (4–14 Wörter) in gemischten Wörtern → antippen in der richtigen Reihenfolge; Hinweis: deutsches Schlüsselwort. Nur die Originalreihenfolge zählt |
 | Wörterbuch | übersetzen und erklären lassen, Suche in beide Richtungen, zeigt False Friends mit an |
 
 - **Antworten prüft immer der Server**, nie der Browser. Lösungen gehen erst nach der Antwort an das Gerät. So lassen

@@ -48,7 +48,7 @@ Der Raid-Boss nimmt **nur in Kämpfen** Schaden – nicht mehr automatisch durch
 | Schreib 8 Wörter im Rechtschreib-Drill richtig | 8 |
 | Finde 6 Synonyme | 6 |
 | Entlarve 3 False Friends | 3 |
-| Vervollständige 4 Sätze (Grammatik) | 4 |
+| Bau 2 englische Sätze richtig (Satzbau) | 2 |
 | Beantworte 25 Aufgaben richtig – egal wo | 25 (auch im Raid und in Einsatz-Runden) |
 | Spiel 3 Runden zu Ende | 3 |
 | Schaff eine Runde mit mindestens 8 von 10 | 1 |

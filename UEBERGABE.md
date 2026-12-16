@@ -36,8 +36,8 @@ Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-
 | Build ohne Artifacts direkt ins Release | `.github/workflows/programm-bauen.yml` |
 | Konzepte | `KONZEPT-GRUPPENKAMPF.md`, `KONZEPT-GRAMMATIK.md` |
 
-Tests: `npm test` – 17 Tests (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen,
-Quests, Energiematrix, Spezialfelder, Sektoren mit Energie, Raid-Kampf mit Tank/Healer/DPS, Limits, Finishing Touch,
+Tests: `npm test` – 18 Tests (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen,
+Quests, Satzbau, Energiematrix, Spezialfelder, Sektoren mit Energie, Raid-Kampf mit Tank/Healer/DPS, Limits, Finishing Touch,
 jedes Tier hat Fakt und Steckbrief). Alle grün.
 
 ## Diese Sitzung: neue Spielschleife (Wunsch der NutzerIn)
@@ -50,9 +50,12 @@ jedes Tier hat Fakt und Steckbrief). Alle grün.
   Kampf beendet, ist der Kampf weg (die Energie auch) – der bis dahin gemachte Schaden bleibt.
 - Im Browser durchgespielt (4 Geräte: Tank/DPS am Tablet, Healer/DPS am Handy): Lobby, Start, Spott, Treffer auf DPS,
   Heilung, Combo, Quest-Meldungen, Finishing Touch, Ende-Bildschirm, Ranglisten, Lehrkraft-Ansicht.
-- „2 Sätze übersetzen“ als Quest-Idee der NutzerIn: Es gibt keinen Satz-Übersetzungsmodus (freie Sätze lassen sich am
-  Server nicht sicher prüfen). Umgesetzt als „Vervollständige 4 Sätze (Grammatik)“. Mögliche Erweiterung: Satzbau-Modus
-  (Wörter eines Beispielsatzes in die richtige Reihenfolge tippen/ziehen) – mit NutzerIn klären.
+- „2 Sätze übersetzen“ als Quest-Idee der NutzerIn: Freie Satz-Übersetzungen lassen sich am Server nicht sicher prüfen.
+  Deshalb gibt es den neuen Modus **Satzbau** (Wörter eines englischen Beispielsatzes antippen, Hinweis: deutsches
+  Schlüsselwort) und die Daily Quest „Bau 2 englische Sätze richtig“. Grammatik hat dafür keine eigene Daily Quest
+  mehr (zählt aber für „25 Aufgaben richtig“). Grenze: Nur die Originalreihenfolge zählt – Sätze, in denen eine andere
+  Reihenfolge auch stimmt („Yesterday I …“ / „I … yesterday“), gelten dann als falsch. Beispielsätze beim Import
+  möglichst eindeutig halten. Sätze kommen aus der Spalte „Beispielsatz“ (Startwortschatz: 120).
 
 ## Offen / nächste Schritte (nach Wichtigkeit)
 

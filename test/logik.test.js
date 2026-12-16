@@ -53,3 +53,31 @@ test("Jedes Tier hat einen Fakt und einen Steckbrief", () => {
   assert.equal(oryx.wert, "Vulnerable (was Extinct in the Wild in 1972)");
   assert.ok(oryx.gefaehrdet);
 });
+
+test("Satzbau: gemischte Wörter, richtige Reihenfolge zählt, Quest", () => {
+  const path = require("node:path");
+  const { erstelleInhalte } = require("../server/inhalte.js");
+  const { erstelleRunden } = require("../server/runden.js");
+  const inhalte = erstelleInhalte(path.join(__dirname, "..", "inhalte"), { daten: { eigeneVokabeln: [] } });
+  const ereignisse = [];
+  const runden = erstelleRunden(inhalte, { ereignis: (s, art, e) => { ereignisse.push([art, e]); return []; } });
+  const s = spiel.neueSuS("s1", "Dodo", "0000");
+  const r = runden.starte(s, "satzbau");
+  assert.ok(r.ok);
+  assert.equal(r.frage.art, "satzbau");
+  assert.ok(r.frage.optionen.length >= 4 && r.frage.optionen.length <= 14);
+  assert.equal(JSON.stringify(r.frage).includes("loesung"), false);         // Lösung bleibt am Server
+  // falsche Reihenfolge (umgedreht) → falsch, dann Lösung aus der Rückmeldung nehmen
+  const a = runden.beantworte(s, r.runde, [...r.frage.optionen].reverse().join(" "));
+  assert.ok(a.loesung.satz.length > 0);
+  // nächste Frage: Lösung über das Wörterbuch des Satzes nachbauen ist umständlich – direkt prüfen
+  const { pruefeFrage } = require("../server/runden.js");
+  const f = { art: "satzbau", loesung: "She shared the video with her friends." };
+  assert.equal(pruefeFrage(f, "she shared the video with her friends"), "richtig");
+  assert.equal(pruefeFrage(f, "she shared the video with friends her"), "falsch");
+  assert.ok(ereignisse.some(([art, e]) => art === "antwort" && e.modus === "satzbau"));
+  // Daily Quest zählt Satzbau
+  const { DAILY } = require("../server/quests.js");
+  const q = DAILY.find(x => x.id === "saetze");
+  assert.equal(q.wert({ modus: "satzbau", ergebnis: "richtig" }), 1);
+});
