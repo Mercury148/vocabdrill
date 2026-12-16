@@ -4,6 +4,8 @@ name: Programm bauen
 # und für Windows (Installer und portable .exe). Linux nur auf Wunsch (Häkchen beim manuellen Start).
 # Start – eine der drei Möglichkeiten:
 #   - Commit mit "[programm bauen]" in der Commit-Nachricht pushen (auf jedem Branch; andere Pushes werden übersprungen)
+#     Zusätzlich "[nur windows]" in der Nachricht: ohne macOS bauen und freigeben (z. B. wenn GitHub keine freien
+#     Mac-Runner hat); die Release-Notiz sagt dann, dass die Mac-Version später folgt.
 #   - Tag v<version> pushen (z. B. v0.2.0)
 #   - "Actions" → "Programm bauen" → "Run workflow" (nur, wenn diese Datei auf dem Standard-Branch main liegt)
 # Nur auf ausdrücklichen Wunsch starten (siehe CLAUDE.md) und vorher "version" in package.json erhöhen.
@@ -46,13 +48,20 @@ jobs:
       liste: ${{ steps.wahl.outputs.liste }}
       tag: ${{ steps.release.outputs.tag }}
       entwurf: ${{ steps.release.outputs.entwurf }}
+      nurwindows: ${{ steps.wahl.outputs.nurwindows }}
     steps:
       - id: wahl
         shell: bash
+        env:
+          NACHRICHT: ${{ github.event.head_commit.message }}
         run: |
+          WIN='{"os":"windows-latest","ziel":"--win --x64","name":"Windows"}'
+          if [ "${{ github.event_name }}" = "push" ] && [[ "$NACHRICHT" == *"[nur windows]"* ]]; then
+            echo "liste=[$WIN]" >> "$GITHUB_OUTPUT"; echo "nurwindows=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           L='{"os":"macos-latest","ziel":"--mac --universal","name":"macOS"}'
           # Beim Tag-Push immer Windows mit, beim manuellen Start je nach Häkchen
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.windows }}" = "true" ]; then L="$L"',{"os":"windows-latest","ziel":"--win --x64","name":"Windows"}'; fi
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.windows }}" = "true" ]; then L="$L,$WIN"; fi
           if [ "${{ inputs.linux }}" = "true" ]; then L="$L"',{"os":"ubuntu-latest","ziel":"--linux --x64","name":"Linux"}'; fi
           echo "liste=[$L]" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -126,4 +135,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.vorbereiten.outputs.tag }}
-        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          NUR_WINDOWS: ${{ needs.vorbereiten.outputs.nurwindows }}
+        run: |
+          if [ "$NUR_WINDOWS" = "1" ]; then
+            { echo "Diese Version gibt es vorerst nur für Windows. Die Mac-Version (.dmg) folgt, sobald GitHub wieder freie Mac-Build-Rechner hat."
+              echo; gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body; } > notiz.txt
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notiz.txt
+          fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

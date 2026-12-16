@@ -4,7 +4,10 @@ Stand: 16.12.2026 (abends) · Version **0.2.0** gebaut und als Release veröffen
 <https://github.com/Mercury148/vocabdrill/releases/tag/v0.2.0> (Mac-DMG, Windows Setup und portable .exe).
 Noch **nicht auf dem echten MacBook und nicht mit einer echten Klasse getestet** – alles bisher im Cloud-Container mit
 Node, Electron unter `xvfb` und Playwright (Tablet/Handy nachgestellt).
-**Version 0.3.0 (Build gestartet am 16.12.2026):** neue Spielschleife mit Quests, Energie, Live-Raid je Team, Energiematrix und
+**Version 0.3.0 – vorerst nur Windows** (Mac-Build scheiterte dreimal an fehlenden GitHub-Mac-Runnern, „capacity
+constraints“; die NutzerIn wollte erst Windows). Mac nachholen: Commit mit `[programm bauen]` ohne `[nur windows]` bei
+gleicher Version 0.3.0 – dann lädt der Mac-Build die DMG ins schon veröffentlichte Release nach.
+Inhalt: neue Spielschleife mit Quests, Energie, Live-Raid je Team, Energiematrix und
 Spezialfeldern – siehe „Diese Sitzung“ unten.
 
 Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-I und „SuS“: Skill `gendern`.

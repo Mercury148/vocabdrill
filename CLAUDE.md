@@ -174,7 +174,8 @@ Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` �
 - **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
   mit **`[programm bauen]` in der Commit-Nachricht** (startet den Build; Claude-Sitzungen können weder Tags pushen noch
   den Ablauf per API starten) – alternativ Tag `v<version>` pushen oder *Actions → Programm bauen* (nur wenn der
-  Ablauf auf `main` liegt). Andere Pushes überspringt der Ablauf sofort. Ablauf: `.github/workflows/programm-bauen.yml`, baut Mac-DMG und Windows.
+  Ablauf auf `main` liegt). Andere Pushes überspringt der Ablauf sofort. Mit zusätzlich **`[nur windows]`** in der
+  Nachricht wird ohne macOS gebaut und freigegeben (wenn GitHub keine freien Mac-Runner hat). Ablauf: `.github/workflows/programm-bauen.yml`, baut Mac-DMG und Windows.
 - **Keine Artifacts benutzen:** Das monatliche GitHub-Speicherkontingent ist knapp. Die Builds landen direkt als Dateien
   im GitHub-Release `v<version>` dieses Repos (erst Entwurf, nach allen Builds freigegeben). Release-Dateien zählen nicht
   zum Kontingent; das Repo ist öffentlich, Actions-Minuten kosten daher nichts. Dieses Vorgehen beibehalten.
