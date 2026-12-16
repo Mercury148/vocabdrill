@@ -1,15 +1,18 @@
 # Übergabe für die nächste Sitzung
 
-Stand: 16.12.2026 · Version **0.2.0** gebaut und als Release veröffentlicht:
+Stand: 16.12.2026 (abends) · Version **0.2.0** gebaut und als Release veröffentlicht:
 <https://github.com/Mercury148/vocabdrill/releases/tag/v0.2.0> (Mac-DMG, Windows Setup und portable .exe).
 Noch **nicht auf dem echten MacBook und nicht mit einer echten Klasse getestet** – alles bisher im Cloud-Container mit
 Node, Electron unter `xvfb` und Playwright (Tablet/Handy nachgestellt).
+**Seit 0.2.0 neu (noch nicht gebaut):** neue Spielschleife mit Quests, Energie, Live-Raid je Team, Energiematrix und
+Spezialfeldern – siehe „Diese Sitzung“ unten.
 
 Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-I und „SuS“: Skill `gendern`.
 
 ## Wo der Code liegt
 
-- Alle Arbeit liegt auf dem Branch **`claude/zen-ritchie-nvyrpz`**. `main` enthält nur den „Initial commit“.
+- Die Arbeit bis 0.2.0 liegt auf **`claude/zen-ritchie-nvyrpz`**, der Umbau dieser Sitzung auf
+  **`claude/cool-goldberg-adzanl`** (baut darauf auf). `main` enthält nur den „Initial commit“.
   Es gibt **keinen Pull Request**. Ob und wann nach `main` gemergt wird, entscheidet die NutzerIn – nicht von selbst
   auf `main` pushen. (Erst wenn der Ablauf auf `main` liegt, geht auch *Actions → Programm bauen → Run workflow*.)
 - Das Repo `Mercury148/vocabdrill` ist **öffentlich**.
@@ -23,8 +26,9 @@ Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-
 | Lernrunden, Antwortprüfung am Server, Heil- und Einsatz-Runden | `server/runden.js`, `server/inhalte.js` |
 | XP, Level, Streak, Combo, Wochenlimit (Kampfpunkte), Powerups, Bestenlisten | `server/spiel.js` |
 | Saisons (Schulhalbjahr), 3 Teams, zugeteilte Gruppen ≤ 5, Rollen, Auszeichnungen | `server/saison.js` |
-| PvP Sektoren (Teams, Hex-Karte, Wochenauswertung) | `server/karte.js`, `web/karte.js` |
-| PvE Raid-Boss mit Tank/Healer/DPS, Angriffe Di–Fr, Wutanfälle, Schildkern je Team | `server/raid.js` |
+| Energie und Quests (10 Daily, 3 pro Tag; 5 Weekly, 1 pro Woche) | `server/quests.js` |
+| PvP Sektoren (Teams, Hex-Karte, Einsatz kostet Energie, Energiematrix, Spezialfelder, Wochenauswertung) | `server/karte.js`, `web/karte.js` |
+| PvE Raid: Boss je Team, 3-Minuten-Live-Kampf (Lobby, Tank-Spott, DPS, Healer-Wahl), Limits, Finishing Touch, Erstbesieger-Bonus, Wochen-Ranglisten | `server/raid.js` |
 | SuS-App (Tierwahl, Ladebildschirm, Drills, Wörterbuch, Gruppe/Rolle, Sektoren, Raid, Abzeichen, Ranglisten) | `web/app.html`, `web/app.js` |
 | Lehrkraft-Konsole (PIN, Fortschritt, Saison/Teams, Verschieben, Kampf-Übersicht, Vokabel-Import, CSV) | `web/lehrkraft.html`, `web/lehrkraft.js` |
 | Desktop-Programm, Mac-tauglich (Bearbeiten-Menü, Dock, wach bleiben, Bonjour-Adresse) | `desktop/main.js` |
@@ -32,8 +36,23 @@ Die Regeln stehen in `CLAUDE.md` (gilt immer, zuerst lesen). Gendern mit Binnen-
 | Build ohne Artifacts direkt ins Release | `.github/workflows/programm-bauen.yml` |
 | Konzepte | `KONZEPT-GRUPPENKAMPF.md`, `KONZEPT-GRAMMATIK.md` |
 
-Tests: `npm test` – 14 Tests (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen,
-Sektoren, Raid, jedes Tier hat Fakt und Steckbrief). Alle grün.
+Tests: `npm test` – 17 Tests (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen,
+Quests, Energiematrix, Spezialfelder, Sektoren mit Energie, Raid-Kampf mit Tank/Healer/DPS, Limits, Finishing Touch,
+jedes Tier hat Fakt und Steckbrief). Alle grün.
+
+## Diese Sitzung: neue Spielschleife (Wunsch der NutzerIn)
+
+- Raid-Bosse nehmen **keinen automatischen Schaden** mehr durch Lernen. Lernen → **Quests** → **Energie** → Energie für
+  **Raid-Angriffe** (20) oder **Sektor-Einsätze** (10).
+- **Live-Raid:** Gruppe öffnet Lobby, startet, 3 Minuten Kampf an allen Geräten gleichzeitig (Abfrage jede Sekunde, der
+  Server rechnet die Schläge nach der Uhr nach). Tank muss vor jedem Schlag (9 s) eine Aufgabe richtig haben, sonst
+  trifft es die DPS; Healer wählt Einzel-/Gruppenheilung. Kämpfe leben nur im Speicher: Wird das Programm mitten im
+  Kampf beendet, ist der Kampf weg (die Energie auch) – der bis dahin gemachte Schaden bleibt.
+- Im Browser durchgespielt (4 Geräte: Tank/DPS am Tablet, Healer/DPS am Handy): Lobby, Start, Spott, Treffer auf DPS,
+  Heilung, Combo, Quest-Meldungen, Finishing Touch, Ende-Bildschirm, Ranglisten, Lehrkraft-Ansicht.
+- „2 Sätze übersetzen“ als Quest-Idee der NutzerIn: Es gibt keinen Satz-Übersetzungsmodus (freie Sätze lassen sich am
+  Server nicht sicher prüfen). Umgesetzt als „Vervollständige 4 Sätze (Grammatik)“. Mögliche Erweiterung: Satzbau-Modus
+  (Wörter eines Beispielsatzes in die richtige Reihenfolge tippen/ziehen) – mit NutzerIn klären.
 
 ## Offen / nächste Schritte (nach Wichtigkeit)
 
@@ -43,10 +62,11 @@ Sektoren, Raid, jedes Tier hat Fakt und Steckbrief). Alle grün.
    abschalten. Achtung: Die Sektoren-Karte verteilt die Wortfelder nur beim Saisonstart; nach dem Import neuer Units
    passen die Sektor-Themen erst zur nächsten Saison (oder: Funktion „Karte neu verteilen“ für die Lehrkraft bauen –
    bisher nicht vorhanden, wurde mit den festen Halbjahres-Saisons entfernt).
-3. **Balance mit echter Klasse prüfen:** Boss-HP (90 je aktiver SchülerIn, min. 700), Angriffe 20/Tag, Wut 30,
-   Schildkern 12 %, Energie 1 je 25 Ø-KP. Stellschrauben in `KONZEPT-GRUPPENKAMPF.md`. Bekannt: In der allerersten
-   Woche (noch keine „aktiven“ SuS) startet der Boss mit Minimum-HP und wächst erst mit; Gruppen, die erst nach den
-   morgendlichen Angriffen entstehen, haben volle Leben.
+3. **Balance mit echter Klasse prüfen:** Boss-HP 8.000 je aktiver SchülerIn (min. 20.000) – geschätzt aus einem Bot,
+   der viel schneller antwortet als SuS (Bot: ~17.000 Schaden pro Kampf mit 4 Leuten; SuS am Tablet vermutlich ein
+   Drittel). Der Stärke-Faktor je Team gleicht Woche für Woche aus. Weitere Stellschrauben: Takt 9 s, Schläge 14/26/16,
+   Heilung 45/22, Energie 15/80, Kosten 20/10, Limits 2/Tag, 10/Woche (`KONZEPT-GRUPPENKAMPF.md`). Prüfen: Schafft
+   der Tank 9 s am Handy? Reicht die Energie für 7 Raids + Sektoren pro Woche?
 4. **Tier-Fakten und Steckbriefe** (`inhalte/tierfakten.txt`, `inhalte/tierstats.txt`) wurden ohne Internetzugang aus
    Modellwissen geschrieben, vorsichtig gerundet. Bestände/Rote-Liste-Status mit der IUCN Red List abgleichen.
 5. **Grammatik** ist Prototyp (4 Themen × 5 Aufgaben). Ausbau-Ideen in `KONZEPT-GRAMMATIK.md`.

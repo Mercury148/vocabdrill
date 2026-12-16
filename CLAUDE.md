@@ -78,13 +78,17 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 
 - **XP** unbegrenzt → Level, persönliche Rekorde, Gesamt-Bestenliste. Wer mehr lernt, steigt höher.
 - **Kampfpunkte (KP)** = XP der Woche mit **Wochenlimit** und abnehmendem Ertrag: bis 300 XP voll, 300–600 halb,
-  600–1000 ein Viertel, danach nichts mehr → **höchstens 550 KP pro Woche**. Nur KP zählen für Gruppen/Gruppenkampf.
+  600–1000 ein Viertel, danach nichts mehr → **höchstens 550 KP pro Woche**. KP zählen für die Wochenwertung der Gruppen.
   So bleibt das Feld ausgeglichen, Fleiß lohnt sich trotzdem.
 - **Gruppenwertung** = Durchschnitt der KP pro Mitglied (kleine Gruppen nicht im Nachteil), gewertet ab 2 Mitgliedern.
 - **Streak** = Schultage in Folge mit mindestens 20 XP. Samstag/Sonntag unterbrechen nicht.
 - **Combo** in einer Runde: ab 3 richtigen in Folge +10 % je weitere 3, höchstens +50 %.
 - **Powerups** werden pro Woche durch Lernen freigeschaltet (Scanner, Schild, Overdrive, Doppelzug, Präzision) und je
   SchülerIn einmal pro Woche in den Sektoren eingesetzt.
+- **Energie und Quests (server/quests.js):** Energie ist die Währung für Raid-Angriffe (20) und Sektor-Einsätze (10),
+  je SchülerIn ein Konto (höchstens 400). Energie gibt es **nur für Quests**: 10 Daily Quests, davon jeden Tag 3 zufällig
+  (für die ganze Klasse gleich), je 15 Energie; 5 Weekly Quests, jede Woche eine (reihum), 80 Energie. Die Belohnung
+  wächst mit der Energiematrix des Teams (karte.js). Werte stehen nur in `server/quests.js`.
 - Woche = ISO-Kalenderwoche (Montag 0 Uhr, Uhrzeit des Rechners).
 - Werte für Punkte und Limits stehen nur in `server/spiel.js`. Wer sie ändert, ändert diese Liste mit.
 
@@ -95,7 +99,7 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
   höchstens 5** ein – ausgeglichen nach Lernstand (Schlangen-Verteilung nach XP der letzten 28 Tage). Neue SuS kommen
   ins kleinste Team in eine Gruppe mit freiem Platz. Die Lehrkraft kann einzelne SuS verschieben oder (Notfall) alles
   neu einteilen. SuS können Gruppe und Team **nicht** selbst wählen.
-- **Rollen** für die Raid-Bosse, pro Gruppe **1 Tank, 1 Healer, Rest DPS** (bei 5 SuS: 3 DPS). Die SuS wählen am
+- **Rollen** für die Raid-Kämpfe, pro Gruppe **1 Tank, 1 Healer, Rest DPS** (bei 5 SuS: 3 DPS). Die SuS wählen am
   Saisonanfang selbst in ihrer Gruppe (wer zuerst kommt); die Rolle gilt die ganze Saison, nur die Lehrkraft kann sie
   zurücksetzen. Ohne Rolle kämpft man als DPS.
 - **Auszeichnungen am Saisonende:** je Rolle Platz 1–3 (nach der in der Saison erzeugten Rollen-Kraft, also nach
@@ -109,16 +113,20 @@ Windows und Linux gehen mit demselben Code mit, sind aber zweitrangig. Kein Wind
 Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` – bei Änderungen dort mitpflegen.
 
 - **PvP – Sektoren** (`server/karte.js`, Zeichnung `web/karte.js`): die **3 Teams** kämpfen auf 37 Sechseck-Sektoren,
-  jeder = Wortfeld/Unit. Energie kommt aus den Kampfpunkten aller Gruppen des Teams (mit Wochenlimit); eingesetzt wird
-  sie **nur durch Lernen im Wortfeld des Sektors** (Einsatz-Runde, ab 7/10). Auswertung montags 0 Uhr. Basen an drei
-  Ecken, nicht angreifbar. Neue Karte mit jeder Saison.
-- **PvE – Raid-Bosse** (`server/raid.js`): ein Boss pro Woche. Jede richtige Antwort erzeugt Kraft in Höhe der
-  Kampfpunkte; was sie bewirkt, hängt von der **Rolle** ab: **DPS** Schaden (Schwäche ×2, weniger wenn die Gruppe
-  angeschlagen ist), **Tank** Schild der Gruppe (Rechtschreib-Drill/Grammatik ×2), **Healer** heilt die Gruppe
-  (Heil-Runden aus den Fehlerwörtern der Gruppe ×2). Der Boss greift Di–Fr morgens jede Gruppe an, dazu Wutanfälle.
-  Ein **Schildkern je Team** → nur alle drei Teams zusammen besiegen ihn. Belohnung: Energie für die Sektoren, Trophäen.
-- Grundsätze: Fortschritt im Kampf entsteht **nur durch Lernen**, nie durch Klicken oder Zeit. Alles läuft über die
-  gedeckelten Kampfpunkte, damit das Feld ausgeglichen bleibt. Fremde Energie bleibt verborgen (außer Scanner).
+  jeder = Wortfeld/Unit. Ein Einsatz kostet **Energie aus dem eigenen Konto** und geht **nur durch Lernen im Wortfeld des
+  Sektors** (Einsatz-Runde, ab 7/10; darunter kostenlos). Auswertung montags 0 Uhr. Basen an drei Ecken, nicht
+  angreifbar. **Energiematrix:** größtes Netz verbundener Sektoren → mehr Quest-Energie. **Spezialfelder** (symmetrisch):
+  Reaktor (Mitte, +20 % Raid-Schaden), 3 Bollwerke (Verteidigung ×1,5), 3 Störsender (1× pro Woche einen fremden Sektor
+  stören). Neue Karte mit jeder Saison.
+- **PvE – Raid-Bosse** (`server/raid.js`): ein Boss pro Woche, **jedes Team hat seinen eigenen** mit riesigem HP-Pool. Er
+  nimmt **nur in Kämpfen** Schaden, nie automatisch durch Lernen. Ein Kampf = **3 Minuten live** für die Gruppe (Lobby,
+  Start kostet je 20 Energie, höchstens 2 pro Tag und 10 pro Woche je Gruppe). **Tank** zieht mit schnellen Aufgaben
+  vor jedem Schlag den Boss auf sich, sonst trifft er die DPS; **DPS** machen Schaden in der Schwäche des Bosses (Combo);
+  **Healer** wählt vor jeder Aufgabe Einzelheilung (Tank) oder Gruppenheilung (alle DPS). Finishing Touch → Titel
+  „Gnadenstoß“ für die Gruppe; erstes Team mit besiegtem Boss → +25 % auf Sektor-Angriffe. Wochen-Ranglisten (Gruppen
+  nach Schaden, Healer). Der Boss passt seine Stärke je Team an die Vorwoche an.
+- Grundsätze: Fortschritt im Kampf entsteht **nur durch Lernen**, nie durch Klicken oder Zeit: Energie nur für Quests,
+  Schaden/Heilung/Spott nur durch richtige Antworten. Fremde Energie bleibt verborgen (außer Scanner).
   Kampfregeln nur am Server prüfen.
 
 ## Daten (server/speicher.js)
@@ -159,7 +167,8 @@ Entschieden: beides. Alle Regeln und Werte stehen in `KONZEPT-GRUPPENKAMPF.md` �
 - Ohne Electron starten: `node server/start.js --daten <ordner>` (gibt Adresse, PIN und Lehrkraft-Link aus).
 - Desktop-Programm: `npm ci`, dann `npm start` (unter Linux im Container: `xvfb-run -a node_modules/.bin/electron . --no-sandbox`).
   Das gepackte Programm lässt sich im Container mit `npx electron-builder --linux dir` prüfen (gleiches `app.asar` wie am Mac).
-- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen, Sektoren, Raid). Oberfläche mit Playwright prüfen, z. B.
+- Tests: `npm test` (Antwortprüfung, Wochenlimit, Streak, Saison/Einteilung/Rollen/Auszeichnungen, Quests, Energiematrix,
+  Spezialfelder, Sektoren, Raid-Kampf). Oberfläche mit Playwright prüfen, z. B.
   `devices['Galaxy Tab S4 landscape']` und `devices['Pixel 7']`.
 - **Builds nur auf ausdrücklichen Wunsch** (wie bei PedalwErgonomie): Version in `package.json` einmal erhöhen, pushen,
   mit **`[programm bauen]` in der Commit-Nachricht** (startet den Build; Claude-Sitzungen können weder Tags pushen noch

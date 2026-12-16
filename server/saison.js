@@ -10,7 +10,7 @@
  * Die SuS wählen weder Gruppe noch Team – das Programm teilt zu (die Lehrkraft kann verschieben).
  * Neue SuS mitten in der Saison kommen ins kleinste Team, in eine Gruppe mit freiem Platz.
  *
- * Rollen (für die Raid-Bosse, siehe raid.js), pro Gruppe: 1 Tank, 1 Healer, Rest DPS (bei 5 SuS also 3 DPS).
+ * Rollen (für die Raid-Kämpfe, siehe raid.js), pro Gruppe: 1 Tank, 1 Healer, Rest DPS (bei 5 SuS also 3 DPS).
  * Die SuS wählen ihre Rolle selbst, wer zuerst kommt; danach gilt sie für die ganze Saison (Lehrkraft kann zurücksetzen).
  */
 "use strict";
@@ -24,9 +24,9 @@ const TEAMS = [
 ];
 const GRIECHISCH = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa"];
 const ROLLEN = {
-  tank: { name: "Tank", text: "Baut mit genauem Lernen (Rechtschreib-Drill, Grammatik ×2) den Schild der Gruppe auf, der die Angriffe des Bosses abfängt." },
-  healer: { name: "Healer", text: "Heilt die Gruppe mit Heil-Runden aus den Fehlerwörtern der ganzen Gruppe (×2). Angeschlagene Gruppen machen weniger Schaden." },
-  dps: { name: "DPS", text: "Macht den Schaden am Boss – in seiner Schwäche doppelt. Je gesünder die Gruppe, desto stärker." }
+  tank: { name: "Tank", text: "Zieht im Raid die Schläge des Bosses auf sich: Beantworte vor jedem Schlag schnell eine Aufgabe richtig – sonst trifft der Boss deine DPS." },
+  healer: { name: "Healer", text: "Hält im Raid alle am Leben: Vor jeder Aufgabe wählst du – Einzelheilung für den Tank oder Gruppenheilung für alle DPS." },
+  dps: { name: "DPS", text: "Macht im Raid den Schaden am Boss – mit Aufgaben in seiner Schwäche. Je mehr richtige Antworten in Folge, desto stärker (Combo bis ×2)." }
 };
 // Auszeichnungen: Platz 1–3 je Rolle am Saisonende; kosmetisch: Titel und Namensrahmen
 const TITEL = {

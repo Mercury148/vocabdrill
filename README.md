@@ -16,10 +16,14 @@ im Browser – auf Tablet, Handy oder Laptop. Die Daten bleiben auf dem Rechner 
 - **Ladebildschirm** bei jedem Einloggen mit einem (Not-so-)Fun-Fact zum eigenen Tier und einem zufälligen Wert aus seinem
   Steckbrief (Größe, Lebensraum, Nahrung, Fressfeinde, Bestand, Gefährdung …) – auf Englisch.
 - **Saisons = Schulhalbjahre:** Das Programm teilt alle SuS in **3 Teams** und **Gruppen bis 5** ein (ausgeglichen).
-- **PvP – Sektoren:** Die Teams erobern Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen geht nur
-  durch Lernen in diesem Wortfeld.
-- **PvE – Raid-Boss der Woche** mit den Rollen **Tank, Healer, DPS** (1/1/3 pro Gruppe) – nur alle drei Teams zusammen
-  besiegen ihn.
+- **Quests und Energie:** Jeden Tag 3 Daily Quests (aus 10), jede Woche 1 Weekly Quest (aus 5). Sie bringen
+  **Energie** – die Währung für Raid-Angriffe und Sektor-Einsätze.
+- **PvP – Sektoren:** Die Teams erobern mit Energie Sektoren auf einer Karte; jeder Sektor ist ein Wortfeld, angreifen
+  geht nur durch Lernen in diesem Wortfeld. Verbundene Sektoren erhöhen die Quest-Energie (**Energiematrix**),
+  **Spezialfelder** bringen Raid-Schaden, Verteidigung oder einen Störsender.
+- **PvE – Raid-Boss der Woche:** Jedes Team hat seinen eigenen Boss mit riesigen Lebenspunkten. Die Gruppen greifen ihn in
+  **3-Minuten-Live-Kämpfen** an (passt in die Pause) – mit **Tank, Healer, DPS** (1/1/3 pro Gruppe). Wochen-Rangliste,
+  Finishing-Touch-Titel, Bonus für das Team, das zuerst fertig ist.
 - **Auszeichnungen:** Die Besten jeder Rolle bekommen am Saisonende Titel und Namensrahmen (Gold/Silber/Bronze).
   Regeln: `KONZEPT-GRUPPENKAMPF.md`.
 - **Lehrkraft-Konsole** am Mac: Klassen-PIN, Fortschritt aller SuS (XP, Quote, Streak, schwierige Wörter), Gruppen,

@@ -1,6 +1,6 @@
 # Gruppenkampf – PvP und PvE
 
-Stand: 16.12.2026 · **Entschieden und gebaut.**
+Stand: 16.12.2026 · **Entschieden und gebaut** (Spielschleife mit Quests, Energie und Live-Raid am selben Tag umgebaut).
 
 ## Aufbau einer Saison
 
@@ -18,21 +18,71 @@ Stand: 16.12.2026 · **Entschieden und gebaut.**
 | Healer | „Herz der Crew“ | „Schutzengel“ |
 | DPS | „Bossbezwingung“ | „Sturmfront“ |
 
-Gewertet wird die in der Saison erzeugte Rollen-Kraft (Schaden / Schild / Heilung) – sie entsteht nur durch Lernen und
-läuft über die gedeckelten Kampfpunkte. Kosmetik gibt keine Spielvorteile.
+Gewertet wird, was in der Saison in den Raid-Kämpfen erreicht wurde (DPS Schaden / Tank abgefangener Schaden / Healer
+Heilung) – das entsteht nur durch richtige Antworten. Kosmetik gibt keine Spielvorteile.
 
-## PvP: Sektoren – Regeln, wie gebaut
+## Spielschleife (seit 16.12.2026)
+
+```
+Lernen ──► Daily/Weekly Quests ──► Energie ──┬──► Raid-Angriff (3-Minuten-Live-Kampf der Gruppe) ──► Boss des Teams
+                                             └──► Sektor-Einsatz (Einsatz-Runde im Wortfeld)      ──► Karte
+     Karte: verbundene Sektoren (Energiematrix) ► mehr Quest-Energie · Spezialfelder ► Raid-Schaden, Verteidigung, Störsender
+     Raid: erstes Team mit besiegtem Boss ► +25 % auf Sektor-Angriffe
+```
+
+Der Raid-Boss nimmt **nur in Kämpfen** Schaden – nicht mehr automatisch durch jede richtige Antwort.
+
+## Energie und Quests – wie gebaut (`server/quests.js`)
+
+| Regel | Wert |
+|---|---|
+| Energie-Konto | je SchülerIn, höchstens 400 (Überschuss verfällt) |
+| Daily Quests | 10 Arten, jeden Tag 3 zufällig (für die ganze Klasse gleich), je **15 Energie** |
+| Weekly Quest | 5 Arten, jede Woche eine (reihum), **80 Energie** |
+| Energiematrix | Belohnung × (1 + 5 % je Sektor im größten verbundenen Netz des Teams über den ersten hinaus), höchstens ×1,75 |
+| Ausgaben | Raid-Angriff 20 je TeilnehmerIn · Sektor-Einsatz 10 |
+
+| Daily Quest | Ziel |
+|---|---|
+| Übersetze 10 Vokabeln | 10 richtig/fast im Übersetz-Drill |
+| Schreib 8 Wörter im Rechtschreib-Drill richtig | 8 |
+| Finde 6 Synonyme | 6 |
+| Entlarve 3 False Friends | 3 |
+| Vervollständige 4 Sätze (Grammatik) | 4 |
+| Beantworte 25 Aufgaben richtig – egal wo | 25 (auch im Raid und in Einsatz-Runden) |
+| Spiel 3 Runden zu Ende | 3 |
+| Schaff eine Runde mit mindestens 8 von 10 | 1 |
+| Spiel eine Runde ohne Fehler | 1 |
+| Schaff 9 richtige Antworten in Folge | Combo 9 |
+
+| Weekly Quest | Ziel |
+|---|---|
+| Mach bei 7 Raid-Angriffen mit | 7 Teilnahmen |
+| Greif 3-mal erfolgreich einen fremden oder neutralen Sektor an | 3 |
+| Verstärke 3-mal einen Sektor eures Teams | 3 |
+| Meistere deine Rolle im Raid | DPS 10.000 Schaden · Tank 20 Schläge auf sich ziehen · Healer 1.500 Heilung |
+| Erfülle 10 Daily Quests | 10 |
+
+## PvP: Sektoren – Regeln, wie gebaut (`server/karte.js`)
 
 | Regel | Wert |
 |---|---|
 | Karte | 37 Sechseck-Sektoren (Radius 3); jeder Sektor = ein Wortfeld bzw. eine Unit, reihum verteilt; neu je Saison |
 | Parteien | die 3 Teams; Basen an drei Ecken (120° auseinander), nicht angreifbar |
-| Energie-Budget pro Woche | je Gruppe des Teams: Ø Kampfpunkte der Gruppe ÷ 25, abgerundet, höchstens 22 – summiert, plus Raid-Bonus |
-| Einsatz | nur über eine **Einsatz-Runde** (10 Aufgaben Übersetzung im Wortfeld des Sektors) |
-| Erfolg | ab 7/10 richtig: 2 Energie in den Sektor, fehlerfrei 3 |
+| Einsatz | **Einsatz-Runde** (10 Aufgaben Übersetzung im Wortfeld des Sektors), Energie aus dem eigenen Konto |
+| Erfolg | ab 7/10 richtig: kostet 10 Energie, bringt 10 Sektor-Energie (fehlerfrei 15); darunter kostenlos |
 | Ziele | eigene Sektoren (verstärken) und angrenzende fremde/neutrale (angreifen) |
-| Sichtbarkeit | eigene Energie sieht das Team, fremde nur mit Scanner; die Lehrkraft sieht alles |
-| Auswertung | Montag 0 Uhr: meiste Energie gewinnt; Besitzende ×1,2 + 1 Grundwache; Gleichstand: Besitz bleibt, sonst Präzision |
+| Erstbesieger-Bonus | Team, das seinen Raid-Boss als erstes besiegt: +25 % auf Angriffe bis Ende der nächsten Woche |
+| Sichtbarkeit | eigene Energie sieht das Team, fremde nur mit Scanner oder Störsender; die Lehrkraft sieht alles |
+| Auswertung | Montag 0 Uhr: meiste Energie gewinnt; Besitzende ×1,2 (Bollwerk ×1,5) + 5 Grundwache; Gleichstand: Besitz bleibt, sonst Präzision |
+
+Spezialfelder – gleichmäßig verteilt, damit kein Team bevorzugt ist:
+
+| Feld | Lage | Wirkung |
+|---|---|---|
+| Reaktor ✺ | Mitte (1) | +20 % Raid-Schaden für alle DPS des Teams |
+| Bollwerk ▣ | die 3 freien Ecken, je zwischen zwei Basen | dieser und angrenzende Sektoren desselben Teams verteidigen mit ×1,5 statt ×1,2 |
+| Störsender ≋ | Ring 2, je zwischen zwei Basen (3) | 1× pro Woche je Störsender: fremden Sektor stören → keine Verteidigung und keine Grundwache bei der nächsten Auswertung, Energie darin sichtbar |
 
 Powerups (je SchülerIn einmal pro Woche, wirken für das ganze Team):
 
@@ -44,27 +94,29 @@ Powerups (je SchülerIn einmal pro Woche, wirken für das ganze Team):
 | Doppelzug | 600 XP | ein nicht angrenzender Sektor wird diese Woche zum Ziel (einmal pro Team) |
 | Präzision | fehlerfreie Runde | gewinnt einen Gleichstand in einem Sektor |
 
-## PvE: Raid-Bosse mit Rollen – Regeln, wie gebaut
+## PvE: Raid-Bosse – Regeln, wie gebaut (`server/raid.js`)
 
 | Regel | Wert |
 |---|---|
-| Boss | jede Woche ein neuer (5 im Wechsel), jeweils mit einer Schwäche (ein Lernmodus) |
-| Lebenspunkte | 90 je aktiver SchülerIn (letzte 14 Tage), mindestens 700; wächst mit, wenn in der Woche mehr SuS aktiv werden |
-| Kraft | jede richtige Antwort erzeugt Kraft in Höhe der gewonnenen Kampfpunkte (also mit Wochenlimit) |
-| Gruppen-Zustand | jede Gruppe hat Leben (max. 100) und Schild (max. 60), beides wöchentlich neu |
-| Angriffe des Bosses | Di–Fr jeden Morgen 20 auf jede Gruppe; Wutanfall 30 auf alle Gruppen bei 50 % und 25 % HP; erst Schild, dann Leben |
-| Schildkerne | einer je Team; ein Team bricht seinen Kern ab 12 % der HP als Schaden |
-| Sieg | HP auf 0 **und** alle Kerne gebrochen → nur alle Teams zusammen |
-| Belohnung | jedes Team ab 5 % Schaden: +6 Energie für die Sektoren (diese Woche) und eine Trophäe |
+| Boss | jede Woche ein neuer (5 im Wechsel) mit einer Schwäche (ein Lernmodus); **jedes Team hat seinen eigenen** |
+| Lebenspunkte | 8.000 je aktiver SchülerIn des Teams (letzte 14 Tage), mindestens 20.000, × Stärke-Faktor; wächst mit, wenn mehr SuS aktiv werden |
+| Stärke-Faktor | nach jeder Woche je Team: Mo–Do besiegt ×1,2 · Fr–So besiegt ×1,05 · verfehlt mit < 60 % ×0,85 · sonst ×0,95 (0,4–3) |
+| Angriffe | je Gruppe höchstens **2 pro Tag** und **10 pro Woche**; Start kostet jede TeilnehmerIn **20 Energie** |
+| Kampf | **3 Minuten live**, alle Geräte gleichzeitig. Boss schlägt alle **9 s** zu, jeder 5. Schlag ist ein Wutschlag auf alle (−16) |
+| Leben im Kampf | Tank 160, Healer 100, DPS 100 (bei 0 k.o.) |
+| Ende | Zeit um, alle k.o. oder Boss besiegt |
+| Finishing Touch | Gruppe mit dem letzten Treffer: Titel „Gnadenstoß“ (Kosmetik) für alle Mitglieder, Team-Trophäe |
+| Erstbesieger | erstes Team mit besiegtem Boss: +25 % auf Sektor-Angriffe bis Ende der nächsten Woche |
+| Wochenende | Rangliste der Gruppen nach Gesamtschaden, Healer-Rangliste, Finishing Touch je Team (Raid-Seite: „Ergebnis letzte Woche“) |
 
-| Rolle | Mechanik | ×2 bei |
-|---|---|---|
-| **DPS** | Kraft = Schaden am Boss; Gruppe unter 40 Leben → halber Schaden, bei 0 Leben ein Viertel | Schwäche des Bosses |
-| **Tank** | Kraft = Schild der Gruppe (fängt Angriffe ab); Schild voll → 50 % als Schaden | Rechtschreib-Drill, Grammatik (Genauigkeit) |
-| **Healer** | Kraft = Heilung der Gruppe; niemand verletzt → 50 % als Schaden | Heil-Runde: Wörter, die die ganze Gruppe falsch hatte |
+| Rolle | im Kampf |
+|---|---|
+| **Tank** | schnelle Auswahl-Aufgaben (englisches Wort → deutsche Bedeutung). Richtig **vor dem nächsten Schlag** = Spott: der Schlag trifft den Tank (−14). Sonst trifft er **alle DPS (−26)**. Weitere richtige Antworten im selben Takt: Gegenschlag 40 Schaden |
+| **DPS** | Aufgaben in der **Schwäche des Bosses**: 100 Schaden je richtige Antwort, „fast richtig“ halb, Combo +10 % je Treffer in Folge bis ×2, Reaktor +20 % |
+| **Healer** | wählt vor jeder Aufgabe: **Einzelheilung** (Auswahl-Aufgabe → Tank +45) oder **Gruppenheilung** (Übersetzung tippen aus den Fehlerwörtern der Gruppe → alle DPS +22, weckt k.o. auf) |
 
-So braucht jede Rolle die anderen: Ohne Tank verliert die Gruppe Leben, ohne Healer sinkt der Schaden der DPS, ohne
-DPS fällt der Boss nicht. Und die Healer wiederholen ganz nebenbei die Fehlerwörter der Gruppe.
+Ohne Tank trifft jeder Schlag die DPS; ohne Healer bleibt k.o., wer k.o. ist; ohne DPS fällt der Boss kaum. Die
+Saison-Wertung je Rolle zählt: DPS Schaden, Tank abgefangener Schaden, Healer Heilung.
 
 | Boss | Schwäche |
 |---|---|
@@ -74,8 +126,12 @@ DPS fällt der Boss nicht. Und die Healer wiederholen ganz nebenbei die Fehlerw�
 | Grammatron 3000 | Grammatik |
 | Der Übersetzungs-Kraken | Übersetz-Drill |
 
-Stellschrauben: `HP_PRO_SUS`, `KERN_ANTEIL`, `ANGRIFF`, `WUT`, `SCHILD_MAX` in `server/raid.js`; `ENERGIE_PRO_KP`,
-`MIN_RICHTIG`, `VERTEIDIGUNG` in `server/karte.js`; `TITEL` in `server/saison.js`.
+Stellschrauben: `HP_PRO_SUS`, `HP_MIN`, `KOSTEN`, `PRO_TAG`, `PRO_WOCHE`, `DAUER`, `TAKT`, `SCHLAG_*`, `HEIL_*`,
+`DPS_SCHADEN` in `server/raid.js`; `EINSATZ_*`, `VERTEIDIGUNG`, `WACHE`, `MATRIX_*`, `SPEZIAL` in `server/karte.js`;
+`DAILY`, `WEEKLY`, `*_ENERGIE` in `server/quests.js`; `TITEL` in `server/saison.js`.
+
+Vorgänger (bis 16.12.2026, ersetzt): Boss nahm Schaden durch jede richtige Antwort in Höhe der Kampfpunkte, ein
+gemeinsamer Boss mit Schildkern je Team, Morgen-Angriffe Di–Fr; Sektor-Energie kam aus den Kampfpunkten der Gruppen.
 
 ---
 

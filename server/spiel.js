@@ -11,7 +11,7 @@
 const { heute } = require("./speicher.js");
 
 // Punkte je richtiger Antwort
-const PUNKTE = { rechtschreibung: 10, uebersetzung: 8, uebersetzungFast: 5, synonym: 6, falsefriend: 12, grammatik: 8 };
+const PUNKTE = { rechtschreibung: 10, uebersetzung: 8, uebersetzungFast: 5, synonym: 6, falsefriend: 12, grammatik: 8, bedeutung: 5 };
 const TAGESZIEL = 20;   // so viele XP an einem Schultag halten den Streak
 
 // Wochenlimit: die ersten 300 XP zählen voll, die nächsten 300 halb, die nächsten 400 zu einem Viertel → max. 550

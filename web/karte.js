@@ -3,6 +3,8 @@
 window.VDKarte = (function () {
   const GROESSE = 40, W3 = Math.sqrt(3);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SPEZIAL_SYM = { reaktor: "✺", bollwerk: "▣", stoersender: "≋" };
+  const SPEZIAL_NAME = { reaktor: "Reaktor", bollwerk: "Bollwerk", stoersender: "Störsender" };
   const mitte = s => ({ x: GROESSE * W3 * (s.q + s.r / 2), y: GROESSE * 1.5 * s.r });
   const ecken = (x, y, g) => Array.from({ length: 6 }, (_, i) => { const w = Math.PI / 180 * (60 * i - 30); return `${(x + g * Math.cos(w)).toFixed(1)},${(y + g * Math.sin(w)).toFixed(1)}`; }).join(" ");
   // Kurzform eines Wortfelds für die Karte: „Media & technology“ → „MEDIA“, „Access 5 – Unit 2“ → „UNIT 2“
@@ -27,13 +29,15 @@ window.VDKarte = (function () {
       const gewaehlt = opt.auswahl === s.id;
       const eigene = s.eigeneEnergie || 0;
       const summe = s.energie ? Object.values(s.energie).reduce((p, n) => p + n, 0) : 0;
-      return `<g class="sektor${s.ziel ? " ziel" : ""}${gewaehlt ? " gewaehlt" : ""}" data-sektor="${s.id}" tabindex="0" role="button" aria-label="Sektor ${s.id}, ${esc(s.thema)}">
+      return `<g class="sektor${s.ziel ? " ziel" : ""}${gewaehlt ? " gewaehlt" : ""}" data-sektor="${s.id}" tabindex="0" role="button" aria-label="Sektor ${s.id}, ${esc(s.thema)}${s.spezial ? ", " + SPEZIAL_NAME[s.spezial] : ""}">
         <polygon points="${ecken(x, y, GROESSE - 2)}" fill="${f || "#1d251e"}" fill-opacity="${f ? (s.basis ? 0.75 : 0.38) : 1}"
           stroke="${gewaehlt ? "#bfe0cf" : s.ziel ? "#9ccbb4" : f || "#354236"}" stroke-width="${gewaehlt ? 3.5 : s.ziel ? 2 : 1.4}" ${s.ziel && !gewaehlt ? 'stroke-dasharray="5 4"' : ""}/>
         ${s.basis ? `<polygon points="${ecken(x, y, GROESSE - 9)}" fill="none" stroke="#141914" stroke-opacity=".6" stroke-width="2"/>
           <text x="${x}" y="${y + 5}" class="k-basis">◆</text>`
           : `<text x="${x}" y="${y - 9}" class="k-id">${s.id.slice(1)}</text><text x="${x}" y="${y + 6}" class="k-thema">${esc(kurz(s.thema))}</text>`}
         ${s.schild ? `<text x="${x + 17}" y="${y - 12}" class="k-schild">⛨</text>` : ""}
+        ${s.spezial ? `<text x="${x - 17}" y="${y - 11}" class="k-spezial"><title>${esc(SPEZIAL_NAME[s.spezial] || "")}</title>${SPEZIAL_SYM[s.spezial] || "★"}</text>` : ""}
+        ${s.gestoert ? `<text x="${x + 18}" y="${y + 14}" class="k-gestoert">⌁</text>` : ""}
         ${eigene && !opt.lehrkraft ? `<text x="${x}" y="${y + 22}" class="k-energie">+${eigene}</text>` : ""}
         ${opt.lehrkraft && summe ? `<text x="${x}" y="${y + 22}" class="k-energie">⚡${summe}</text>` : ""}
       </g>`;

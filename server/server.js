@@ -26,6 +26,7 @@ const { erstelleRunden } = require("./runden.js");
 const { erstelleKarte } = require("./karte.js");
 const { erstelleRaid } = require("./raid.js");
 const { erstelleSaison, ROLLEN } = require("./saison.js");
+const { erstelleQuests } = require("./quests.js");
 
 const PIN_DAUER = 24 * 3600000;
 const PIN_GNADE = 90 * 60000;
@@ -51,20 +52,25 @@ function erstelleServer(o) {
   const inhalte = erstelleInhalte(path.join(o.wurzel, "inhalte"), speicher);
   const saisonHaken = {};
   const saison = erstelleSaison(speicher, saisonHaken);
-  const karte = erstelleKarte(speicher, inhalte);
+  const karteHaken = {};
+  const karte = erstelleKarte(speicher, inhalte, karteHaken);
   saisonHaken.neueSaison = () => karte.neueSaison();
   saisonHaken.siegerTeam = () => karte.siegerTeam();
   saison.pruefe();
   setInterval(() => saison.pruefe(), 60000).unref();
-  const raid = erstelleRaid(speicher, karte, saison);
-  // Fehlerwörter der ganzen Gruppe (mehr falsch als richtig) für die Heil-Runden der Healer
+  // Energie und Quests: Energie gibt es nur für Quests; die Energiematrix der Karte erhöht die Belohnung
+  const quests = erstelleQuests(speicher, { matrix: karte.matrix, rolleVon: saison.rolleVon });
+  karteHaken.energie = quests;
+  // Fehlerwörter der ganzen Gruppe (mehr falsch als richtig) für die Gruppenheilung im Raid
   const heilWoerter = s => {
     const g = d.gruppen[s.gruppe]; if (!g) return [];
     const zaehl = {};
     for (const id of g.mitglieder) for (const [w, [r, f]] of Object.entries((d.sus[id] || {}).wortStat || {})) if (f > r) zaehl[w] = (zaehl[w] || 0) + f - r;
     return Object.entries(zaehl).sort((a, b) => b[1] - a[1]).map(([w]) => w);
   };
-  const runden = erstelleRunden(inhalte, { treffer: raid.treffer, heilWoerter, einsatzPruefen: karte.einsatzPruefen, einsatzAbschliessen: karte.einsatzAbschliessen });
+  const runden = erstelleRunden(inhalte, { ereignis: quests.ereignis, heilWoerter, einsatzPruefen: karte.einsatzPruefen, einsatzAbschliessen: karte.einsatzAbschliessen });
+  const raid = erstelleRaid(speicher, { saison, karte, runden, quests });
+  karteHaken.angriffsBonus = raid.angriffsBonus;
   const lehrkraftSchluessel = zeichen();   // nur im Speicher, neu bei jedem Start
   const lehrkraftSitzungen = new Set();
   const fehlversuche = new Map();          // "pin:ip" bzw. "code:ip" → { n, bis }
@@ -161,7 +167,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     return { ...spiel.profil(s), team: t ? { name: t.name, farbe: t.farbe } : null, gruppeName: g ? g.name : "",
       rolle: saison.rolleVon(s), deko: saison.deko(s), erfolgeAnzahl: (s.erfolge || []).length,
       tier: { name: tier.name, ausgestorben: tier.ausgestorben || null, fakt: inhalte.fakt(tier.name), stat: inhalte.zufallsStat(tier.name) },
-      saison: { titel: d.saison.titel, ende: d.saison.ende } };
+      saison: { titel: d.saison.titel, ende: d.saison.ende }, quests: quests.ansicht(s) };
   }
   const mitDeko = liste => liste.map(e => { const s = Object.values(d.sus).find(x => x.name === e.name); return { ...e, deko: saison.deko(s) }; });
   const vergebeneNamen = () => new Set(Object.values(d.sus).map(s => s.name.toLowerCase()));
@@ -264,7 +270,7 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
         kampfpunkte: spiel.kampfpunkte(spiel.wocheXp(s, w)), streak: spiel.streakAktuell(s), gruppe: g ? g.name : "", gruppeId: g ? g.id : "",
         team: d.teams[s.team] ? d.teams[s.team].name : "", rolle: saison.rolleVon(s), erfolge: (s.erfolge || []).length,
         quote: r + f ? Math.round(100 * r / (r + f)) : null, antworten: r + f, runden: s.runden || 0,
-        letzteAktivitaet: s.letzteAktivitaet || 0, modusStat: s.modusStat || {}, best: s.best || {} };
+        energie: s.energie || 0, letzteAktivitaet: s.letzteAktivitaet || 0, modusStat: s.modusStat || {}, best: s.best || {} };
     }).sort((a, b) => a.name.localeCompare(b.name));
   }
   function lkSusDetail(id) {
@@ -300,8 +306,8 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
     return { ok: true, neu: neu.length, uebersprungen };
   }
   function exportCsv() {
-    const kopf = ["Tiername", "Code", "XP gesamt", "Level", "XP diese Woche", "Kampfpunkte", "Streak", "Team", "Gruppe", "Rolle", "Antworten", "Quote %", "Runden", "Zuletzt aktiv"];
-    const zeilen = lkSusListe().map(s => [s.name, s.code, s.xp, s.level, s.wocheXp, s.kampfpunkte, s.streak, s.team, s.gruppe, s.rolle ? ROLLEN[s.rolle].name : "", s.antworten,
+    const kopf = ["Tiername", "Code", "XP gesamt", "Level", "XP diese Woche", "Kampfpunkte", "Energie", "Streak", "Team", "Gruppe", "Rolle", "Antworten", "Quote %", "Runden", "Zuletzt aktiv"];
+    const zeilen = lkSusListe().map(s => [s.name, s.code, s.xp, s.level, s.wocheXp, s.kampfpunkte, s.energie, s.streak, s.team, s.gruppe, s.rolle ? ROLLEN[s.rolle].name : "", s.antworten,
       s.quote ?? "", s.runden, s.letzteAktivitaet ? new Date(s.letzteAktivitaet).toLocaleString("de-DE") : ""]);
     return "﻿" + [kopf, ...zeilen].map(z => z.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n");
   }
@@ -369,10 +375,21 @@ ${hinweis ? `<p class="meldung fehler">${esc(hinweis)}</p>` : ""}
 
     if (p === "/api/abmelden" && post) { const z = cookie(req, "vd_sus"); delete d.geraete[z]; speicher.speichern(); return json(res, 200, { ok: true }, { "Set-Cookie": keks("vd_sus", "0".repeat(48), 0) }); }
     if (p === "/api/auswahl") return json(res, 200, { themen: inhalte.themen(), grammatik: inhalte.grammatik.themen.map(t => ({ id: t.id, titel: t.titel, erklaerung: t.erklaerung })) });
-    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung, einsatz: b.einsatz ? String(b.einsatz) : null, heilung: !!b.heilung })); }
+    if (p === "/api/runde" && post) { const b = await leseJson(req); return json(res, 200, runden.starte(s, String(b.modus || ""), { thema: b.thema, richtung: b.richtung, einsatz: b.einsatz ? String(b.einsatz) : null })); }
     if (p === "/api/karte") return json(res, 200, karte.ansicht(s));
     if (p === "/api/karte/powerup" && post) { const b = await leseJson(req); return json(res, 200, karte.powerupEinsetzen(s, String(b.sektor || ""), String(b.powerup || ""))); }
+    if (p === "/api/karte/stoeren" && post) { const b = await leseJson(req); return json(res, 200, karte.stoeren(s, String(b.sektor || ""))); }
+    if (p === "/api/quests") return json(res, 200, quests.ansicht(s));
     if (p === "/api/raid") return json(res, 200, raid.ansicht(s));
+    if (p === "/api/raid/kampf") return json(res, 200, raid.kampfZustand(s, String(url.searchParams.get("id") || "")));
+    if (p.startsWith("/api/raid/") && post) {
+      const b = await leseJson(req), kid = String(b.kampf || "");
+      if (p === "/api/raid/beitreten") return json(res, 200, raid.beitreten(s));
+      if (p === "/api/raid/verlassen") return json(res, 200, raid.verlassen(s, kid));
+      if (p === "/api/raid/starten") return json(res, 200, raid.starten(s, kid));
+      if (p === "/api/raid/heilung") return json(res, 200, raid.heilungWaehlen(s, kid, String(b.art || "")));
+      if (p === "/api/raid/antwort") return json(res, 200, raid.antwort(s, kid, String(b.antwort ?? "").slice(0, 200)));
+    }
     if (p === "/api/antwort" && post) {
       const b = await leseJson(req);
       const r = runden.beantworte(s, String(b.runde || ""), String(b.antwort ?? "").slice(0, 200));

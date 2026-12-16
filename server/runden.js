@@ -10,6 +10,7 @@
  *   synonym          englisches Wort → passendes Synonym aus 4 Möglichkeiten
  *   falsefriend      4 Wortpaare, eins ist ein False Friend – welches?
  *   grammatik        Prototyp: Lückensätze mit 4 Möglichkeiten
+ *   bedeutung        (nur im Raid) englisches Wort → deutsche Bedeutung aus 4 Möglichkeiten – schnell zu beantworten
  */
 "use strict";
 const crypto = require("node:crypto");
@@ -39,13 +40,38 @@ function gewichteteAuswahl(woerter, stat, n) {
   return out;
 }
 
+function pruefeFrage(f, antwort) {
+  if (f.art === "eingabe") return pruefe(antwort, f.loesung, f.sprache, f.streng);
+  return String(antwort) === f.loesung ? "richtig" : "falsch";
+}
+// Was nach der Antwort an den Browser geht
+function loesungFuer(f, antwort) {
+  return { eingabe: String(antwort || ""),
+    richtig: f.art === "eingabe" ? erste(f.loesung) : f.loesung,
+    alleRichtigen: f.art === "eingabe" ? f.loesung : "",
+    wort: f.wort ? { en: f.wort.en, de: f.wort.de, erklaerung: f.wort.erklaerung, beispiel: f.wort.beispiel, synonyme: f.wort.synonyme } : null,
+    ff: f.ff || null, erklaerung: f.erklaerungText || "" };
+}
+// Statistik je Wort und Modus
+function statistik(sus, modus, f, gut) {
+  if (f.wortId) {
+    const s = sus.wortStat[f.wortId] || [0, 0];
+    if (gut) s[0]++; else s[1]++;
+    sus.wortStat[f.wortId] = s;
+  }
+  const ms = sus.modusStat[modus] || [0, 0];
+  if (gut) ms[0]++; else ms[1]++;
+  sus.modusStat[modus] = ms;
+}
+
 /**
- * haken.treffer(sus, modus, kp, { heilung })      → Wirkung im Raid je Rolle: { rolle, art, menge, schaden } oder null
- * haken.heilWoerter(sus)                           → Wort-ids, die die Gruppe falsch hatte (für Heil-Runden)
+ * haken.ereignis(sus, art, e)                      → Quests (quests.js): erfüllte Quests für die Rückmeldung
+ * haken.heilWoerter(sus)                           → Wort-ids, die die Gruppe falsch hatte (Gruppenheilung im Raid)
  * haken.einsatzPruefen(sus, sektorId)              → { ok, fehler, sektor }
  * haken.einsatzAbschliessen(sus, sektorId, r, f)   → { ok, menge, text }
  */
 function erstelleRunden(inhalte, haken = {}) {
+  const ereignis = (sus, art, e) => haken.ereignis ? haken.ereignis(sus, art, e) : [];
   const runden = new Map();   // id → Runde (nur im Speicher; nach 2 h verworfen)
   setInterval(() => { const alt = Date.now() - 2 * 3600000; for (const [id, r] of runden) if (r.start < alt) runden.delete(id); }, 600000).unref();
 
@@ -98,6 +124,16 @@ function erstelleRunden(inhalte, haken = {}) {
           optionen: optionen.map(o => `${o.en} – ${o.de}`), loesung: `${ff.en} – ${ff.klingtWie}`, ff };
       });
     }
+    if (modus === "bedeutung") {
+      const alle = inhalte.vokabeln();
+      return gewichteteAuswahl(woerter, sus.wortStat, FRAGEN_PRO_RUNDE).map(w => {
+        const richtig = erste(w.de);
+        const kandidaten = mische(alle.filter(x => x.id !== w.id && (!w.wortart || x.wortart === w.wortart)))
+          .map(x => erste(x.de)).filter(x => x.toLowerCase() !== richtig.toLowerCase());
+        const optionen = mische([richtig, ...[...new Set(kandidaten)].slice(0, 3)]);
+        return { art: "auswahl", wortId: w.id, frage: erste(w.en), info: w.wortart, optionen, loesung: richtig, wort: w };
+      });
+    }
     if (modus === "grammatik") {
       const thema = inhalte.grammatik.themen.find(t => t.id === opt.thema) || null;
       const aufgaben = thema ? thema.aufgaben.map(a => ({ ...a, thema })) : inhalte.grammatik.themen.flatMap(t => t.aufgaben.map(a => ({ ...a, thema: t })));
@@ -117,7 +153,7 @@ function erstelleRunden(inhalte, haken = {}) {
       const p = haken.einsatzPruefen ? haken.einsatzPruefen(sus, opt.einsatz) : { ok: false, fehler: "Sektoren sind aus." };
       if (!p.ok) return { ok: false, fehler: p.fehler };
       modus = "uebersetzung"; opt = { einsatz: p.sektor.id, thema: p.sektor.thema, richtung: "mix" };
-    } else if (opt.heilung) { modus = "uebersetzung"; opt = { heilung: true, richtung: "mix" }; }
+    } else opt = { thema: opt.thema, richtung: opt.richtung };
     if (!MODI.includes(modus)) return { ok: false, fehler: "Unbekannter Modus" };
     const fragen = fragenFuer(modus, sus, opt);
     if (!fragen.length) return { ok: false, fehler: "Für diese Auswahl gibt es noch keine Aufgaben." };
@@ -125,7 +161,7 @@ function erstelleRunden(inhalte, haken = {}) {
     for (const [id, r] of runden) if (r.susId === sus.id) runden.delete(id);
     const id = crypto.randomBytes(12).toString("hex");
     runden.set(id, { id, susId: sus.id, modus, fragen, i: 0, combo: 0, punkte: 0, richtig: 0, fehler: 0, start: Date.now(), opt });
-    return { ok: true, runde: id, modus, einsatz: opt.einsatz || null, heilung: !!opt.heilung, frage: oeffentlich(fragen[0], 0, fragen.length) };
+    return { ok: true, runde: id, modus, einsatz: opt.einsatz || null, frage: oeffentlich(fragen[0], 0, fragen.length) };
   }
 
   function beantworte(sus, rundeId, antwort) {
@@ -134,9 +170,7 @@ function erstelleRunden(inhalte, haken = {}) {
     const f = r.fragen[r.i];
     if (!f) return { ok: false, fehler: "Runde ist schon vorbei." };
 
-    let ergebnis;
-    if (f.art === "eingabe") ergebnis = pruefe(antwort, f.loesung, f.sprache, f.streng);
-    else ergebnis = String(antwort) === f.loesung ? "richtig" : "falsch";
+    const ergebnis = pruefeFrage(f, antwort);
 
     let basis = 0;
     if (ergebnis === "richtig") basis = spiel.PUNKTE[r.modus];
@@ -147,28 +181,12 @@ function erstelleRunden(inhalte, haken = {}) {
     const punkte = Math.round(basis * faktor);
     r.punkte += punkte;
 
-    // Statistik je Wort und Modus
-    if (f.wortId) {
-      const s = sus.wortStat[f.wortId] || [0, 0];
-      if (basis) s[0]++; else s[1]++;
-      sus.wortStat[f.wortId] = s;
-    }
-    const ms = sus.modusStat[r.modus] || [0, 0];
-    if (basis) ms[0]++; else ms[1]++;
-    sus.modusStat[r.modus] = ms;
-    const kpVorher = spiel.kampfpunkte(spiel.wocheXp(sus));
+    statistik(sus, r.modus, f, !!basis);
     spiel.gutschreiben(sus, punkte);
-    const raid = haken.treffer ? haken.treffer(sus, r.modus, spiel.kampfpunkte(spiel.wocheXp(sus)) - kpVorher, { heilung: !!r.opt.heilung }) : null;
-    r.raid = r.raid || { schaden: 0, schild: 0, heilung: 0 };
-    if (raid) { r.raid.schaden += raid.schaden || 0; if (raid.art !== "schaden") r.raid[raid.art] += raid.menge; }
+    const quests = ereignis(sus, "antwort", { modus: r.modus, ergebnis, combo: r.combo });
 
     const loesung = {
-      ergebnis, punkte, combo: r.combo, faktor, raid, eingabe: String(antwort || ""),
-      richtig: f.art === "eingabe" ? erste(f.loesung) : f.loesung,
-      alleRichtigen: f.art === "eingabe" ? f.loesung : "",
-      wort: f.wort ? { en: f.wort.en, de: f.wort.de, erklaerung: f.wort.erklaerung, beispiel: f.wort.beispiel, synonyme: f.wort.synonyme } : null,
-      ff: f.ff || null, erklaerung: f.erklaerungText || ""
-    };
+      ...loesungFuer(f, antwort), ergebnis, punkte, combo: r.combo, faktor, quests };
 
     r.i++;
     let ende = null, naechste = null;
@@ -179,14 +197,21 @@ function erstelleRunden(inhalte, haken = {}) {
       if (rekord) sus.best[r.modus] = r.punkte;
       sus.runden = (sus.runden || 0) + 1;
       if (r.fehler === 0) sus.perfektWoche = spiel.isoWoche();
-      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher, raid: r.raid || null };
-      if (r.opt.einsatz && haken.einsatzAbschliessen) ende.einsatz = haken.einsatzAbschliessen(sus, r.opt.einsatz, r.richtig, r.fehler);
+      ende = { punkte: r.punkte, richtig: r.richtig, fehler: r.fehler, von: r.fragen.length, rekord, bisher: vorher,
+        quests: ereignis(sus, "runde", { modus: r.modus, richtig: r.richtig, fehler: r.fehler }) };
+      if (r.opt.einsatz && haken.einsatzAbschliessen) {
+        ende.einsatz = haken.einsatzAbschliessen(sus, r.opt.einsatz, r.richtig, r.fehler);
+        if (ende.einsatz.quests) ende.quests.push(...ende.einsatz.quests);
+      }
       runden.delete(r.id);
     }
     return { ok: true, loesung, naechste, ende };
   }
 
-  return { starte, beantworte, MODI };
+  // Einzelne Aufgaben für den Live-Raid (raid.js): interne Frage mit Lösung – nie direkt an den Browser geben
+  function aufgabe(modus, sus, opt = {}) { return fragenFuer(modus, sus, opt)[0] || null; }
+
+  return { starte, beantworte, aufgabe, oeffentlich: f => oeffentlich(f, 0, 1), pruefeFrage, loesungFuer, statistik, MODI };
 }
 
-module.exports = { erstelleRunden, MODI };
+module.exports = { erstelleRunden, MODI, pruefeFrage };

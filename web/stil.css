@@ -281,6 +281,8 @@ textarea { font-family: var(--mono); font-size: .9rem; min-height: 160px; resize
 .k-thema { font-family: var(--ui); font-weight: 600; font-size: 9.5px; fill: #dde5d8; letter-spacing: .04em; }
 .k-basis { font-size: 18px; fill: #141914; }
 .k-schild { font-size: 14px; fill: #cdb173; }
+.k-spezial { font-size: 13px; fill: #cdb173; }
+.k-gestoert { font-size: 15px; font-weight: 700; fill: #c4826d; }
 .k-energie { font-family: var(--mono); font-size: 10px; font-weight: 500; fill: #bfe0cf; }
 .legende { display: grid; gap: 6px; margin-top: 10px; }
 .legende .zeile { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--linie); }
@@ -364,3 +366,58 @@ textarea { font-family: var(--mono); font-size: .9rem; min-height: 160px; resize
 .lade-stat b { font-family: var(--mono); font-weight: 500; font-size: 1.02rem; color: var(--mint-hell); }
 .lade-stat.gefaehrdet { border-color: rgba(205, 177, 115, .6); }
 .lade-stat.gefaehrdet b { color: var(--bernstein); }
+
+/* ---------- Quests und Energie ---------- */
+.ich-chip .energie-chip { background: transparent; color: var(--bernstein); border: 1px solid rgba(205, 177, 115, .55); }
+.quest-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.quest { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--linie); }
+.quest:last-of-type { border-bottom: 0; }
+.quest .chip { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--linie-hell); color: var(--bernstein); font-size: .85rem; }
+.quest.fertig .chip { background: var(--mint-dunkel); border-color: var(--mint); color: var(--bg); }
+.quest.fertig .quest-text { color: var(--leise); }
+.quest-text .balken { margin: 6px 0 0; }
+.quest-stand { text-align: right; font-size: .85rem; }
+.quest-stand small { display: block; color: var(--bernstein); }
+.balken.klein { height: 6px; }
+.energie-gross { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--linie-hell); }
+.energie-gross .wert-gross { color: var(--bernstein); }
+.spezial-info { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; border: 1px dashed rgba(205, 177, 115, .55); font-size: .92rem; }
+
+/* ---------- Raid: Übersicht und Live-Kampf ---------- */
+.team-boss { display: grid; grid-template-columns: 80px 1fr; gap: 12px; align-items: center; }
+.team-boss .hp-balken { margin: 4px 0; }
+.team-boss.ich .hp-balken { border-color: var(--mint); box-shadow: var(--glanz); }
+.raid-zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.raid-zahlen > div { padding: 8px 10px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--linie); display: grid; gap: 2px; }
+.raid-zahlen b { font-size: 1.15rem; }
+.kampf-kopf { margin-bottom: 14px; }
+.kampf-boss { display: flex; align-items: center; gap: 14px; }
+.kampf-boss .boss-bild { width: 70px; height: 70px; flex: none; }
+.kampf-uhr { text-align: right; display: grid; }
+.kampf-uhr b { font-size: 1.8rem; color: var(--mint-hell); }
+.schlag-leiste { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--rost); color: var(--rost); font-weight: 600; font-size: .9rem; }
+.schlag-leiste.gesichert { border-color: #7fa3ad; color: #7fa3ad; }
+.schlag-balken { height: 8px; border-radius: 4px; background: var(--bg2); overflow: hidden; }
+.schlag-balken i { display: block; height: 100%; background: currentColor; transition: width .2s linear; }
+.kampf-raster { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
+@media (max-width: 760px) { .kampf-raster { grid-template-columns: 1fr; } }
+.kampf-tn { display: grid; gap: 8px; margin-top: 8px; }
+.tn { padding: 8px 10px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--linie); }
+.tn.ich { border-color: var(--mint-dunkel); }
+.tn.ko { opacity: .55; }
+.tn-kopf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tn-kopf .mono { margin-left: auto; font-size: .85rem; }
+.tn .balken { margin: 6px 0 0; }
+.tn-werte { font-size: .78rem; margin-top: 4px; }
+.balken.leben.kritisch > i { background: linear-gradient(90deg, #8a4f3f, var(--rost)); }
+.kampf-log { list-style: none; margin: 12px 0 0; padding: 0; font-size: .85rem; display: grid; gap: 4px; }
+.kampf-log li { color: var(--leise); }
+.kampf-log li:first-child { color: var(--text); }
+.kampf-log .treffer, .kampf-log .ko, .kampf-log .wut { color: var(--rost); }
+.kampf-log .tank { color: #7fa3ad; }
+.kampf-log .heilung { color: var(--mint); }
+.kampf-log .sieg { color: var(--bernstein); font-weight: 600; }
+.kampf-rueck { margin-bottom: 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--linie); font-size: .92rem; }
+.kampf-rueck .richtig { color: var(--mint); } .kampf-rueck .fast { color: var(--oliv); } .kampf-rueck .falsch { color: var(--rost); }
+.heil-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }

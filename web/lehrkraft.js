@@ -60,9 +60,9 @@
       quote: (a, b) => (a.quote ?? 101) - (b.quote ?? 101), aktiv: (a, b) => b.letzteAktivitaet - a.letzteAktivitaet
     }[sortierung]);
     const th = (k, t, zahlig) => `<th class="${zahlig ? "zahl" : ""}" style="cursor:pointer" data-s="${k}">${t}${sortierung === k ? " ▾" : ""}</th>`;
-    $("#sus-tabelle").innerHTML = r.sus.length ? `<table class="tabelle"><thead><tr>${th("name", "Tier")}<th>Code</th><th class="zahl">Lvl</th>${th("xp", "XP", 1)}${th("woche", "Woche XP", 1)}<th class="zahl">KP</th><th class="zahl">Streak</th><th>Gruppe</th>${th("quote", "Quote", 1)}<th class="zahl">Runden</th>${th("aktiv", "Zuletzt")}</tr></thead><tbody>
+    $("#sus-tabelle").innerHTML = r.sus.length ? `<table class="tabelle"><thead><tr>${th("name", "Tier")}<th>Code</th><th class="zahl">Lvl</th>${th("xp", "XP", 1)}${th("woche", "Woche XP", 1)}<th class="zahl">KP</th><th class="zahl">Energie</th><th class="zahl">Streak</th><th>Gruppe</th>${th("quote", "Quote", 1)}<th class="zahl">Runden</th>${th("aktiv", "Zuletzt")}</tr></thead><tbody>
       ${sortiert.map(s => `<tr class="klickbar" data-id="${s.id}"><td><b>${esc(s.name)}</b></td><td class="mono">${esc(s.code)}</td><td class="zahl">${s.level}</td><td class="zahl">${zahl(s.xp)}</td>
-        <td class="zahl">${zahl(s.wocheXp)}</td><td class="zahl">${s.kampfpunkte}</td><td class="zahl">${s.streak}</td><td>${esc(s.gruppe) || '<span class="leise">–</span>'}<div class="leise" style="font-size:.8rem">${esc(s.team)}${s.rolle ? " · " + ROLLEN[s.rolle] : " · keine Rolle"}</div></td>
+        <td class="zahl">${zahl(s.wocheXp)}</td><td class="zahl">${s.kampfpunkte}</td><td class="zahl">${s.energie}</td><td class="zahl">${s.streak}</td><td>${esc(s.gruppe) || '<span class="leise">–</span>'}<div class="leise" style="font-size:.8rem">${esc(s.team)}${s.rolle ? " · " + ROLLEN[s.rolle] : " · keine Rolle"}</div></td>
         <td class="zahl" style="color:${s.quote == null ? "inherit" : s.quote < 60 ? "var(--rost)" : s.quote < 80 ? "var(--oliv)" : "var(--mint)"}">${s.quote == null ? "–" : s.quote + " %"}</td><td class="zahl">${s.runden}</td><td class="leise">${vor(s.letzteAktivitaet)}</td></tr>`).join("")}
       </tbody></table>` : '<p class="leise">Noch keine SuS angemeldet.</p>';
     $("#sus-tabelle").querySelectorAll("[data-s]").forEach(t => t.onclick = () => { sortierung = t.dataset.s; zeichneSuS(); });
@@ -155,20 +155,25 @@
     const gr = Object.fromEntries(a.teams.map(g => [g.id, g]));
     $("#karte-panel").innerHTML = `<span class="etikett">Sektoren · ${esc(a.saison)} · Woche ${esc(a.woche)}</span>
       <div id="lk-karte" style="margin-top:8px">${VDKarte.svg(a, { lehrkraft: true })}</div>
-      <p class="leise">⚡ = eingesetzte Energie aller Gruppen diese Woche (nur hier sichtbar). Auswertung jeden Montag 0 Uhr.</p>
-      <div class="legende">${a.teams.map(g => `<div class="zeile"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren} ${g.sektoren === 1 ? "Sektor" : "Sektoren"}</span><span class="leise">${g.trophaeen} ${g.trophaeen === 1 ? "Trophäe" : "Trophäen"}</span></div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>
+      <p class="leise">⚡ = eingesetzte Energie aller Teams diese Woche (nur hier sichtbar) · ✺ Reaktor · ▣ Bollwerk · ≋ Störsender · ⌁ gestört. Auswertung jeden Montag 0 Uhr.</p>
+      <div class="legende">${a.teams.map(g => `<div class="zeile"><span class="punkt" style="background:${g.farbe}"></span><span class="name">${esc(g.name)}</span><span class="mono">${g.sektoren} ${g.sektoren === 1 ? "Sektor" : "Sektoren"}</span><span class="leise">Netz ${g.netz}</span><span class="leise">${g.trophaeen} ${g.trophaeen === 1 ? "Trophäe" : "Trophäen"}</span></div>`).join("") || '<p class="leise">Noch keine Gruppen.</p>'}</div>
       <p class="leise" style="margin-top:8px">Die Karte startet mit jeder Saison (Schulhalbjahr) neu. Das Team mit den meisten Sektoren bekommt am Saisonende eine Auszeichnung.</p>`;
     VDKarte.binde($("#lk-karte"), id => {
       const s = a.sektoren.find(x => x.id === id);
       const e = Object.entries(s.energie || {}).map(([gid, n]) => `${esc(gr[gid] ? gr[gid].name : "?")}: ${n}`).join("<br>") || "keine Energie diese Woche";
       frage(`Sektor ${esc(id.slice(1))} · ${esc(s.thema)}`, `<p>${s.basis ? "Basis von " + esc(gr[s.basis].name) : s.besitzer ? "Besitz: " + esc(gr[s.besitzer].name) : "neutral"}${s.schild ? " · Schild" : ""}</p><p>${e}</p>`, "", "Schließen");
     });
-    $("#raid-panel").innerHTML = `<span class="etikett">Raid-Boss der Woche</span><h2 style="margin:6px 0">${esc(r.boss.name)}${r.besiegt ? " – besiegt" : ""}</h2>
-      <p class="leise">Schwäche: ${esc(MODI[r.boss.schwaeche])} · ${r.max} HP (90 pro aktiver SchülerIn)</p>
-      <div class="hp-balken"><i style="width:${100 * r.rest / r.max}%"></i><span>${r.rest} / ${r.max} HP</span></div>
-      <p>Schildkerne: ${r.kerne.liste.map(k => `${esc(k.name)} ${k.gebrochen ? "✓" : k.schaden + "/" + r.kernSchwelle}`).join(" · ")}</p>
-      ${r.gruppen.length ? `<table class="tabelle"><thead><tr><th>Gruppe</th><th class="zahl">Leben</th><th class="zahl">Schild</th><th class="zahl">Schaden</th></tr></thead><tbody>${r.gruppen.map(g => `<tr><td>${esc(g.name)}</td><td class="zahl">${g.leben}</td><td class="zahl">${g.schild}</td><td class="zahl">${g.schaden}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch kein Schaden diese Woche.</p>'}
-      ${r.verlauf.length ? `<p class="leise" style="margin-top:12px">Frühere: ${r.verlauf.map(v => `${esc(v.woche.slice(-3))} ${esc(v.name)} (${v.besiegt ? "besiegt" : "entkommen"})`).join(" · ")}</p>` : ""}`;
+    const lw = r.letzteWoche;
+    $("#raid-panel").innerHTML = `<span class="etikett">Raid-Boss der Woche · ${esc(r.woche)}</span><h2 style="margin:6px 0">${esc(r.boss.name)}</h2>
+      <p class="leise">Schwäche: ${esc(MODI[r.boss.schwaeche])} · ein Boss je Team (${zahl(r.werte.hpProSuS)} HP je aktiver SchülerIn, mindestens ${zahl(r.werte.hpMin)}, angepasst an die Vorwoche) · Kampf 3 Minuten, je Gruppe ${r.werte.proTag} pro Tag / ${r.werte.proWoche} pro Woche, ${r.kosten} Energie je Person.</p>
+      ${r.teams.map(t => `<div style="margin-top:8px"><b style="color:${t.farbe}">${esc(t.name)}</b> <span class="leise">· Stärke ×${t.faktor.toLocaleString("de-DE")}${t.besiegt ? " · Finishing Touch: " + esc(t.finisher) : ""}</span>
+        <div class="hp-balken"><i style="width:${100 * t.rest / t.max}%"></i><span>${t.besiegt ? "BESIEGT" : `${zahl(t.rest)} / ${zahl(t.max)} HP`}</span></div></div>`).join("")}
+      ${r.ersterKill ? `<p class="meldung gut">Zuerst besiegt: Team ${esc(r.ersterKill.name)} (+25 % auf Sektor-Angriffe bis Ende nächster Woche)</p>` : ""}
+      ${r.laufend.length ? `<p>Gerade: ${r.laufend.map(k => `${esc(k.gruppe)} (${k.status === "lobby" ? "Lobby" : "Kampf"}, ${k.tn})`).join(" · ")}</p>` : ""}
+      <div class="zweispaltig" style="margin-top:10px">
+        <div><span class="etikett">Gruppen · Schaden</span>${r.rangliste.gruppen.length ? `<table class="tabelle"><tbody>${r.rangliste.gruppen.map((g, i) => `<tr><td>${i + 1}</td><td>${esc(g.name)}<div class="leise" style="font-size:.8rem">${g.angriffe} ${g.angriffe === 1 ? "Angriff" : "Angriffe"}</div></td><td class="zahl">${zahl(g.schaden)}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">Noch keine Angriffe.</p>'}</div>
+        <div><span class="etikett">Healer · Heilung</span>${r.rangliste.healer.length ? `<table class="tabelle"><tbody>${r.rangliste.healer.map((h, i) => `<tr><td>${i + 1}</td><td>${esc(h.name)}</td><td class="zahl">${zahl(h.wert)}</td></tr>`).join("")}</tbody></table>` : '<p class="leise">–</p>'}</div></div>
+      ${lw ? `<p class="leise" style="margin-top:12px">Letzte Woche (${esc(lw.woche)}, ${esc(lw.bossName || "")}): ${Object.values(lw.teams).map(t => `${esc(t.name)} ${t.besiegt ? "besiegt, Finishing Touch " + esc(t.finisherName) : "entkommen"}`).join(" · ")}${lw.gruppen[0] ? ` · meisten Schaden: ${esc(lw.gruppen[0].name)} (${zahl(lw.gruppen[0].schaden)})` : ""}</p>` : ""}`;
   }
 
   async function aktualisiere() {
